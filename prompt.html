@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SSD Observatory · PROMPT V2（Swarm Orchestrator 版）</title>
+  <style>
+    :root {
+      --bg: #0b1117;
+      --bg-header: rgba(11, 17, 23, 0.92);
+      --panel: #121a24;
+      --panel-alt: #17212e;
+      --fg: #e6edf5;
+      --fg-muted: #93a4b8;
+      --line: #263445;
+      --line-soft: #1d2938;
+      --brand: #38bdf8;
+      --brand-fg: #06131f;
+      --ok: #34d399;
+      --warn: #fbbf24;
+      --danger: #f87171;
+      --violet: #a78bfa;
+      --code-fg: #7dd3fc;
+      --bar-1: #38bdf8;
+      --bar-2: #34d399;
+      --bar-3: #fbbf24;
+      --bar-4: #a78bfa;
+      --bar-5: #fb7185;
+      --bar-6: #60a5fa;
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    }
+
+    :root[data-theme="light"] {
+      --bg: #f6f8fb;
+      --bg-header: rgba(246, 248, 251, 0.94);
+      --panel: #ffffff;
+      --panel-alt: #f1f5f9;
+      --fg: #0f172a;
+      --fg-muted: #475569;
+      --line: #cbd5e1;
+      --line-soft: #e2e8f0;
+      --brand: #0284c7;
+      --brand-fg: #ffffff;
+      --ok: #059669;
+      --warn: #d97706;
+      --danger: #dc2626;
+      --violet: #7c3aed;
+      --code-fg: #0369a1;
+      --bar-1: #0284c7;
+      --bar-2: #059669;
+      --bar-3: #d97706;
+      --bar-4: #7c3aed;
+      --bar-5: #e11d48;
+      --bar-6: #2563eb;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      color-scheme: dark;
+    }
+    html[data-theme="light"] {
+      color-scheme: light;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--sans);
+      font-size: 14px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--brand);
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .mono {
+      font-family: var(--mono);
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--bg-header);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(10px);
+    }
+
+    .header-top {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 14px 0;
+    }
+
+    @media (min-width: 860px) {
+      .header-top {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .brand-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--fg);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      background: var(--panel-alt);
+      border: 1px solid var(--line);
+      color: var(--fg-muted);
+      white-space: nowrap;
+    }
+    .badge--ok { color: var(--ok); }
+    .badge--violet { color: var(--violet); }
+    .badge--brand { color: var(--brand); }
+
+    .subtitle {
+      margin: 4px 0 0;
+      font-size: 12px;
+      color: var(--fg-muted);
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn, .link-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      font-family: inherit;
+      line-height: 1.3;
+      cursor: pointer;
+      border: 1px solid var(--line);
+      background: var(--panel);
+      color: var(--fg);
+      transition: background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .btn:hover, .link-btn:hover {
+      background: var(--panel-alt);
+      text-decoration: none;
+    }
+    .btn-primary {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: var(--brand-fg);
+    }
+    .btn-primary:hover {
+      background: var(--brand);
+      opacity: 0.9;
+    }
+
+    /* Tabs */
+    .tab-bar {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      border-top: 1px solid var(--line-soft);
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .tab-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      padding: 10px 14px;
+      border: none;
+      border-bottom: 2px solid transparent;
+      background: transparent;
+      color: var(--fg-muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+    .tab-btn:hover {
+      color: var(--fg);
+    }
+    .tab-btn[aria-selected="true"] {
+      color: var(--fg);
+      border-bottom-color: var(--brand);
+    }
+
+    /* Main */
+    main {
+      padding: 24px 0 48px;
+    }
+
+    .tab-panel[hidden] {
+      display: none;
+    }
+
+    .stack {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-flush {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .card-head {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--line-soft);
+    }
+
+    @media (min-width: 700px) {
+      .card-head--row {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--fg);
+    }
+
+    .card-desc {
+      margin: 4px 0 0;
+      font-size: 12.5px;
+      color: var(--fg-muted);
+    }
+
+    .pill-tag {
+      display: inline-block;
+      padding: 5px 10px;
+      border-radius: 7px;
+      background: var(--panel-alt);
+      border: 1px solid var(--line-soft);
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--fg);
+      white-space: nowrap;
+      align-self: flex-start;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    @media (min-width: 820px) {
+      .grid-3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    @media (min-width: 600px) {
+      .grid-4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (min-width: 980px) {
+      .grid-4 {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-top: 16px;
+    }
+    @media (min-width: 760px) {
+      .grid-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .subcard {
+      background: var(--panel-alt);
+      border: 1px solid var(--line-soft);
+      border-radius: 10px;
+      padding: 15px;
+    }
+
+    .subcard-bg {
+      background: var(--bg);
+      border: 1px solid var(--line-soft);
+      border-radius: 10px;
+      padding: 14px;
+    }
+
+    .sub-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .sub-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      margin: 0;
+    }
+    .c-brand { color: var(--brand); }
+    .c-violet { color: var(--violet); }
+    .c-ok { color: var(--ok); }
+    .c-warn { color: var(--warn); }
+    .c-danger { color: var(--danger); }
+
+    .sub-lead {
+      margin: 0 0 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--fg);
+    }
+
+    .list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 12px;
+      color: var(--fg-muted);
+    }
+    .list li + li {
+      margin-top: 4px;
+    }
+
+    .code-inline {
+      font-family: var(--mono);
+      color: var(--code-fg);
+      font-size: 11.5px;
+    }
+
+    .gate-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: 7px;
+      background: var(--bg);
+      border: 1px solid var(--line-soft);
+      font-size: 12px;
+    }
+    .gate-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-top: 10px;
+    }
+
+    /* Weight bar */
+    .weight-block {
+      margin-top: 10px;
+    }
+    .weight-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: var(--fg-muted);
+      margin-bottom: 5px;
+    }
+    .weight-bar {
+      display: flex;
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: var(--bg);
+    }
+    .weight-caption {
+      margin: 5px 0 0;
+      font-size: 11.5px;
+      color: var(--fg-muted);
+    }
+
+    /* Raw tab */
+    .raw-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      background: var(--panel-alt);
+      border-bottom: 1px solid var(--line-soft);
+    }
+    .raw-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--fg-muted);
+    }
+    .raw-meta strong {
+      color: var(--fg);
+    }
+
+    #raw-preview {
+      margin: 0;
+      padding: 18px;
+      font-family: var(--mono);
+      font-size: 12px;
+      line-height: 1.65;
+      color: var(--fg);
+      white-space: pre-wrap;
+      word-break: break-word;
+      overflow-x: auto;
+    }
+
+    /* Diff Table */
+    .diff-head {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--line-soft);
+    }
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 12.5px;
+    }
+    thead tr {
+      background: var(--panel-alt);
+      border-bottom: 1px solid var(--line);
+    }
+    th {
+      padding: 11px 16px;
+      font-weight: 700;
+      color: var(--fg);
+      white-space: nowrap;
+    }
+    td {
+      padding: 12px 16px;
+      border-top: 1px solid var(--line-soft);
+      color: var(--fg-muted);
+      vertical-align: top;
+      min-width: 190px;
+    }
+    td:first-child {
+      font-weight: 600;
+      color: var(--fg);
+      white-space: nowrap;
+      min-width: 150px;
+    }
+    td.diff-v2 {
+      color: var(--fg);
+    }
+
+    .footer-note {
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line-soft);
+      font-size: 12px;
+      color: var(--fg-muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <div class="header-top">
+        <div>
+          <div class="brand-row">
+            <h1 class="brand-title">SSD Observatory · PROMPT V2</h1>
+            <span class="badge badge--brand">Swarm Orchestrator 版</span>
+            <span class="badge badge--ok">客觀獲勝＋主建議</span>
+            <span class="badge badge--violet">零建置 Pages</span>
+          </div>
+          <p class="subtitle">
+            Repository：<span class="mono">Oloid666/ssd-observatory</span> ・ AI 接手任務規範與評比契約（公開分享版）
+          </p>
+        </div>
+
+        <div class="header-actions">
+          <a class="link-btn" href="./">← 返回主站</a>
+          <a class="link-btn" href="https://github.com/Oloid666/ssd-observatory" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
+          <button id="btn-theme" type="button" class="btn" aria-label="切換深淺色主題">
+            <span id="theme-label">淺色模式</span>
+          </button>
+          <button id="btn-copy-top" type="button" class="btn btn-primary">
+            <span id="copy-top-label">複製完整 PROMPT.md</span>
+          </button>
+          <button id="btn-download" type="button" class="btn">
+            下載 PROMPT.md
+          </button>
+        </div>
+      </div>
+
+      <nav class="tab-bar" role="tablist" aria-label="PROMPT V2 檢視分頁">
+        <button id="tab-overview" type="button" role="tab" aria-selected="true" aria-controls="panel-overview" data-tab="overview" class="tab-btn">
+          核心設計總覽
+        </button>
+        <button id="tab-raw" type="button" role="tab" aria-selected="false" aria-controls="panel-raw" data-tab="raw" class="tab-btn">
+          完整 PROMPT.md 原文
+        </button>
+        <button id="tab-diff" type="button" role="tab" aria-selected="false" aria-controls="panel-diff" data-tab="diff" class="tab-btn">
+          V1 → V2 優化對照
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- TAB 1: 核心設計總覽 -->
+    <section id="panel-overview" role="tabpanel" aria-labelledby="tab-overview" class="tab-panel stack">
+      <!-- 1. Swarm Orchestrator -->
+      <article class="card">
+        <div class="card-head card-head--row">
+          <div>
+            <h2 class="card-title">1. Swarm Orchestrator 分階段節流架構</h2>
+            <p class="card-desc">
+              同階段最多 3–4 個活躍 Worker，採 Per-Item 分片寫入再合併，杜絕多 Agent 閒置讀板與檔案衝突。
+            </p>
+          </div>
+          <span class="pill-tag">1 Orchestrator ＋ 分階段 ≤ 4 Workers</span>
+        </div>
+
+        <div class="grid-3">
+          <div class="subcard">
+            <div class="sub-head">
+              <h3 class="sub-title c-brand">Phase 0 · 契約鎖定</h3>
+              <span class="mono" style="font-size:11px;color:var(--fg-muted)">1 Agent</span>
+            </div>
+            <p class="sub-lead">Orchestrator / Architect</p>
+            <ul class="list">
+              <li>Clone repo、驗證既有 Pages 與原站快照存檔</li>
+              <li>鎖定 JSON Schema 與結構化數值契約</li>
+              <li>建置 <span class="code-inline">scripts/build-data.mjs</span> 與 <span class="code-inline">validate-data.mjs</span></li>
+            </ul>
+          </div>
+
+          <div class="subcard">
+            <div class="sub-head">
+              <h3 class="sub-title c-violet">Phase 1 · 平行分片研究</h3>
+              <span class="mono" style="font-size:11px;color:var(--fg-muted)">3 Workers</span>
+            </div>
+            <p class="sub-lead">零衝突寫入 <span class="mono">data/items/*</span></p>
+            <ul class="list">
+              <li><span class="mono" style="color:var(--fg)">research-core-a / b</span>：SSD 規格、實測、功耗、換料與 5 大爭議</li>
+              <li><span class="mono" style="color:var(--fg)">research-enclosure-tw</span>：UGREEN 晶片／Mac 連接埠矩陣＋台灣現貨價</li>
+              <li>完成即跑 <span class="code-inline">build-data.mjs</span> 合併，研究員退場收斂</li>
+            </ul>
+          </div>
+
+          <div class="subcard">
+            <div class="sub-head">
+              <h3 class="sub-title c-ok">Phase 2 · 開發與獨立審查</h3>
+              <span class="mono" style="font-size:11px;color:var(--fg-muted)">2 Workers</span>
+            </div>
+            <p class="sub-lead">作者與 Verifier 職責隔離</p>
+            <ul class="list">
+              <li><span class="mono" style="color:var(--fg)">frontend-dev</span>：工程儀表板、評分引擎、計算器、圖表與匯出</li>
+              <li><span class="mono" style="color:var(--fg)">verifier</span>：執行驗證腳本、抽查 URL、Desktop/Mobile 實測（只報錯不改檔）</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="grid-4">
+          <div class="subcard-bg">
+            <div class="sub-title">① 短訊＋索引交接</div>
+            <p class="card-desc">看板只貼路徑、結論摘要與 <span class="mono">#seq</span>，嚴禁轉貼整段報告。</p>
+          </div>
+          <div class="subcard-bg">
+            <div class="sub-title">② 查證止損門檻</div>
+            <p class="card-desc">Tier 2 進階欄位查 2 個權威評測仍無果即標 <span class="mono">unknown</span>，不無限重搜。</p>
+          </div>
+          <div class="subcard-bg">
+            <div class="sub-title">③ 反爬蟲快敗</div>
+            <p class="card-desc">電商遇 CAPTCHA / 登入牆立刻標「受限未抓取」跳過，不卡死重試。</p>
+          </div>
+          <div class="subcard-bg">
+            <div class="sub-title">④ 來源去重引用</div>
+            <p class="card-desc">集中登記 <span class="mono">source_id</span>，後續 Worker 直接引用，避免重複檢索。</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- 2. 三層評比方法與客觀獲勝門檻 -->
+      <article class="card">
+        <div class="card-head">
+          <h2 class="card-title">2. 公開評比方法與「客觀獲勝」授獎機制</h2>
+          <p class="card-desc">
+            不預設 T500 為冠軍，也不給出含糊結論；所有分數與勝出均須通過三層過濾與 4 項授獎硬門檻。
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <div class="subcard">
+            <div class="sub-title">Layer 1 · 硬性閘門（Hard Gate）</div>
+            <p class="card-desc">獨立判定是否符合情境硬條件，未知絕不默認通過。</p>
+            <div class="gate-list">
+              <div class="gate-row">
+                <span class="mono c-ok">pass</span>
+                <span style="color:var(--fg-muted)">進入主排行榜與授獎資格</span>
+              </div>
+              <div class="gate-row">
+                <span class="mono c-warn">pending_gate</span>
+                <span style="color:var(--fg-muted)">關鍵未知（歸待驗證區，可切換顯示）</span>
+              </div>
+              <div class="gate-row">
+                <span class="mono c-danger">fail</span>
+                <span style="color:var(--fg-muted)">不符必要條件（如筆電雙面／厚散熱片）</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="subcard">
+            <div class="sub-title">Layer 2 · 雙分數分離 ＋ 速率封頂</div>
+            <p class="card-desc">
+              拆開「<strong style="color:var(--fg)">硬體適配分</strong>（去價格，缺貨不受懲罰）」與「<strong style="color:var(--fg)">綜合購買價值分</strong>」，讀寫均取 <span class="code-inline">min(實測, 介面上限)</span> 封頂。
+            </p>
+            <div class="weight-block">
+              <div class="weight-meta">
+                <span>情境 A：筆電 Gen3 權重</span>
+                <span class="mono">合計 100</span>
+              </div>
+              <div class="weight-bar" aria-label="情境 A 權重分佈">
+                <div style="width:25%;background:var(--bar-1)" title="功耗 25"></div>
+                <div style="width:20%;background:var(--bar-2)" title="價格 20"></div>
+                <div style="width:15%;background:var(--bar-3)" title="散熱 15"></div>
+                <div style="width:15%;background:var(--bar-4)" title="穩定相容 15"></div>
+                <div style="width:8%;background:var(--bar-5)" title="TLC 8"></div>
+                <div style="width:7%;background:var(--bar-6)" title="Gen3 性能 7"></div>
+                <div style="width:10%;background:var(--fg-muted)" title="DRAM 5 + 保固 5"></div>
+              </div>
+              <p class="weight-caption">功耗25・價格20・散熱15・穩定15・TLC8・Gen3 7・DRAM5・保固5</p>
+            </div>
+
+            <div class="weight-block">
+              <div class="weight-meta">
+                <span>情境 B：Mac 外接盒權重</span>
+                <span class="mono">合計 100</span>
+              </div>
+              <div class="weight-bar" aria-label="情境 B 權重分佈">
+                <div style="width:30%;background:var(--bar-2)" title="價格容量 30"></div>
+                <div style="width:25%;background:var(--bar-4)" title="穩定相容 25"></div>
+                <div style="width:15%;background:var(--bar-1)" title="功耗散熱 15"></div>
+                <div style="width:10%;background:var(--bar-6)" title="讀取 10"></div>
+                <div style="width:7%;background:var(--bar-5)" title="TLC 7"></div>
+                <div style="width:13%;background:var(--fg-muted)" title="DRAM5 + 保固5 + 續寫3"></div>
+              </div>
+              <p class="weight-caption">價容30・穩定25・功耗熱15・讀取10・TLC7・DRAM5・保固5・續寫3</p>
+            </div>
+          </div>
+
+          <div class="subcard">
+            <div class="sub-title">Layer 3 · 未知區間 ＋ ±20% 敏感度</div>
+            <ul class="list" style="margin-top:8px">
+              <li><strong style="color:var(--fg)">未知不計 0 分</strong>：輸出「已知權重重歸一化分」、「加權資料覆蓋率 %」與「保守(25) ~ 樂觀(85) 不確定區間」。</li>
+              <li><strong style="color:var(--fg)">權重敏感度</strong>：對每項權重 ±20% 擾動模擬，計算各 SKU 維持冠軍的 <span class="mono" style="color:var(--fg)">Win-Rate %</span>。</li>
+              <li><strong style="color:var(--fg)">T500 錨點規則</strong>：固定預設比較欄（可切換），僅限同平台／同條件實測才設為 100% 計相對值。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="subcard-bg">
+            <div class="sub-title c-ok" style="margin-bottom:8px">客觀獲勝（Objective Winner）4 項授獎硬門檻</div>
+            <ol class="list">
+              <li>該情境全部硬性閘門皆為 <span class="mono" style="color:var(--fg)">pass</span></li>
+              <li>Tier 1 加權資料覆蓋率 <span class="mono" style="color:var(--fg)">≥ 80%</span></li>
+              <li>具備已驗證台灣現貨含運價（純硬體最優獎豁免此項）</li>
+              <li>綜合購買價值分第 1 且 ±20% 敏感度維持前 2（區間重疊須標示「統計並列／微小領先」）</li>
+            </ol>
+          </div>
+
+          <div class="subcard-bg">
+            <div class="sub-title c-brand" style="margin-bottom:8px">首頁必輸出之「主建議結論卡片」</div>
+            <div class="grid-2" style="margin-top:0;gap:10px">
+              <div>
+                <div style="font-size:12px;font-weight:700;color:var(--fg)">情境 A（筆電 2TB）</div>
+                <ul class="list" style="margin-top:4px">
+                  <li>客觀綜合勝出主建議</li>
+                  <li>純硬體最優（不含價）</li>
+                  <li>預算／高性價比次選</li>
+                  <li>缺貨／換料替代首選</li>
+                </ul>
+              </div>
+              <div>
+                <div style="font-size:12px;font-weight:700;color:var(--fg)">情境 B（Mac 外接盒）</div>
+                <ul class="list" style="margin-top:4px">
+                  <li>2TB 客觀綜合勝出</li>
+                  <li>4TB 大容量價值首選</li>
+                  <li>10G vs 40G 外接盒分流建議</li>
+                </ul>
+              </div>
+            </div>
+            <p class="card-desc" style="margin-top:10px;padding-top:8px;border-top:1px solid var(--line-soft)">
+              每張卡片必含：<span style="color:var(--fg)">為何勝出 · 敏感度勝率 · 具體翻盤條件（NT$X / 單面確認）· 購前必檢風險</span>
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- 3. 分批里程碑、查價降級與自動化驗收 -->
+      <div class="grid-3">
+        <article class="card">
+          <h3 class="card-title" style="font-size:14px">M1 → M2 兩階段交付節奏</h3>
+          <p class="card-desc" style="margin-top:8px">
+            <strong style="color:var(--fg)">M1（先上線）</strong>：原站全驗證 ＋ 12 款核心型號（約 16–20 SKU，含 T500、990 EVO Plus / PRO、KC3000、NV3、MP44 / L / Q、SN850X、NM790、Exceria Pro、P41/P44 Pro）、5 大爭議、外接盒矩陣、網站上線。
+          </p>
+          <p class="card-desc" style="margin-top:8px">
+            <strong style="color:var(--fg)">M2（擴充）</strong>：按同一 Schema 補齊至 20–30 款（P510/P310、980 PRO、CARDEA/G、ADATA、Transcend、SP 等）。
+          </p>
+        </article>
+
+        <article class="card">
+          <h3 class="card-title" style="font-size:14px">台灣通路查價與手動覆寫</h3>
+          <p class="card-desc" style="margin-top:8px">
+            優先採信可公開驗證之 <strong style="color:var(--fg)">PChome 24h、原價屋、欣亞、官方商城</strong>，其次 momo / Yahoo / 蝦皮商城；遇登入牆或 CAPTCHA 即標「受限未抓」跳過。
+          </p>
+          <p class="card-desc" style="margin-top:8px">
+            網站內建 <strong style="color:var(--fg)">「手動覆寫現貨價」</strong>，使用者輸入含券價即可即時重算排名與翻盤結果。
+          </p>
+        </article>
+
+        <article class="card">
+          <h3 class="card-title" style="font-size:14px">客觀自動化驗收標準</h3>
+          <ul class="list" style="margin-top:8px">
+            <li><span class="code-inline">validate-data.mjs</span>：0 schema error、0 孤立 <span class="mono">source_id</span></li>
+            <li>評分與計算器單元測試全過</li>
+            <li>瀏覽器雙視窗實測 <span class="mono">1440×900</span> 與 <span class="mono">390×844</span>：0 console error、0 404、固定首欄與深淺色正常</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- TAB 2: 完整 PROMPT.md 原文 -->
+    <section id="panel-raw" role="tabpanel" aria-labelledby="tab-raw" class="tab-panel" hidden>
+      <div class="card-flush">
+        <div class="raw-toolbar">
+          <div class="raw-meta">
+            <strong>PROMPT.md（純 Markdown 原文）</strong>
+            <span id="raw-stats" class="mono"></span>
+          </div>
+          <button id="btn-copy-raw" type="button" class="btn btn-primary">
+            <span id="copy-raw-label">複製原文</span>
+          </button>
+        </div>
+        <pre id="raw-preview"></pre>
+      </div>
+    </section>
+
+    <!-- TAB 3: V1 → V2 優化對照 -->
+    <section id="panel-diff" role="tabpanel" aria-labelledby="tab-diff" class="tab-panel" hidden>
+      <div class="card-flush">
+        <div class="diff-head">
+          <h2 class="card-title">V1（原版）→ V2（Swarm Orchestrator 版）關鍵優化對照</h2>
+          <p class="card-desc">保留所有研究紀律，針對 Swarm Token 節流、評比結論產出與工程可驗收性進行結構升級。</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>優化面向</th>
+                <th>V1 原版風險</th>
+                <th>V2 調整方案</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Swarm 執行與 Token 控制</td>
+                <td>提到可分 7 種角色，無階段控管與止損上限，容易多 Agent 同時讀板狂燒 Token 且無限重搜。</td>
+                <td class="diff-v2">單一 Swarm Orchestrator 分三階段調度，同階段 ≤ 4 Worker；訂定短訊＋<span class="mono">#seq</span> 交接、Tier 2 雙來源止損與反爬蟲快敗規則。</td>
+              </tr>
+              <tr>
+                <td>評比與主建議結論</td>
+                <td>有權重與未知區間原則，但缺少資料缺失時的排序定案與明確「授獎門檻／翻盤條件」。</td>
+                <td class="diff-v2">三層評比法（硬閘門 → 雙分數分離＋介面上限封頂 → 未知區間＋±20% 敏感度），訂定 4 項客觀獲勝門檻，強制輸出主建議與翻盤數值。</td>
+              </tr>
+              <tr>
+                <td>寫入防衝突與 Schema</td>
+                <td>多 Agent 共寫單一 <span class="mono">data/products.json</span> 必互撞；數值欄位無型別契約。</td>
+                <td class="diff-v2">Phase 0 先建 Schema 與 <span class="mono">validate-data.mjs</span>；研究寫 <span class="mono">data/items/*</span> 分片檔，最後統一合併輸出。</td>
+              </tr>
+              <tr>
+                <td>交付節奏與欄位分級</td>
+                <td>一次要求 20–30 款 × 40+ 欄位，容易大量填「待查」或研究卡死遲遲未上線。</td>
+                <td class="diff-v2">分為 M1（12 款主力先上線）→ M2（20–30 款擴充），欄位切分 Tier 1 必填與 Tier 2 進階。</td>
+              </tr>
+              <tr>
+                <td>台灣電商查價</td>
+                <td>蝦皮/momo 常有登入牆與反爬蟲，無降級策略易卡住，且無法對應最新促銷價。</td>
+                <td class="diff-v2">優先 PChome/原價屋/欣亞/官網，遇阻標記跳過；網站提供「手動覆寫現貨價」即時重算。</td>
+              </tr>
+              <tr>
+                <td>技術棧與驗收標準</td>
+                <td>技術棧未拍板、Pages 易踩 Actions/base path 坑，「測試手機 Safari」對 AI 難以客觀驗證。</td>
+                <td class="diff-v2">拍板零建置原生靜態 ES Modules 直上 <span class="mono">main / root</span>；改為可執行的雙視窗瀏覽器＋腳本自動化驗收。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer-note">
+      <span>SSD Observatory · PROMPT V2（Swarm Orchestrator 版）</span>
+      <span>
+        <a href="./">返回主站</a> ·
+        <a href="./PROMPT.md">檢視原始 PROMPT.md</a> ·
+        <a href="https://github.com/Oloid666/ssd-observatory" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </span>
+    </footer>
+  </main>
+
+  <script id="raw-prompt" type="text/plain"># SSD Observatory — AI 接手任務提示詞（V2 · Swarm Orchestrator 版）
+
+你是本專案的 **Swarm Orchestrator（主控協調者）**，負責統籌研究、資料驗證、網站開發、測試與 GitHub Pages 部署。立即接手既有專案並交付可用成品，不要只輸出計畫，也不要重新建立 Repository。
+
+---
+
+## 1. 專案資訊與基本原則
+- **Repository**：https://github.com/Oloid666/ssd-observatory
+- **公開網站（Pages）**：https://oloid666.github.io/ssd-observatory/
+- **原參考網站**：https://m2ssd2tb.pagey.site/
+- **既有現況**：已有 V0.1 `index.html`，使用者已設定 Pages `main / root`。接手後先 clone、驗證公開部署，並將原參考網站完整內容快照存檔至 `research/reference-site-snapshot.md`。
+- **核心紀律**：**先有證據，再有數據，最後才有客觀獲勝與主建議。** V0.1 所有數據與來源皆須重新獨立查證；不可捏造數據、不可跨容量套用規格或實測、不可隱藏矛盾證據。
+
+---
+
+## 2. 兩大使用情境
+### 情境 A：朋友 Gen3 筆電（2TB）
+- **硬性條件（Hard Gates）**：2TB、M.2 2280 NVMe、單面顆粒（Single-sided）、無大型散熱片、支援 PCIe Gen3 相容。
+- **優先目標**：低待機與負載功耗、低溫不降速、續航友善、穩定相容、合理價格。TLC、獨立 DRAM、五年保固為加分項。
+- **已知未知**：筆電確切型號與通道數未知，須同時考慮 **Gen3 x2（約 1700 MB/s 有效上限）與 Gen3 x4（約 3500 MB/s 有效上限）**。
+
+### 情境 B：Apple Silicon Mac ＋ UGREEN NVMe 外接盒
+- **硬性條件（Hard Gates）**：M.2 2280、無厚散熱片（可裝入外接盒）、與目標外接盒無「已確認不相容」紀錄。
+- **容量與工作負載**：2TB 優先，4TB 若每 TB 性價比明顯更佳亦納入推薦；用於 AI 模型（GGUF / MLX / Safetensors）、LM Studio、ComfyUI、圖片與影片素材，以**循序與大檔讀取為主**。
+- **偏好與邊界**：Gen4 優先；TLC 優先，但低價穩定 QLC 可列為預算候選；DRAM 加分非必要；五年保固優先；不要求 PLP。價格、容量、穩定性優先，**絕不為外接盒吃不到的峰值速度付溢價**。快取耗盡寫入僅作次要參考。
+- **基準錨點**：Crucial T500 2TB 僅作為預設比較錨點，**不是預設冠軍**。
+
+---
+
+## 3. Swarm Orchestrator 執行架構與 Token 節流規範
+本專案由單一 **Swarm Orchestrator** 分階段調度，核心原則是**合理併發、零衝突寫入、嚴控無效 Token 消耗**：
+
+1. **精簡編制（同階段最多 3–4 個活躍 Worker）**：
+   - **禁止一次開 7–10 個閒置 Agent**，避免每個 Worker 重複讀取無關看板訊息浪費 Token。
+   - 採分階段調度，階段任務完成後即收斂（`kill` 或轉派）：
+     - **Phase 0（契約鎖定，Orchestrator 或 1 名 Architect）**：clone repo、抓原站快照、產出資料 Schema 契約、合併腳本 `scripts/build-data.mjs` 與驗證腳本 `scripts/validate-data.mjs`。
+     - **Phase 1（平行研究，3–4 名 Worker 同時推進）**：
+       - `research-core-a` / `research-core-b`：分批查證候選 SSD 規格、實測、功耗、換料與五大爭議。
+       - `research-enclosure-tw`：查證 UGREEN 外接盒／橋接晶片／Apple Silicon Mac 連接埠相容矩陣，以及台灣通路現貨價。
+     - **Phase 2（前端開發＋獨立審查，2 名 Worker）**：
+       - `frontend-dev`：建置工程儀表板、評分引擎、圖表、計算器與互動功能。
+       - `verifier`（1 名輕量審查員）：執行自動化腳本驗收、抽查關鍵來源 URL 與數據一致性、進行桌面／手機版瀏覽器驗收。只回報問題，不直接改作者檔案。
+2. **零衝突檔案所有權（Per-Item 分片再合併）**：
+   - 研究階段嚴禁多個 Worker 同時編輯單一 `data/products.json`。
+   - 改為每個產品／分類寫入獨立分片檔（例如 `data/items/products/<id>.json`、`data/items/prices/<store>.json`、`data/items/controversies/<id>.json`），最後由 `scripts/build-data.mjs` 統一合併輸出成前端讀取的 `data/*.json`。
+3. **Token 節流硬規則**：
+   - **短訊＋索引交接**：看板訊息僅回報結論摘要、產出路徑與 `#seq` 編號，禁止整段貼上長文或重複轉述其他 Worker 的報告。
+   - **查證止損門檻**：Tier 1 核心欄位必須查實；Tier 2 進階欄位（如高使用率性能、恢復時間、每 GB 能耗）若查詢 2 個權威評測來源仍無資料，即標記 `unknown` 並記錄已查來源，**禁止無止盡反覆搜尋**。
+   - **反爬蟲快敗（Fail-fast）**：台灣電商若遇 CAPTCHA、強制登入牆或反機器人封鎖，立即記錄「受限未抓取」並跳過，禁止重試迴圈或嘗試繞過。
+   - **避免重複搜尋**：已查證之來源統一寫入 `sources`，後續 Worker 直接引用 `source_id`。
+
+---
+
+## 4. 分批交付里程碑（Milestone）
+- **M1（核心可交付版 — 優先完成並上線）**：
+  - 完成原參考網站所有產品重新查核 + 補齊核心主力共 **12 款型號（約 16–20 個 2TB / 4TB SKU）**，必含：Crucial T500、Samsung 990 EVO Plus、Samsung 990 PRO、Kingston KC3000、Kingston NV3、TEAMGROUP MP44 / MP44L / MP44Q、WD Black SN850X、Lexar NM790、KIOXIA Exceria Pro（或 Plus G3）、SK hynix Platinum P41（或 Solidigm P44 Pro）。
+  - 完成 5 大爭議查核、UGREEN 外接盒／橋接晶片相容分析、台灣可公開驗證通路現貨價、完整網站功能、評比方法與客觀勝出結論，push `main` 並驗證線上網址。
+- **M2（完整擴充版 — 在 M1 穩定後接續）**：
+  - 依相同 Schema 與驗證規則擴充至 **20–30 款有價值候選**，補齊 Crucial P510 / P310 / P3 Plus、Samsung 990 EVO / 980 PRO、Kingston NV2 / FURY Renegade、TEAMGROUP MP33 / MP34 / MP34Q / T-FORCE CARDEA / G 系列，以及 SanDisk、ADATA/XPG、Transcend、Silicon Power、Corsair、Seagate 等品牌具代表性型號，再次驗證並更新部署。
+
+---
+
+## 5. 研究深度、資料欄位分級與 Schema 契約
+### 來源優先順序與記錄規格
+優先順序：原廠規格書／保固條款／韌體公告 → TechPowerUp、Tom's Hardware、StorageReview、AnandTech、ComputerBase、TweakTown、KitGuru、ServeTheHome、拆解報告 → Reddit / PTT / Mobile01 / MacRumors（標註為社群回報）。
+每筆來源具唯一 `source_id`，記錄：網址、發布日期、查詢日期、適用容量、SKU、測試條件、revision/firmware、證據類型（`official` / `lab_review` / `teardown` / `community`）與可信度（`high` / `medium` / `low`）。
+
+### 數值欄位結構化規則（禁止把文字混進數值）
+凡涉及數值或存在版本差異之欄位，一律採結構化物件儲存（例如 `{ value, unit, status: "verified"|"conflicting"|"unknown", range, evidence_type, confidence, source_ids, condition, notes }`），**不同容量（如 2TB vs 4TB）必須為獨立 SKU 紀錄**。
+
+### 欄位分級
+- **Tier 1（核心必填，未查實不可授獎）**：
+  品牌、型號、SKU、容量、PCIe Gen/Lane、NVMe 版本、尺寸（2280）、厚度、**單雙面**、有無散熱片、Controller、NAND 品牌/層數/TLC 或 QLC、DRAM 容量、HMB、已知換料紀錄；官方與實測循序讀寫、4K QD1 讀寫；待機／讀寫／峰值功耗、最高溫度與是否降速（throttling）；保固年限、TBW、TBW/TB、台灣代理、已知重大韌體問題。
+- **Tier 2（進階實測，查無以 `unknown` 記錄已查來源）**：
+  IOPS、延遲、SLC 快取架構與大小、快取內速度、快取耗盡後平均與最低持續寫入、全碟平均寫入、恢復時間、高使用率（80% 滿載）性能、ASPM/APST 行為、每 GB 能耗、測試環境細節。
+- **十銓（TEAMGROUP）專項**：深入釐清 MP44 / MP44L / MP44Q / MP34 / T-FORCE CARDEA / G 系列之主控、NAND、單雙面、換料版本與官方不同文件之 TBW 差異。
+
+---
+
+## 6. 外接盒、Mac 連接埠與爭議查核
+### UGREEN 外接盒與 Apple Silicon Mac 相容性
+- 研究 UGREEN 常見 NVMe 外接盒具體型號（如 10Gbps / 20Gbps / 40Gbps 系列）及其橋接晶片（RTL9210、JMS583、ASM2362、ASM2364、ASM2464PD 等）。
+- 區分 **USB Bridge（5/10/20Gbps）** 與 **PCIe Tunneling（USB4 40Gbps / TB3 / TB4 / TB5）**；查證 **Apple Silicon Mac 連接埠規格（USB4 / Thunderbolt 4 / 5）**及 macOS 對 USB 3.2 Gen 2x2（20Gbps）之實際協商行為（是否降回 10Gbps）。
+- 建立 `SSD × 容量 × 外接盒 × Bridge × Firmware × macOS` 矩陣，記錄識別、讀寫速率、協商速率、大檔傳輸、待機、睡眠喚醒、掉盤/reset、供電、過熱、TRIM、SMART、UASP、HMB、APFS/exFAT、線材與連接埠。
+- 證據分級：`direct_test`（直接實測）、`multi_report`（多案例）、`theoretical`（理論相容）、`unknown`、`isolated_issue`（個別異常）、`confirmed_incompatible`（確認不相容）。**禁止因外接環境無 HMB 就斷言 DRAMless SSD 必定掉盤。**
+- 網站須提供 **「UGREEN 外接盒快速辨識器」**（讓使用者依外殼標示速率／常見型號反查晶片並一鍵帶入計算器）。
+
+### 五大必查爭議（每項列：原說法、支持證據、反面證據、適用限制、對情境 A/B 的實際影響、客觀結論；不攻擊原作者）
+1. **Crucial T500**：持續寫入最低 500 MB/s 的原始出處（瞬間或平均、容量／韌體／剩餘空間條件、其他媒體實測對照）與 USB 外接不相容是否限特定橋接晶片。
+2. **Kingston KC3000**：2TB 單雙面版本差異與實際功耗表現。
+3. **Samsung 990 EVO Plus**：低功耗實測表現、DRAMless HMB 機制與 Mac 外接盒相容性。
+4. **Kingston NV3**：主控／NAND 換料（TLC/QLC 混用）現況與購買前辨識可行性。
+5. **TEAMGROUP MP44 / MP44L / MP44Q**：架構與換料紀錄、單雙面實拍查證、4TB 性價比價值與不同規格書 TBW 數值矛盾。
+
+---
+
+## 7. 台灣通路價格與反爬蟲降級策略
+- **優先查價通路**：**PChome 24h、原價屋（CoolPC）、欣亞數位、品牌官方旗艦／代理商網站**，其次為可公開存取之 **momo、Yahoo 購物、蝦皮商城**。
+- **反爬蟲降級原則**：僅採信全新、已確認現貨可下單且 SKU 對應正確的商品（排除缺貨、預購、未確認、過期、二手、整新）。若某通路觸發 CAPTCHA、強制登入或封鎖，記錄「受限未抓」即跳過，絕不猜測價格。
+- **記錄欄位**：商品網址、查詢時間（價格快照基準日）、售價、運費、含運價、每 TB 價（`含運價 / 標稱 TB`）、優惠條件（會員／信用卡分列）、庫存狀態、公司貨/平輸、保固資訊。
+- **評價分離與手動覆寫**：缺貨不降低硬體評價；無有效現貨價不產生購買價值分；頁面標註快照時間不假裝即時抓價，並提供**網頁端「手動輸入／覆寫現貨價」功能**，讓使用者填入最新實購價即時重算排名與翻盤結果。
+
+---
+
+## 8. 評比方法、客觀獲勝與主建議規範（核心輸出）
+網站與研究報告**不可只羅列冷冰冰的表格或含糊收尾**，必須依下列公開透明的評比方法，產出明確的**客觀獲勝（Objective Winner）**與**主建議（Primary Recommendation）**：
+
+### A. 三層評分與計算方法（全部公式公開於「評比方法」頁）
+1. **第一層 — 硬性閘門（Hard Gate Filter）**：
+   - 獨立判定是否滿足該情境必要條件（如筆電 2TB + 單面 + 無大散熱片）。
+   - 判定結果分三態：`pass`、`fail`、`pending_gate`（關鍵條件未知，**不得默認通過**，預設歸入待驗證區，可由使用者切換檢視）。
+2. **第二層 — 雙分數分離與速率封頂正規化（0–100 分）**：
+   - **硬體適配分（Hardware Fit Score）**：移除價格權重並將其餘權重等比例縮放至 100%，單純評估硬體實力，**完全不受缺貨或無報價影響**。
+   - **綜合購買價值分（Purchase Value Score）**：僅針對「已確認有效台灣現貨價」之 SKU，依完整權重計算：
+     - **情境 A（筆電 Gen3）**：功耗 25、價格 20、散熱 15、穩定相容 15、TLC 8、Gen3 性能 7、DRAM 5、保固 5。
+     - **情境 B（Mac 外接盒）**：價格與容量價值 30、穩定相容 25、功耗與散熱 15、讀取表現 10、TLC 7、DRAM 5、保固 5、持續寫入 3。
+   - **有效速率封頂（Anti-Overpay Cap）**：所有讀寫速度指標先取 `min(實測速度, 目標介面有效上限)` 再正規化，確保多出的超額頻寬不加分、不為吃不到的速度付溢價；禁止捏造故障率或重複加權。
+3. **第三層 — 未知資料處理與敏感度檢驗**：
+   - 未知欄位**絕不計 0 分**；同時輸出三項透明指標：
+     1. **已知權重重歸一化分（Renormalized Score）**
+     2. **資料覆蓋率（Weighted Coverage %）**
+     3. **不確定區間（Conservative–Optimistic Interval）**：將未知項分別代入保守分（25）與樂觀分（85）計算上下界。
+   - **敏感度分析（Sensitivity Check）**：對每項權重執行 ±20% 擾動模擬，計算各候選維持第 1 名的**穩健勝率（Win-Rate %）**，並支援使用者於網頁自訂權重即時重算。
+
+### B. 客觀獲勝（Objective Winner）授獎門檻
+候選 SKU 必須同時滿足以下 4 條件，才可獲頒「**客觀綜合勝出**」徽章：
+1. 該情境全部硬性閘門為 `pass`；
+2. Tier 1 加權資料覆蓋率 **≥ 80%**；
+3. 具備已驗證之台灣現貨含運價（純硬體最優獎則豁免此項）；
+4. 綜合購買價值分為第 1 名，且於 ±20% 權重敏感度檢驗中維持前 2 名（若領先差距小於不確定區間重疊幅度，須明確標註為「統計並列／微小領先」）。
+> 未達門檻者即便帳面高分，也僅標示為「高潛力候選（待補驗證）」，絕不草率授獎。
+
+### C. 必須輸出的「主建議結論卡片」（首頁與各模式頂部顯眼呈現）
+- **情境 A（筆電 Gen3 2TB）**：
+  1. **主建議（客觀綜合勝出）**
+  2. **純硬體最優**（無視缺貨與價格）
+  3. **預算／高性價比次選**
+  4. **缺貨或換料風險時的替代首選**
+- **情境 B（Apple Silicon Mac ＋ UGREEN 外接盒）**：
+  1. **2TB 主建議（客觀綜合勝出）**
+  2. **4TB 大容量價值首選**
+  3. **外接盒頻寬分流建議**（若綠聯為 10Gbps 盒 vs 40Gbps USB4 盒，推薦是否改變與省錢差額）
+- **每張主建議卡片必須包含 4 項決策依據**：
+  - **為何勝出**（前 3 大得分拆解與對比 T500 錨點差異）
+  - **敏感度穩健度**（±20% 權重擾動勝率）
+  - **翻盤條件（Flip Conditions）**（具體數值，如「若 B 款現貨價低於 NT$X 或確認單面，冠軍將切換為 B」）
+  - **購買前必檢風險**（例如特定料號／批次換料／建議先升級韌體版本）
+- **T500 錨點比較**：固定預設比較欄（可由使用者更換基準款）；僅在**相同測試平台／條件實測**時才將 T500 設為 100% 計算相對百分比。
+
+---
+
+## 9. 網站設計、技術架構與部署
+### 介面與功能（繁體中文、NTD、工程儀表板風格）
+- **頁面／視圖**：首頁（客觀勝出與主建議總覽）、完整資料庫、多品對照（含 T500 錨點）、筆電／Mac 專屬模式、台灣價格與自訂報價覆寫、外接盒相容矩陣與 UGREEN 辨識器、互動計算器、五大爭議查核、評比方法與來源庫。
+- **互動能力**：深淺模式切換、桌面／手機響應式、即時搜尋／篩選／排序、資料表固定表頭與第一欄、來源與證據展開抽屜、自訂權重滑桿、手動覆寫現貨價、CSV/JSON 匯出、URL Query 分享完整比較與權重狀態。缺貨只標示庫存徽章，不將整款灰化淡化。
+- **圖表（僅比較同條件可比數據）**：每 TB 價格長條圖、功耗與溫度對照、介面有效頻寬圖、AI 模型讀取時間圖、SLC 寫入曲線、T500 相對值雷達／條形圖、相容性熱力矩陣、價格 vs 硬體分散佈圖（含 Pareto 前緣）、權重敏感度長條圖。
+- **互動計算器**：
+  1. **介面瓶頸計算器**：Gen3 x2/x4、Gen4/5 x4、USB 5/10/20Gbps、USB4 40Gbps、TB3/4/5 與自訂頻寬，並列理論速率與有效上限。
+  2. **AI 載入估算器**：5GB–1TB 模型純循序讀取時間，明確區分「純磁碟讀取」與「模型初始化 / mmap / OS 頁面快取」。
+  3. **SLC 寫入模擬器**：輸入已用空間比例、寫入檔案大小、推估快取容量、快取內外速度及來源端（外接盒／網路）瓶頸，清楚標示假設與非實測警語。
+
+### 技術棧與目錄結構（優先零建置摩擦）
+- **技術選型**：優先採用 **零建置純靜態架構（原生 ES Modules HTML/CSS/JS ＋ 輕量 SVG/Canvas 或單檔圖表模組 ＋ `data/*.json`）**，直接部署於既有的 GitHub Pages `main / root`，確保零建置失敗、零 base-path 坑、離線可開啟、無付費伺服器、無需本機開機與登入。
+- **目錄結構**：
+  - `index.html`、`assets/`（CSS/JS 模組）
+  - `data/items/`（分片原始研究 JSON）→ 經 `scripts/build-data.mjs` 與 `scripts/validate-data.mjs` 合併驗證輸出至 `data/products.json`、`benchmarks.json`、`prices.json`、`enclosures.json`、`compatibility.json`、`sources.json`、`controversies.json`、`recommendations.json`
+  - `research/reference-site-snapshot.md`、`research/methodology.md`、`research/verification-log.md`
+  - `tests/`、`README.md`
+- **部署規則**：不得提交任何 secrets；每個通過驗證的 Milestone 才 push `main` 並實測公開網址；若需要 `gh auth` 請向使用者請求授權，不要自行終止任務。
+
+---
+
+## 10. 自動化驗收與最終回報清單
+每次上線前必須通過以下客觀檢查：
+1. **資料驗證**：執行 `node scripts/validate-data.mjs` 通過（0 schema error、0 孤立 `source_id`、0 數值欄位混入非法字串、所有客觀獲勝皆符合授獎門檻）。
+2. **評分與計算器單元測試**：驗證硬性閘門、速率封頂、未知區間、權重敏感度與翻盤邏輯。
+3. **瀏覽器雙視窗驗收**：使用自動化瀏覽器於 **Desktop（1440×900）** 與 **Mobile（390×844）** 實測線上部署網址，確認：
+   - 0 console error、0 failed network request（無 404）；
+   - 無整頁水平溢出，資料表可橫向捲動且固定首欄正常；
+   - 深淺模式對比清晰、篩選／排序／比較／權重滑桿／手動報價覆寫／計算器／來源展開／CSV 與 JSON 匯出／URL 分享重新整理還原全部正常。
+4. **最終回報內容**：公開網址、Repository 連結、Commit SHA、版本號（M1 / M2）、客觀獲勝與主建議摘要、已驗證產品與來源總數、自動化測試與瀏覽器驗收結果、尚存未知項與後續更新資料方法。</script>
+
+  <script>
+    (function () {
+      const rawText = document.getElementById('raw-prompt').textContent;
+      const preview = document.getElementById('raw-preview');
+      const stats = document.getElementById('raw-stats');
+      preview.textContent = rawText;
+
+      const lines = rawText.split('\n').length;
+      const chars = rawText.length;
+      stats.textContent = `${lines} 行 · ${chars.toLocaleString('en-US')} 字元`;
+
+      // 主題切換（預設深色，支援 localStorage 記憶）
+      const rootEl = document.documentElement;
+      const themeBtn = document.getElementById('btn-theme');
+      const themeLabel = document.getElementById('theme-label');
+
+      function applyTheme(theme) {
+        const next = theme === 'light' ? 'light' : 'dark';
+        rootEl.setAttribute('data-theme', next);
+        themeLabel.textContent = next === 'dark' ? '淺色模式' : '深色模式';
+      }
+
+      let savedTheme = 'dark';
+      try {
+        savedTheme = localStorage.getItem('ssd-obs-prompt-theme') || 'dark';
+      } catch (_) {}
+      applyTheme(savedTheme);
+
+      themeBtn.addEventListener('click', () => {
+        const next = rootEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        applyTheme(next);
+        try {
+          localStorage.setItem('ssd-obs-prompt-theme', next);
+        } catch (_) {}
+      });
+
+      // 分頁切換
+      const tabButtons = document.querySelectorAll('.tab-btn');
+      const tabPanels = document.querySelectorAll('.tab-panel');
+
+      function setTab(target) {
+        tabButtons.forEach((btn) => {
+          const active = btn.dataset.tab === target;
+          btn.setAttribute('aria-selected', String(active));
+        });
+        tabPanels.forEach((panel) => {
+          panel.hidden = panel.id !== `panel-${target}`;
+        });
+      }
+
+      tabButtons.forEach((btn) => {
+        btn.addEventListener('click', () => setTab(btn.dataset.tab));
+      });
+
+      // 複製功能（Clipboard API + fallback）
+      async function copyPrompt(labelEl, defaultText) {
+        let ok = false;
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(rawText);
+            ok = true;
+          }
+        } catch (_) {}
+
+        if (!ok) {
+          const ta = document.createElement('textarea');
+          ta.value = rawText;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          try {
+            ok = document.execCommand('copy');
+          } catch (_) {}
+          document.body.removeChild(ta);
+        }
+
+        labelEl.textContent = ok ? '已複製 ✓' : '請至原文分頁全選複製';
+        setTimeout(() => {
+          labelEl.textContent = defaultText;
+        }, 2000);
+      }
+
+      document.getElementById('btn-copy-top').addEventListener('click', () => {
+        copyPrompt(document.getElementById('copy-top-label'), '複製完整 PROMPT.md');
+      });
+
+      document.getElementById('btn-copy-raw').addEventListener('click', () => {
+        copyPrompt(document.getElementById('copy-raw-label'), '複製原文');
+      });
+
+      // 下載 PROMPT.md
+      document.getElementById('btn-download').addEventListener('click', () => {
+        const blob = new Blob([rawText], { type: 'text/markdown;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'PROMPT.md';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      });
+    })();
+  </script>
+</body>
+</html>
