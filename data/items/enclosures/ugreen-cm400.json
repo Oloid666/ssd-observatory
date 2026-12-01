@@ -1,0 +1,18 @@
+{
+  "enclosure_id": "ugreen-cm400",
+  "brand": "UGREEN",
+  "model": "CM400 (10902 / 90264 / 70533 系列)",
+  "product_name": "UGREEN CM400 M.2 NVMe / 雙協議硬碟外接盒 10Gbps",
+  "advertised_rate_gbps": 10,
+  "interface_type": "usb_bridge",
+  "usb_spec": "USB 3.2 Gen 2 (10Gbps)",
+  "bridge_chip": "RTL9210B (批號含 RTL9210 / ASM2362 / 早期 JMS583 變體)",
+  "bridge_chip_status": "revision_dependent",
+  "effective_cap_mbps": 1000,
+  "macos_negotiation_note": "於 Apple Silicon Mac 正面 USB 3 (10Gbps) 與背面 Thunderbolt/USB4 埠皆穩定協商為 USB 3.2 Gen 2 (10Gbps)，實測有效循序上限約 950–1,030 MB/s；經 USB 橋接無 HMB 且 macOS 不原生發送 USB UNMAP TRIM，若誤買早期 JMS583 批號於 macOS 大檔寫入高溫時較易斷線。",
+  "max_ssd_thickness_mm": 3.5,
+  "supports_double_sided": true,
+  "thermal_design": "滑蓋免工具鋁合金外殼＋導熱矽膠墊（部分 SKU 附矽膠保護套）",
+  "quick_id_hints": ["10Gbps", "CM400", "90264", "10902", "70533", "USB 3.2 Gen 2"],
+  "source_ids": ["src-ugreen-cm400-90264", "src-ugreen-cm400-manual", "src-realtek-rtl9210b", "src-apple-jms583-disconnect"]
+}

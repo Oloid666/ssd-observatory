@@ -1,0 +1,18 @@
+{
+  "enclosure_id": "ugreen-cm850",
+  "brand": "UGREEN",
+  "model": "CM850 (SKU 45196 / 25277)",
+  "product_name": "UGREEN CM850 USB4 40Gbps M.2 NVMe 外接盒 (輕量化風扇版)",
+  "advertised_rate_gbps": 40,
+  "interface_type": "pcie_tunneling",
+  "usb_spec": "USB4 40Gbps / Thunderbolt 3 & 4 & 5 相容 (PCIe Gen4 x4 Tunneling)",
+  "bridge_chip": "ASM2464PD",
+  "bridge_chip_status": "verified",
+  "effective_cap_mbps": 3800,
+  "macos_negotiation_note": "CM642 的輕量化改款，同採 ASM2464PD 晶片；於 Apple Silicon Mac 背面 Thunderbolt/USB4 埠以 PCIe Tunneling 跑滿約 3,100–3,800 MB/s，支援 APFS 原生 TRIM 與 SMART 穿透。Macworld 實測指出長時間大檔寫入時移除外部矽膠套可明顯改善散熱穩定性；高功耗 PCIe 4.0 SSD 建議先更新 ASM2464PD 韌體以防休眠或長時重負載斷線。",
+  "max_ssd_thickness_mm": 2.5,
+  "supports_double_sided": true,
+  "thermal_design": "免工具鋁合金殼＋內建散熱風扇＋導熱矽膠墊＋可拆矽膠套",
+  "quick_id_hints": ["40Gbps", "USB4", "CM850", "45196", "25277", "ASM2464PD"],
+  "source_ids": ["src-ugreen-cm850-macworld", "src-asmedia-asm2464pd", "src-eclecticlight-trim-2025", "src-apple-mac-mini-tw-specs"]
+}

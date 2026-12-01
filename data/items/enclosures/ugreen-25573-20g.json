@@ -1,0 +1,18 @@
+{
+  "enclosure_id": "ugreen-25573-20g",
+  "brand": "UGREEN",
+  "model": "CM559 / CM767 20Gbps 版 (SKU 25573 / 55150)",
+  "product_name": "UGREEN M.2 NVMe & SATA 外接盒 20Gbps (USB 3.2 Gen 2x2)",
+  "advertised_rate_gbps": 20,
+  "interface_type": "usb_bridge",
+  "usb_spec": "USB 3.2 Gen 2x2 (20Gbps)",
+  "bridge_chip": "ASM2364",
+  "bridge_chip_status": "revision_dependent",
+  "effective_cap_mbps": 1000,
+  "macos_negotiation_note": "重要降速提醒：雖採 ASM2364 支援 Windows/Linux USB 3.2 Gen 2x2 (20Gbps，約 2,000 MB/s)，但 Apple Silicon Mac（含正面 USB 3 10Gbps 與背面 Thunderbolt 4/5 / USB4 埠）與 macOS 皆不支援雙通道 USB 3.2 Gen 2x2，實測會自動降回單通道 USB 3.2 Gen 2 (10Gbps，實際上限約 1,000 MB/s)。對 Mac 用戶無速度優勢，應選 10Gbps 省錢款或直上 40Gbps USB4。",
+  "max_ssd_thickness_mm": 3.5,
+  "supports_double_sided": true,
+  "thermal_design": "鋁合金外殼＋散熱鰭片＋導熱矽膠墊",
+  "quick_id_hints": ["20Gbps", "USB 3.2 Gen 2x2", "25573", "55150", "ASM2364", "CM767"],
+  "source_ids": ["src-ugreen-25573-20gbps", "src-asmedia-asm2364", "src-apple-mac-mini-tw-specs", "src-reddit-macos-gen2x2"]
+}

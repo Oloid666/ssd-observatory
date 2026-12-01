@@ -1,10 +1,1317 @@
 {
-  "generated_at": "2026-12-01T03:22:50.864Z",
-  "count": 0,
-  "benchmarks": [],
+  "generated_at": "2026-12-01T04:09:55.990Z",
+  "count": 21,
+  "benchmarks": [
+    {
+      "benchmark_id": "th-2024-crucial-p310-2tb",
+      "platform": "tomshardware-quarch-gen4-2024",
+      "test_suite": "Tom's Hardware CrystalDiskMark / IOMeter / Quarch PPM",
+      "condition": "Crucial P310 2280 2TB 單面無散熱片, Windows 11",
+      "source_ids": [
+        "src-th-crucial-p310-2tb"
+      ],
+      "metrics": {
+        "seq_read_mbps": 7017,
+        "seq_write_mbps": 6173,
+        "rand_4k_qd1_read_mbps": 95.2,
+        "rand_4k_qd1_write_mbps": 438,
+        "sustained_write_mbps": 330,
+        "full_drive_avg_write_mbps": null,
+        "idle_power_w": 0.781,
+        "active_read_power_w": null,
+        "active_write_power_w": 3.48,
+        "max_power_w": 5.3,
+        "max_temp_c": 52,
+        "efficiency_mb_per_j": 578.6
+      },
+      "sku_id": "crucial-p310-2tb",
+      "brand": "Crucial",
+      "model": "P310",
+      "capacity_tb": 2
+    },
+    {
+      "benchmark_id": "th-2024-crucial-t500-2tb",
+      "platform": "tomshardware-quarch-gen4-2024",
+      "test_suite": "Tom's Hardware CrystalDiskMark / IOMeter / Quarch PPM",
+      "condition": "2TB, Windows 11, 50GB Folder Copy + IOMeter 15-min Sustained Write",
+      "source_ids": [
+        "src-th-crucial-p310-2tb",
+        "src-th-crucial-t500-2tb"
+      ],
+      "metrics": {
+        "seq_read_mbps": 7120,
+        "seq_write_mbps": 6695,
+        "rand_4k_qd1_read_mbps": 99.6,
+        "rand_4k_qd1_write_mbps": 381.3,
+        "sustained_write_mbps": 460,
+        "full_drive_avg_write_mbps": null,
+        "idle_power_w": 0.936,
+        "active_read_power_w": null,
+        "active_write_power_w": 4.42,
+        "max_power_w": 6.2,
+        "max_temp_c": 53,
+        "efficiency_mb_per_j": 517.1
+      },
+      "sku_id": "crucial-t500-2tb",
+      "brand": "Crucial",
+      "model": "T500",
+      "capacity_tb": 2
+    },
+    {
+      "benchmark_id": "tpu-2024-crucial-t500-2tb",
+      "platform": "techpowerup-ryzen-x570-gen4",
+      "test_suite": "TechPowerUp CDM 8.0.4 & Quarch QTL1999",
+      "condition": "CT2000T500SSD5 (2TB 含散熱片版, FW P8CR002), Mobile L1 ASPM 待機 0.088W",
+      "source_ids": [
+        "src-tpu-crucial-t500-2tb"
+      ],
+      "metrics": {
+        "seq_read_mbps": 7110.67,
+        "seq_write_mbps": 6868.26,
+        "rand_4k_qd1_read_mbps": 94.34,
+        "rand_4k_qd1_write_mbps": 340.04,
+        "sustained_write_mbps": 500,
+        "full_drive_avg_write_mbps": 639,
+        "idle_power_w": 0.088,
+        "active_read_power_w": 2.3,
+        "active_write_power_w": 3.9,
+        "max_power_w": 5.8,
+        "max_temp_c": 78,
+        "efficiency_mb_per_j": 2939
+      },
+      "sku_id": "crucial-t500-2tb",
+      "brand": "Crucial",
+      "model": "T500",
+      "capacity_tb": 2
+    },
+    {
+      "benchmark_id": "th-2024-crucial-t500-4tb",
+      "platform": "tomshardware-quarch-gen4-2024",
+      "test_suite": "Tom's Hardware 4TB Quarch PPM & CDM",
+      "condition": "4TB 雙面無散熱片版 (CT4000T500SSD3), Windows 11",
+      "source_ids": [
+        "src-th-crucial-t500-4tb"
+      ],
+      "metrics": {
+        "seq_read_mbps": 7095,
+        "seq_write_mbps": 6705,
+        "rand_4k_qd1_read_mbps": 99.25,
+        "rand_4k_qd1_write_mbps": 379.4,
+        "sustained_write_mbps": 460,
+        "full_drive_avg_write_mbps": null,
+        "idle_power_w": 0.918,
+        "active_read_power_w": null,
+        "active_write_power_w": 4.68,
+        "max_power_w": 6.58,
+        "max_temp_c": 57,
+        "efficiency_mb_per_j": 494.4
+      },
+      "sku_id": "crucial-t500-4tb",
+      "brand": "Crucial",
+      "model": "T500",
+      "capacity_tb": 4
+    },
+    {
+      "benchmark_id": "tpu-2024-kingston-kc3000-2tb",
+      "platform": "techpowerup-ryzen-gen4-2024",
+      "test_suite": "TechPowerUp Weighted & Quarch QTL1999",
+      "condition": "2TB (SKC3000D/2048G), EIFK31.6, QD1 75%/QD2 20%/QD4 5% 加權與 80% 滿載測試",
+      "source_ids": [
+        "src-b-kingston-kc3000-tpu-2tb"
+      ],
+      "metrics": {
+        "seq_read_mbps": 5041,
+        "seq_write_mbps": 5286,
+        "rand_4k_qd1_read_mbps": null,
+        "rand_4k_qd1_write_mbps": null,
+        "sustained_write_mbps": 1500,
+        "full_drive_avg_write_mbps": 1980,
+        "idle_power_w": 0.077,
+        "active_read_power_w": 4.2,
+        "active_write_power_w": 4.6,
+        "max_power_w": 7.4,
+        "max_temp_c": 75,
+        "efficiency_mb_per_j": null
+      },
+      "sku_id": "kingston-kc3000-2tb",
+      "brand": "Kingston",
+      "model": "KC3000",
+      "capacity_tb": 2
+    },
+    {
+      "benchmark_id": "tpu-2024-kingston-nv3-2tb",
+      "platform": "techpowerup-ryzen-gen4-2024",
+      "test_suite": "TechPowerUp CDM 8.0.4 & Quarch QTL1999",
+      "condition": "2TB (SNV3S/2000G), SM2268XT2 + Kioxia 162L QLC, FW SDQ00103",
+      "source_ids": [
+        "src-b-kingston-nv3-tpu-2tb"
+      ],
+      "metrics": {
+        "seq_read_mbps": 6234.27,
+        "seq_write_mbps": 5743.93,
+        "rand_4k_qd1_read_mbps": 81.69,
+        "rand_4k_qd1_write_mbps": 338.8,
+        "sustained_write_mbps": 200,
+        "full_drive_avg_write_mbps": 307,
+        "idle_power_w": 0.111,
+        "active_read_power_w": 2,
+        "active_write_power_w": 2.3,
+        "max_power_w": 3.9,
+        "max_temp_c": 86,
+        "efficiency_mb_per_j": null
+      },
+      "sku_id": "kingston-nv3-2tb",
+      "brand": "Kingston",
+      "model": "NV3",
+      "capacity_tb": 2
+    },
+    {
+      "benchmark_id": "jisakuhibi-2025-kioxia-exceria-basic-2tb",
+      "platform": "jisakuhibi-gen4-2025",
+      "test_suite": "Jisakuhibi CDM 8.0.4 & GPU Power Tester",
+      "condition": "2TB (LSF10Z002TG8), SM2268XT2 + KIOXIA 218L BiCS8 QLC, Win11",
+      "source_ids": [
+        "src-b-kioxia-basic-jisakuhibi"
+      ],
+      "metrics": {
+        "seq_read_mbps": 7479.55,
+        "seq_write_mbps": 6845.45,
+        "rand_4k_qd1_read_mbps": 90.56,
+        "rand_4k_qd1_write_mbps": 255.93,
+        "sustained_write_mbps": 738,
+        "full_drive_avg_write_mbps": null,
+        "idle_power_w": 0.03,
+        "active_read_power_w": 3.18,
+        "active_write_power_w": 3.35,
+        "max_power_w": 3.5,
+        "max_temp_c": 66,
+        "efficiency_mb_per_j": null
+      },
+      "sku_id": "kioxia-exceria-basic-2tb",
+      "brand": "KIOXIA",
+      "model": "Exceria Basic",
+      "capacity_tb": 2
+    },
+    {
+      "benchmark_id": "tpu-2022-kioxia-exceria-pro-2tb",
+      "platform": "techpowerup-ryzen-gen4-2022",
+      "test_suite": "TechPowerUp 512K Weighted & Thermal (2022 Bench)",
+      "condition": "2TB (LSE10Z002TG8), Phison E18 + BiCS5 112L TLC + 2GB DDR4, FW EIFA10.1",
+      "source_ids": [
+        "src-b-kioxia-pro-tpu-2tb"
+      ],
+      "metrics": {
+        "seq_read_mbps": 5570,
+        "seq_write_mbps": 5470,
+        "rand_4k_qd1_read_mbps": null,
+        "rand_4k_qd1_write_mbps": null,
+        "sustained_write_mbps": 1200,
+        "full_drive_avg_write_mbps": 1200,
+        "idle_power_w": null,
+        "active_read_power_w": null,
+        "active_write_power_w": null,
+        "max_power_w": null,
+        "max_temp_c": 95,
+        "efficiency_mb_per_j": null
+      },
+      "sku_id": "kioxia-exceria-pro-2tb",
+      "brand": "KIOXIA",
+      "model": "Exceria Pro",
+      "capacity_tb": 2
+    },
+    {
+      "benchmark_id": "tpu-2023-lexar-nm790-2tb",
+      "platform": "techpowerup-ryzen-gen4-2024",
+      "test_suite": "TechPowerUp CDM 8.0.4 & Quarch QTL1999",
+      "condition": "2TB (LNM790X002T), MAP1602A + YMTC 232L TLC, FW 9597, 80% 滿載真實應用 + Quarch 功耗",
+      "source_ids": [
+        "src-b-lexar-nm790-tpu-2tb"
+      ],
+      "metrics": {
+        "seq_read_mbps": 7121.18,
+        "seq_write_mbps": 6667.35,
+        "rand_4k_qd1_read_mbps": 90.62,
+        "rand_4k_qd1_write_mbps": 351.32,
+        "sustained_write_mbps": 2500,
+        "full_drive_avg_write_mbps": 1450,
+        "idle_power_w": 0.049,
+        "active_read_power_w": 2.2,
+        "active_write_power_w": 2.6,
+        "max_power_w": 4.1,
+        "max_temp_c": 88,
+        "efficiency_mb_per_j": null
+      },
+      "sku_id": "lexar-nm790-2tb",
+      "brand": "Lexar",
+      "model": "NM790",
+      "capacity_tb": 2
+    },
+    {
+      "benchmark_id": "tpu-2023-lexar-nm790-4tb",
+      "platform": "techpowerup-ryzen-gen4-2023",
+      "test_suite": "TechPowerUp CDM 8.0.4 & Quarch QTL1999 (2023 Bench)",
+      "condition": "4TB (LNM790X004T), MAP1602A + YMTC 232L TLC, FW 12237, 80% 滿載實測",
+      "source_ids": [
+        "src-b-lexar-nm790-tpu-4tb"
+      ],
+      "metrics": {
+        "seq_read_mbps": 7118.82,
+        "seq_write_mbps": 6501.68,
+        "rand_4k_qd1_read_mbps": 89.25,
+        "rand_4k_qd1_write_mbps": 347.14,
+        "sustained_write_mbps": 2000,
+        "full_drive_avg_write_mbps": 1280,
+        "idle_power_w": 0.043,
+        "active_read_power_w": 1.3,
+        "active_write_power_w": 3,
+        "max_power_w": 4.1,
+        "max_temp_c": 82,
+        "efficiency_mb_per_j": null
+      },
+      "sku_id": "lexar-nm790-4tb",
+      "brand": "Lexar",
+      "model": "NM790",
+      "capacity_tb": 4
+    },
+    {
+      "benchmark_id": "th-2024-samsung-990-evo-plus-2tb",
+      "platform": "tomshardware-quarch-gen4-2024",
+      "test_suite": "Tom's Hardware CrystalDiskMark / IOMeter / Quarch PPM",
+      "condition": "2TB 單面無散熱片, Windows 11",
+      "source_ids": [
+        "src-th-samsung-990evo-plus-2tb",
+        "src-th-crucial-p310-2tb"
+      ],
+      "metrics": {
+        "seq_read_mbps": 7116,
+        "seq_write_mbps": 5917,
+        "rand_4k_qd1_read_mbps": 95.1,
+        "rand_4k_qd1_write_mbps": 346,
+        "sustained_write_mbps": 1500,
+        "full_drive_avg_write_mbps": null,
+        "idle_power_w": 1.086,
+        "active_read_power_w": null,
+        "active_write_power_w": 2.94,
+        "max_power_w": 4.56,
+        "max_temp_c": 65,
+        "efficiency_mb_per_j": 524.3
+      },
+      "sku_id": "samsung-990-evo-plus-2tb",
+      "brand": "Samsung",
+      "model": "990 EVO Plus",
+      "capacity_tb": 2
+    },
+    {
+      "benchmark_id": "xfastest-2024-samsung-990-evo-plus-4tb",
+      "platform": "xfastest-win11-gen5x2-2024",
+      "test_suite": "XFastest CDM / AIDA64 Linear Write / HWiNFO",
+      "condition": "4TB 單面，Windows 11 24H2，PCIe 5.0 x2，主機板散熱片",
+      "source_ids": [
+        "src-xfastest-990evo-plus-4tb"
+      ],
+      "metrics": {
+        "seq_read_mbps": 7020.34,
+        "seq_write_mbps": 5726.85,
+        "rand_4k_qd1_read_mbps": 94.1,
+        "rand_4k_qd1_write_mbps": 401.8,
+        "sustained_write_mbps": 1800,
+        "full_drive_avg_write_mbps": 2845.1,
+        "idle_power_w": null,
+        "active_read_power_w": null,
+        "active_write_power_w": null,
+        "max_power_w": null,
+        "max_temp_c": 51,
+        "efficiency_mb_per_j": null
+      },
+      "sku_id": "samsung-990-evo-plus-4tb",
+      "brand": "Samsung",
+      "model": "990 EVO Plus",
+      "capacity_tb": 4
+    },
+    {
+      "benchmark_id": "th-2024-samsung-990-pro-2tb",
+      "platform": "tomshardware-quarch-gen4-2024",
+      "test_suite": "Tom's Hardware CrystalDiskMark / IOMeter / Quarch PPM",
+      "condition": "2TB, Windows 11, 50GB Folder Copy + CDM + Quarch Power",
+      "source_ids": [
+        "src-th-crucial-p310-2tb",
+        "src-th-samsung-990pro-2tb"
+      ],
+      "metrics": {
+        "seq_read_mbps": 7153,
+        "seq_write_mbps": 6820,
+        "rand_4k_qd1_read_mbps": 102.9,
+        "rand_4k_qd1_write_mbps": 305.7,
+        "sustained_write_mbps": 1700,
+        "full_drive_avg_write_mbps": null,
+        "idle_power_w": 1.252,
+        "active_read_power_w": null,
+        "active_write_power_w": 4.03,
+        "max_power_w": 5.92,
+        "max_temp_c": null,
+        "efficiency_mb_per_j": 457.5
+      },
+      "sku_id": "samsung-990-pro-2tb",
+      "brand": "Samsung",
+      "model": "990 PRO",
+      "capacity_tb": 2
+    },
+    {
+      "benchmark_id": "tpu-2023-samsung-990-pro-2tb",
+      "platform": "techpowerup-ryzen-x570-gen4",
+      "test_suite": "TechPowerUp CDM & Quarch QTL1999",
+      "condition": "2TB, 裸條未加散熱片實測 FLIR 101°C",
+      "source_ids": [
+        "src-tpu-samsung-990pro-2tb"
+      ],
+      "metrics": {
+        "seq_read_mbps": 7134.14,
+        "seq_write_mbps": 6793.73,
+        "rand_4k_qd1_read_mbps": 84.98,
+        "rand_4k_qd1_write_mbps": 331.69,
+        "sustained_write_mbps": 1700,
+        "full_drive_avg_write_mbps": 1800,
+        "idle_power_w": 0.544,
+        "active_read_power_w": 2.3,
+        "active_write_power_w": 3.6,
+        "max_power_w": 5.4,
+        "max_temp_c": 101,
+        "efficiency_mb_per_j": 2833
+      },
+      "sku_id": "samsung-990-pro-2tb",
+      "brand": "Samsung",
+      "model": "990 PRO",
+      "capacity_tb": 2
+    },
+    {
+      "benchmark_id": "th-2024-samsung-990-pro-4tb",
+      "platform": "tomshardware-quarch-gen4-2024",
+      "test_suite": "Tom's Hardware CrystalDiskMark / IOMeter / Quarch PPM",
+      "condition": "4TB, Windows 11, 50GB Folder Copy + IOMeter Sustained",
+      "source_ids": [
+        "src-th-crucial-t500-4tb"
+      ],
+      "metrics": {
+        "seq_read_mbps": 7152,
+        "seq_write_mbps": 6877,
+        "rand_4k_qd1_read_mbps": 98.1,
+        "rand_4k_qd1_write_mbps": 283,
+        "sustained_write_mbps": 1600,
+        "full_drive_avg_write_mbps": null,
+        "idle_power_w": 1.266,
+        "active_read_power_w": null,
+        "active_write_power_w": 4.54,
+        "max_power_w": 6.22,
+        "max_temp_c": null,
+        "efficiency_mb_per_j": 421.1
+      },
+      "sku_id": "samsung-990-pro-4tb",
+      "brand": "Samsung",
+      "model": "990 PRO",
+      "capacity_tb": 4
+    },
+    {
+      "benchmark_id": "th-2024-skhynix-p41-2tb",
+      "platform": "tomshardware-quarch-gen4-2024",
+      "test_suite": "Tom's Hardware CrystalDiskMark / IOMeter / Quarch PPM",
+      "condition": "2TB, Windows 11, 50GB Folder Copy + IOMeter Sustained",
+      "source_ids": [
+        "src-th-crucial-p310-2tb",
+        "src-th-skhynix-p41"
+      ],
+      "metrics": {
+        "seq_read_mbps": 7171,
+        "seq_write_mbps": 6676,
+        "rand_4k_qd1_read_mbps": 91.2,
+        "rand_4k_qd1_write_mbps": 359.1,
+        "sustained_write_mbps": 1750,
+        "full_drive_avg_write_mbps": 1973,
+        "idle_power_w": 0.753,
+        "active_read_power_w": null,
+        "active_write_power_w": 3.98,
+        "max_power_w": 6.11,
+        "max_temp_c": 86,
+        "efficiency_mb_per_j": 490.1
+      },
+      "sku_id": "skhynix-platinum-p41-2tb",
+      "brand": "SK hynix",
+      "model": "Platinum P41",
+      "capacity_tb": 2
+    },
+    {
+      "benchmark_id": "tpu-2022-skhynix-p41-2tb",
+      "platform": "techpowerup-ryzen-x570-gen4",
+      "test_suite": "TechPowerUp CDM & Thermal",
+      "condition": "2TB, 裸條連續寫入 FLIR 94°C / SMART 86°C",
+      "source_ids": [
+        "src-tpu-skhynix-p41-2tb"
+      ],
+      "metrics": {
+        "seq_read_mbps": 7036,
+        "seq_write_mbps": 6500,
+        "rand_4k_qd1_read_mbps": null,
+        "rand_4k_qd1_write_mbps": null,
+        "sustained_write_mbps": 1750,
+        "full_drive_avg_write_mbps": 1973,
+        "idle_power_w": null,
+        "active_read_power_w": null,
+        "active_write_power_w": null,
+        "max_power_w": null,
+        "max_temp_c": 94,
+        "efficiency_mb_per_j": null
+      },
+      "sku_id": "skhynix-platinum-p41-2tb",
+      "brand": "SK hynix",
+      "model": "Platinum P41",
+      "capacity_tb": 2
+    },
+    {
+      "benchmark_id": "fps-2023-teamgroup-mp44-2tb",
+      "platform": "thefpsreview-x570-gen4",
+      "test_suite": "The FPS Review CrystalDiskMark 8.0.4",
+      "condition": "2TB (TM8FPW002T0C101), Windows 11, 1GiB NVMe Profile",
+      "source_ids": [
+        "src-b-teamgroup-mp44-fps"
+      ],
+      "metrics": {
+        "seq_read_mbps": 7477.33,
+        "seq_write_mbps": 6667.18,
+        "rand_4k_qd1_read_mbps": 81.64,
+        "rand_4k_qd1_write_mbps": 241.99,
+        "sustained_write_mbps": null,
+        "full_drive_avg_write_mbps": null,
+        "idle_power_w": null,
+        "active_read_power_w": null,
+        "active_write_power_w": null,
+        "max_power_w": null,
+        "max_temp_c": 64,
+        "efficiency_mb_per_j": null
+      },
+      "sku_id": "teamgroup-mp44-2tb",
+      "brand": "TEAMGROUP",
+      "model": "MP44",
+      "capacity_tb": 2
+    },
+    {
+      "benchmark_id": "th-2023-teamgroup-mp44-2tb",
+      "platform": "tomshardware-z690-gen4",
+      "test_suite": "Tom's Hardware Quarch PPM & Iometer",
+      "condition": "2TB, Desktop ASPM Disabled Idle, 50GB Copy Power, 15-min QD32 Steady-State",
+      "source_ids": [
+        "src-b-teamgroup-mp44-th"
+      ],
+      "metrics": {
+        "seq_read_mbps": null,
+        "seq_write_mbps": null,
+        "rand_4k_qd1_read_mbps": null,
+        "rand_4k_qd1_write_mbps": null,
+        "sustained_write_mbps": 873,
+        "full_drive_avg_write_mbps": null,
+        "idle_power_w": 0.777,
+        "active_read_power_w": 3.01,
+        "active_write_power_w": 3.01,
+        "max_power_w": 4.32,
+        "max_temp_c": 60,
+        "efficiency_mb_per_j": null
+      },
+      "sku_id": "teamgroup-mp44-2tb",
+      "brand": "TEAMGROUP",
+      "model": "MP44",
+      "capacity_tb": 2
+    },
+    {
+      "benchmark_id": "tpu-2025-teamgroup-mp44q-2tb",
+      "platform": "techpowerup-ryzen-gen4-2024",
+      "test_suite": "TechPowerUp CDM 8.0.4 & Quarch QTL1999",
+      "condition": "2TB (TM8FFD002T0C101), MAP1602A + YMTC 232L QLC, FW SN15772",
+      "source_ids": [
+        "src-b-teamgroup-mp44q-tpu-2tb"
+      ],
+      "metrics": {
+        "seq_read_mbps": 7126.35,
+        "seq_write_mbps": 6492.91,
+        "rand_4k_qd1_read_mbps": 91.16,
+        "rand_4k_qd1_write_mbps": 362.23,
+        "sustained_write_mbps": 160,
+        "full_drive_avg_write_mbps": 179,
+        "idle_power_w": 0.038,
+        "active_read_power_w": 2.4,
+        "active_write_power_w": 2.8,
+        "max_power_w": 4.5,
+        "max_temp_c": 97,
+        "efficiency_mb_per_j": null
+      },
+      "sku_id": "teamgroup-mp44q-2tb",
+      "brand": "TEAMGROUP",
+      "model": "MP44Q",
+      "capacity_tb": 2
+    },
+    {
+      "benchmark_id": "th-2024-wd-sn850x-2tb",
+      "platform": "tomshardware-quarch-gen4-2024",
+      "test_suite": "Tom's Hardware CrystalDiskMark / IOMeter / Quarch PPM",
+      "condition": "2TB, Windows 11, 50GB Folder Copy + IOMeter Sustained",
+      "source_ids": [
+        "src-th-crucial-p310-2tb",
+        "src-th-wd-sn850x"
+      ],
+      "metrics": {
+        "seq_read_mbps": 6982,
+        "seq_write_mbps": 6676,
+        "rand_4k_qd1_read_mbps": 93.6,
+        "rand_4k_qd1_write_mbps": 373.6,
+        "sustained_write_mbps": 1600,
+        "full_drive_avg_write_mbps": null,
+        "idle_power_w": 1.124,
+        "active_read_power_w": null,
+        "active_write_power_w": 4.07,
+        "max_power_w": 6.83,
+        "max_temp_c": 85,
+        "efficiency_mb_per_j": 449.1
+      },
+      "sku_id": "wd-black-sn850x-2tb",
+      "brand": "WD",
+      "model": "Black SN850X",
+      "capacity_tb": 2
+    }
+  ],
   "anchor_comparison": {
     "anchor_sku_id": "crucial-t500-2tb",
-    "comparable_platforms": [],
-    "comparisons": []
+    "comparable_platforms": [
+      "tomshardware-quarch-gen4-2024",
+      "techpowerup-ryzen-x570-gen4"
+    ],
+    "comparisons": [
+      {
+        "sku_id": "crucial-p310-2tb",
+        "platform": "tomshardware-quarch-gen4-2024",
+        "condition": "Crucial P310 2280 2TB 單面無散熱片, Windows 11",
+        "anchor_sku_id": "crucial-t500-2tb",
+        "metrics": {
+          "seq_read_mbps": {
+            "candidate_value": 7017,
+            "anchor_value": 7120,
+            "pct_of_anchor": 98.6,
+            "direction": "higher_is_better"
+          },
+          "seq_write_mbps": {
+            "candidate_value": 6173,
+            "anchor_value": 6695,
+            "pct_of_anchor": 92.2,
+            "direction": "higher_is_better"
+          },
+          "rand_4k_qd1_read_mbps": {
+            "candidate_value": 95.2,
+            "anchor_value": 99.6,
+            "pct_of_anchor": 95.6,
+            "direction": "higher_is_better"
+          },
+          "rand_4k_qd1_write_mbps": {
+            "candidate_value": 438,
+            "anchor_value": 381.3,
+            "pct_of_anchor": 114.9,
+            "direction": "higher_is_better"
+          },
+          "sustained_write_mbps": {
+            "candidate_value": 330,
+            "anchor_value": 460,
+            "pct_of_anchor": 71.7,
+            "direction": "higher_is_better"
+          },
+          "idle_power_w": {
+            "candidate_value": 0.781,
+            "anchor_value": 0.936,
+            "pct_of_anchor": 83.4,
+            "direction": "lower_is_better"
+          },
+          "active_write_power_w": {
+            "candidate_value": 3.48,
+            "anchor_value": 4.42,
+            "pct_of_anchor": 78.7,
+            "direction": "lower_is_better"
+          },
+          "max_power_w": {
+            "candidate_value": 5.3,
+            "anchor_value": 6.2,
+            "pct_of_anchor": 85.5,
+            "direction": "lower_is_better"
+          },
+          "max_temp_c": {
+            "candidate_value": 52,
+            "anchor_value": 53,
+            "pct_of_anchor": 98.1,
+            "direction": "lower_is_better"
+          },
+          "efficiency_mb_per_j": {
+            "candidate_value": 578.6,
+            "anchor_value": 517.1,
+            "pct_of_anchor": 111.9,
+            "direction": "higher_is_better"
+          }
+        }
+      },
+      {
+        "sku_id": "crucial-t500-2tb",
+        "platform": "tomshardware-quarch-gen4-2024",
+        "condition": "2TB, Windows 11, 50GB Folder Copy + IOMeter 15-min Sustained Write",
+        "anchor_sku_id": "crucial-t500-2tb",
+        "metrics": {
+          "seq_read_mbps": {
+            "candidate_value": 7120,
+            "anchor_value": 7120,
+            "pct_of_anchor": 100,
+            "direction": "higher_is_better"
+          },
+          "seq_write_mbps": {
+            "candidate_value": 6695,
+            "anchor_value": 6695,
+            "pct_of_anchor": 100,
+            "direction": "higher_is_better"
+          },
+          "rand_4k_qd1_read_mbps": {
+            "candidate_value": 99.6,
+            "anchor_value": 99.6,
+            "pct_of_anchor": 100,
+            "direction": "higher_is_better"
+          },
+          "rand_4k_qd1_write_mbps": {
+            "candidate_value": 381.3,
+            "anchor_value": 381.3,
+            "pct_of_anchor": 100,
+            "direction": "higher_is_better"
+          },
+          "sustained_write_mbps": {
+            "candidate_value": 460,
+            "anchor_value": 460,
+            "pct_of_anchor": 100,
+            "direction": "higher_is_better"
+          },
+          "idle_power_w": {
+            "candidate_value": 0.936,
+            "anchor_value": 0.936,
+            "pct_of_anchor": 100,
+            "direction": "lower_is_better"
+          },
+          "active_write_power_w": {
+            "candidate_value": 4.42,
+            "anchor_value": 4.42,
+            "pct_of_anchor": 100,
+            "direction": "lower_is_better"
+          },
+          "max_power_w": {
+            "candidate_value": 6.2,
+            "anchor_value": 6.2,
+            "pct_of_anchor": 100,
+            "direction": "lower_is_better"
+          },
+          "max_temp_c": {
+            "candidate_value": 53,
+            "anchor_value": 53,
+            "pct_of_anchor": 100,
+            "direction": "lower_is_better"
+          },
+          "efficiency_mb_per_j": {
+            "candidate_value": 517.1,
+            "anchor_value": 517.1,
+            "pct_of_anchor": 100,
+            "direction": "higher_is_better"
+          }
+        }
+      },
+      {
+        "sku_id": "crucial-t500-2tb",
+        "platform": "techpowerup-ryzen-x570-gen4",
+        "condition": "CT2000T500SSD5 (2TB 含散熱片版, FW P8CR002), Mobile L1 ASPM 待機 0.088W",
+        "anchor_sku_id": "crucial-t500-2tb",
+        "metrics": {
+          "seq_read_mbps": {
+            "candidate_value": 7110.67,
+            "anchor_value": 7110.67,
+            "pct_of_anchor": 100,
+            "direction": "higher_is_better"
+          },
+          "seq_write_mbps": {
+            "candidate_value": 6868.26,
+            "anchor_value": 6868.26,
+            "pct_of_anchor": 100,
+            "direction": "higher_is_better"
+          },
+          "rand_4k_qd1_read_mbps": {
+            "candidate_value": 94.34,
+            "anchor_value": 94.34,
+            "pct_of_anchor": 100,
+            "direction": "higher_is_better"
+          },
+          "rand_4k_qd1_write_mbps": {
+            "candidate_value": 340.04,
+            "anchor_value": 340.04,
+            "pct_of_anchor": 100,
+            "direction": "higher_is_better"
+          },
+          "sustained_write_mbps": {
+            "candidate_value": 500,
+            "anchor_value": 500,
+            "pct_of_anchor": 100,
+            "direction": "higher_is_better"
+          },
+          "full_drive_avg_write_mbps": {
+            "candidate_value": 639,
+            "anchor_value": 639,
+            "pct_of_anchor": 100,
+            "direction": "higher_is_better"
+          },
+          "idle_power_w": {
+            "candidate_value": 0.088,
+            "anchor_value": 0.088,
+            "pct_of_anchor": 100,
+            "direction": "lower_is_better"
+          },
+          "active_read_power_w": {
+            "candidate_value": 2.3,
+            "anchor_value": 2.3,
+            "pct_of_anchor": 100,
+            "direction": "lower_is_better"
+          },
+          "active_write_power_w": {
+            "candidate_value": 3.9,
+            "anchor_value": 3.9,
+            "pct_of_anchor": 100,
+            "direction": "lower_is_better"
+          },
+          "max_power_w": {
+            "candidate_value": 5.8,
+            "anchor_value": 5.8,
+            "pct_of_anchor": 100,
+            "direction": "lower_is_better"
+          },
+          "max_temp_c": {
+            "candidate_value": 78,
+            "anchor_value": 78,
+            "pct_of_anchor": 100,
+            "direction": "lower_is_better"
+          },
+          "efficiency_mb_per_j": {
+            "candidate_value": 2939,
+            "anchor_value": 2939,
+            "pct_of_anchor": 100,
+            "direction": "higher_is_better"
+          }
+        }
+      },
+      {
+        "sku_id": "crucial-t500-4tb",
+        "platform": "tomshardware-quarch-gen4-2024",
+        "condition": "4TB 雙面無散熱片版 (CT4000T500SSD3), Windows 11",
+        "anchor_sku_id": "crucial-t500-2tb",
+        "metrics": {
+          "seq_read_mbps": {
+            "candidate_value": 7095,
+            "anchor_value": 7120,
+            "pct_of_anchor": 99.6,
+            "direction": "higher_is_better"
+          },
+          "seq_write_mbps": {
+            "candidate_value": 6705,
+            "anchor_value": 6695,
+            "pct_of_anchor": 100.1,
+            "direction": "higher_is_better"
+          },
+          "rand_4k_qd1_read_mbps": {
+            "candidate_value": 99.25,
+            "anchor_value": 99.6,
+            "pct_of_anchor": 99.6,
+            "direction": "higher_is_better"
+          },
+          "rand_4k_qd1_write_mbps": {
+            "candidate_value": 379.4,
+            "anchor_value": 381.3,
+            "pct_of_anchor": 99.5,
+            "direction": "higher_is_better"
+          },
+          "sustained_write_mbps": {
+            "candidate_value": 460,
+            "anchor_value": 460,
+            "pct_of_anchor": 100,
+            "direction": "higher_is_better"
+          },
+          "idle_power_w": {
+            "candidate_value": 0.918,
+            "anchor_value": 0.936,
+            "pct_of_anchor": 98.1,
+            "direction": "lower_is_better"
+          },
+          "active_write_power_w": {
+            "candidate_value": 4.68,
+            "anchor_value": 4.42,
+            "pct_of_anchor": 105.9,
+            "direction": "lower_is_better"
+          },
+          "max_power_w": {
+            "candidate_value": 6.58,
+            "anchor_value": 6.2,
+            "pct_of_anchor": 106.1,
+            "direction": "lower_is_better"
+          },
+          "max_temp_c": {
+            "candidate_value": 57,
+            "anchor_value": 53,
+            "pct_of_anchor": 107.5,
+            "direction": "lower_is_better"
+          },
+          "efficiency_mb_per_j": {
+            "candidate_value": 494.4,
+            "anchor_value": 517.1,
+            "pct_of_anchor": 95.6,
+            "direction": "higher_is_better"
+          }
+        }
+      },
+      {
+        "sku_id": "samsung-990-evo-plus-2tb",
+        "platform": "tomshardware-quarch-gen4-2024",
+        "condition": "2TB 單面無散熱片, Windows 11",
+        "anchor_sku_id": "crucial-t500-2tb",
+        "metrics": {
+          "seq_read_mbps": {
+            "candidate_value": 7116,
+            "anchor_value": 7120,
+            "pct_of_anchor": 99.9,
+            "direction": "higher_is_better"
+          },
+          "seq_write_mbps": {
+            "candidate_value": 5917,
+            "anchor_value": 6695,
+            "pct_of_anchor": 88.4,
+            "direction": "higher_is_better"
+          },
+          "rand_4k_qd1_read_mbps": {
+            "candidate_value": 95.1,
+            "anchor_value": 99.6,
+            "pct_of_anchor": 95.5,
+            "direction": "higher_is_better"
+          },
+          "rand_4k_qd1_write_mbps": {
+            "candidate_value": 346,
+            "anchor_value": 381.3,
+            "pct_of_anchor": 90.7,
+            "direction": "higher_is_better"
+          },
+          "sustained_write_mbps": {
+            "candidate_value": 1500,
+            "anchor_value": 460,
+            "pct_of_anchor": 326.1,
+            "direction": "higher_is_better"
+          },
+          "idle_power_w": {
+            "candidate_value": 1.086,
+            "anchor_value": 0.936,
+            "pct_of_anchor": 116,
+            "direction": "lower_is_better"
+          },
+          "active_write_power_w": {
+            "candidate_value": 2.94,
+            "anchor_value": 4.42,
+            "pct_of_anchor": 66.5,
+            "direction": "lower_is_better"
+          },
+          "max_power_w": {
+            "candidate_value": 4.56,
+            "anchor_value": 6.2,
+            "pct_of_anchor": 73.5,
+            "direction": "lower_is_better"
+          },
+          "max_temp_c": {
+            "candidate_value": 65,
+            "anchor_value": 53,
+            "pct_of_anchor": 122.6,
+            "direction": "lower_is_better"
+          },
+          "efficiency_mb_per_j": {
+            "candidate_value": 524.3,
+            "anchor_value": 517.1,
+            "pct_of_anchor": 101.4,
+            "direction": "higher_is_better"
+          }
+        }
+      },
+      {
+        "sku_id": "samsung-990-pro-2tb",
+        "platform": "tomshardware-quarch-gen4-2024",
+        "condition": "2TB, Windows 11, 50GB Folder Copy + CDM + Quarch Power",
+        "anchor_sku_id": "crucial-t500-2tb",
+        "metrics": {
+          "seq_read_mbps": {
+            "candidate_value": 7153,
+            "anchor_value": 7120,
+            "pct_of_anchor": 100.5,
+            "direction": "higher_is_better"
+          },
+          "seq_write_mbps": {
+            "candidate_value": 6820,
+            "anchor_value": 6695,
+            "pct_of_anchor": 101.9,
+            "direction": "higher_is_better"
+          },
+          "rand_4k_qd1_read_mbps": {
+            "candidate_value": 102.9,
+            "anchor_value": 99.6,
+            "pct_of_anchor": 103.3,
+            "direction": "higher_is_better"
+          },
+          "rand_4k_qd1_write_mbps": {
+            "candidate_value": 305.7,
+            "anchor_value": 381.3,
+            "pct_of_anchor": 80.2,
+            "direction": "higher_is_better"
+          },
+          "sustained_write_mbps": {
+            "candidate_value": 1700,
+            "anchor_value": 460,
+            "pct_of_anchor": 369.6,
+            "direction": "higher_is_better"
+          },
+          "idle_power_w": {
+            "candidate_value": 1.252,
+            "anchor_value": 0.936,
+            "pct_of_anchor": 133.8,
+            "direction": "lower_is_better"
+          },
+          "active_write_power_w": {
+            "candidate_value": 4.03,
+            "anchor_value": 4.42,
+            "pct_of_anchor": 91.2,
+            "direction": "lower_is_better"
+          },
+          "max_power_w": {
+            "candidate_value": 5.92,
+            "anchor_value": 6.2,
+            "pct_of_anchor": 95.5,
+            "direction": "lower_is_better"
+          },
+          "efficiency_mb_per_j": {
+            "candidate_value": 457.5,
+            "anchor_value": 517.1,
+            "pct_of_anchor": 88.5,
+            "direction": "higher_is_better"
+          }
+        }
+      },
+      {
+        "sku_id": "samsung-990-pro-2tb",
+        "platform": "techpowerup-ryzen-x570-gen4",
+        "condition": "2TB, 裸條未加散熱片實測 FLIR 101°C",
+        "anchor_sku_id": "crucial-t500-2tb",
+        "metrics": {
+          "seq_read_mbps": {
+            "candidate_value": 7134.14,
+            "anchor_value": 7110.67,
+            "pct_of_anchor": 100.3,
+            "direction": "higher_is_better"
+          },
+          "seq_write_mbps": {
+            "candidate_value": 6793.73,
+            "anchor_value": 6868.26,
+            "pct_of_anchor": 98.9,
+            "direction": "higher_is_better"
+          },
+          "rand_4k_qd1_read_mbps": {
+            "candidate_value": 84.98,
+            "anchor_value": 94.34,
+            "pct_of_anchor": 90.1,
+            "direction": "higher_is_better"
+          },
+          "rand_4k_qd1_write_mbps": {
+            "candidate_value": 331.69,
+            "anchor_value": 340.04,
+            "pct_of_anchor": 97.5,
+            "direction": "higher_is_better"
+          },
+          "sustained_write_mbps": {
+            "candidate_value": 1700,
+            "anchor_value": 500,
+            "pct_of_anchor": 340,
+            "direction": "higher_is_better"
+          },
+          "full_drive_avg_write_mbps": {
+            "candidate_value": 1800,
+            "anchor_value": 639,
+            "pct_of_anchor": 281.7,
+            "direction": "higher_is_better"
+          },
+          "idle_power_w": {
+            "candidate_value": 0.544,
+            "anchor_value": 0.088,
+            "pct_of_anchor": 618.2,
+            "direction": "lower_is_better"
+          },
+          "active_read_power_w": {
+            "candidate_value": 2.3,
+            "anchor_value": 2.3,
+            "pct_of_anchor": 100,
+            "direction": "lower_is_better"
+          },
+          "active_write_power_w": {
+            "candidate_value": 3.6,
+            "anchor_value": 3.9,
+            "pct_of_anchor": 92.3,
+            "direction": "lower_is_better"
+          },
+          "max_power_w": {
+            "candidate_value": 5.4,
+            "anchor_value": 5.8,
+            "pct_of_anchor": 93.1,
+            "direction": "lower_is_better"
+          },
+          "max_temp_c": {
+            "candidate_value": 101,
+            "anchor_value": 78,
+            "pct_of_anchor": 129.5,
+            "direction": "lower_is_better"
+          },
+          "efficiency_mb_per_j": {
+            "candidate_value": 2833,
+            "anchor_value": 2939,
+            "pct_of_anchor": 96.4,
+            "direction": "higher_is_better"
+          }
+        }
+      },
+      {
+        "sku_id": "samsung-990-pro-4tb",
+        "platform": "tomshardware-quarch-gen4-2024",
+        "condition": "4TB, Windows 11, 50GB Folder Copy + IOMeter Sustained",
+        "anchor_sku_id": "crucial-t500-2tb",
+        "metrics": {
+          "seq_read_mbps": {
+            "candidate_value": 7152,
+            "anchor_value": 7120,
+            "pct_of_anchor": 100.4,
+            "direction": "higher_is_better"
+          },
+          "seq_write_mbps": {
+            "candidate_value": 6877,
+            "anchor_value": 6695,
+            "pct_of_anchor": 102.7,
+            "direction": "higher_is_better"
+          },
+          "rand_4k_qd1_read_mbps": {
+            "candidate_value": 98.1,
+            "anchor_value": 99.6,
+            "pct_of_anchor": 98.5,
+            "direction": "higher_is_better"
+          },
+          "rand_4k_qd1_write_mbps": {
+            "candidate_value": 283,
+            "anchor_value": 381.3,
+            "pct_of_anchor": 74.2,
+            "direction": "higher_is_better"
+          },
+          "sustained_write_mbps": {
+            "candidate_value": 1600,
+            "anchor_value": 460,
+            "pct_of_anchor": 347.8,
+            "direction": "higher_is_better"
+          },
+          "idle_power_w": {
+            "candidate_value": 1.266,
+            "anchor_value": 0.936,
+            "pct_of_anchor": 135.3,
+            "direction": "lower_is_better"
+          },
+          "active_write_power_w": {
+            "candidate_value": 4.54,
+            "anchor_value": 4.42,
+            "pct_of_anchor": 102.7,
+            "direction": "lower_is_better"
+          },
+          "max_power_w": {
+            "candidate_value": 6.22,
+            "anchor_value": 6.2,
+            "pct_of_anchor": 100.3,
+            "direction": "lower_is_better"
+          },
+          "efficiency_mb_per_j": {
+            "candidate_value": 421.1,
+            "anchor_value": 517.1,
+            "pct_of_anchor": 81.4,
+            "direction": "higher_is_better"
+          }
+        }
+      },
+      {
+        "sku_id": "skhynix-platinum-p41-2tb",
+        "platform": "tomshardware-quarch-gen4-2024",
+        "condition": "2TB, Windows 11, 50GB Folder Copy + IOMeter Sustained",
+        "anchor_sku_id": "crucial-t500-2tb",
+        "metrics": {
+          "seq_read_mbps": {
+            "candidate_value": 7171,
+            "anchor_value": 7120,
+            "pct_of_anchor": 100.7,
+            "direction": "higher_is_better"
+          },
+          "seq_write_mbps": {
+            "candidate_value": 6676,
+            "anchor_value": 6695,
+            "pct_of_anchor": 99.7,
+            "direction": "higher_is_better"
+          },
+          "rand_4k_qd1_read_mbps": {
+            "candidate_value": 91.2,
+            "anchor_value": 99.6,
+            "pct_of_anchor": 91.6,
+            "direction": "higher_is_better"
+          },
+          "rand_4k_qd1_write_mbps": {
+            "candidate_value": 359.1,
+            "anchor_value": 381.3,
+            "pct_of_anchor": 94.2,
+            "direction": "higher_is_better"
+          },
+          "sustained_write_mbps": {
+            "candidate_value": 1750,
+            "anchor_value": 460,
+            "pct_of_anchor": 380.4,
+            "direction": "higher_is_better"
+          },
+          "idle_power_w": {
+            "candidate_value": 0.753,
+            "anchor_value": 0.936,
+            "pct_of_anchor": 80.4,
+            "direction": "lower_is_better"
+          },
+          "active_write_power_w": {
+            "candidate_value": 3.98,
+            "anchor_value": 4.42,
+            "pct_of_anchor": 90,
+            "direction": "lower_is_better"
+          },
+          "max_power_w": {
+            "candidate_value": 6.11,
+            "anchor_value": 6.2,
+            "pct_of_anchor": 98.5,
+            "direction": "lower_is_better"
+          },
+          "max_temp_c": {
+            "candidate_value": 86,
+            "anchor_value": 53,
+            "pct_of_anchor": 162.3,
+            "direction": "lower_is_better"
+          },
+          "efficiency_mb_per_j": {
+            "candidate_value": 490.1,
+            "anchor_value": 517.1,
+            "pct_of_anchor": 94.8,
+            "direction": "higher_is_better"
+          }
+        }
+      },
+      {
+        "sku_id": "skhynix-platinum-p41-2tb",
+        "platform": "techpowerup-ryzen-x570-gen4",
+        "condition": "2TB, 裸條連續寫入 FLIR 94°C / SMART 86°C",
+        "anchor_sku_id": "crucial-t500-2tb",
+        "metrics": {
+          "seq_read_mbps": {
+            "candidate_value": 7036,
+            "anchor_value": 7110.67,
+            "pct_of_anchor": 98.9,
+            "direction": "higher_is_better"
+          },
+          "seq_write_mbps": {
+            "candidate_value": 6500,
+            "anchor_value": 6868.26,
+            "pct_of_anchor": 94.6,
+            "direction": "higher_is_better"
+          },
+          "sustained_write_mbps": {
+            "candidate_value": 1750,
+            "anchor_value": 500,
+            "pct_of_anchor": 350,
+            "direction": "higher_is_better"
+          },
+          "full_drive_avg_write_mbps": {
+            "candidate_value": 1973,
+            "anchor_value": 639,
+            "pct_of_anchor": 308.8,
+            "direction": "higher_is_better"
+          },
+          "max_temp_c": {
+            "candidate_value": 94,
+            "anchor_value": 78,
+            "pct_of_anchor": 120.5,
+            "direction": "lower_is_better"
+          }
+        }
+      },
+      {
+        "sku_id": "wd-black-sn850x-2tb",
+        "platform": "tomshardware-quarch-gen4-2024",
+        "condition": "2TB, Windows 11, 50GB Folder Copy + IOMeter Sustained",
+        "anchor_sku_id": "crucial-t500-2tb",
+        "metrics": {
+          "seq_read_mbps": {
+            "candidate_value": 6982,
+            "anchor_value": 7120,
+            "pct_of_anchor": 98.1,
+            "direction": "higher_is_better"
+          },
+          "seq_write_mbps": {
+            "candidate_value": 6676,
+            "anchor_value": 6695,
+            "pct_of_anchor": 99.7,
+            "direction": "higher_is_better"
+          },
+          "rand_4k_qd1_read_mbps": {
+            "candidate_value": 93.6,
+            "anchor_value": 99.6,
+            "pct_of_anchor": 94,
+            "direction": "higher_is_better"
+          },
+          "rand_4k_qd1_write_mbps": {
+            "candidate_value": 373.6,
+            "anchor_value": 381.3,
+            "pct_of_anchor": 98,
+            "direction": "higher_is_better"
+          },
+          "sustained_write_mbps": {
+            "candidate_value": 1600,
+            "anchor_value": 460,
+            "pct_of_anchor": 347.8,
+            "direction": "higher_is_better"
+          },
+          "idle_power_w": {
+            "candidate_value": 1.124,
+            "anchor_value": 0.936,
+            "pct_of_anchor": 120.1,
+            "direction": "lower_is_better"
+          },
+          "active_write_power_w": {
+            "candidate_value": 4.07,
+            "anchor_value": 4.42,
+            "pct_of_anchor": 92.1,
+            "direction": "lower_is_better"
+          },
+          "max_power_w": {
+            "candidate_value": 6.83,
+            "anchor_value": 6.2,
+            "pct_of_anchor": 110.2,
+            "direction": "lower_is_better"
+          },
+          "max_temp_c": {
+            "candidate_value": 85,
+            "anchor_value": 53,
+            "pct_of_anchor": 160.4,
+            "direction": "lower_is_better"
+          },
+          "efficiency_mb_per_j": {
+            "candidate_value": 449.1,
+            "anchor_value": 517.1,
+            "pct_of_anchor": 86.8,
+            "direction": "higher_is_better"
+          }
+        }
+      }
+    ]
   }
 }

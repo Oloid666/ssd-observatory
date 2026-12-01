@@ -6,7 +6,7 @@
       "sku_id": "brand-model-2tb",
       "capacity_tb": 2,
       "target_context": "mac_enclosure",
-      "host_device": "Mac mini M5 Pro",
+      "host_device": "Apple Silicon Mac",
       "enclosure_id": "ugreen-model",
       "bridge_chip": null,
       "firmware_version": null,

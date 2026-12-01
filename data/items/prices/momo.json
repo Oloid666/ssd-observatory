@@ -1,0 +1,8 @@
+{
+  "store_id": "momo",
+  "store_name": "momo 購物網",
+  "snapshot_date": "2026-12-01",
+  "access_status": "rate_limited",
+  "access_notes": "2026-12-01T11:26:40+08:00 直接存取 momoshop.com.tw 回傳 HTTP 403 Forbidden (WAF / 反爬蟲封鎖)。依 Fail-fast 原則立即記錄受限並跳過，不進行重試迴圈或繞過，亦不以歷史猜測價格計入現貨評分。",
+  "offers": []
+}

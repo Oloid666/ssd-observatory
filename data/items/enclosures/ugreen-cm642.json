@@ -1,0 +1,18 @@
+{
+  "enclosure_id": "ugreen-cm642",
+  "brand": "UGREEN",
+  "model": "CM642 (SKU 15976)",
+  "product_name": "UGREEN CM642 USB4 40Gbps M.2 NVMe 主動散熱風扇外接盒",
+  "advertised_rate_gbps": 40,
+  "interface_type": "pcie_tunneling",
+  "usb_spec": "USB4 40Gbps / Thunderbolt 3 & 4 & 5 相容 (PCIe Gen4 x4 Tunneling)",
+  "bridge_chip": "ASM2464PD",
+  "bridge_chip_status": "verified",
+  "effective_cap_mbps": 3800,
+  "macos_negotiation_note": "接 Apple Silicon Mac 背面 Thunderbolt 4/5 / USB4 埠可透過 PCIe Tunneling 跑出 3,100–3,800 MB/s，且 APFS 原生支援 TRIM 與 SMART 穿透；插正面 USB 3 埠則退回 10Gbps (~1,000 MB/s)。雙面顆粒（如 KC3000 2TB/4TB、SN850X 4TB）內部高度極緊，依 CDRInfo 實測需換更薄導熱墊或省略背面墊片；早期韌體於 macOS 偶有高負載斷線，建議更新 ASM2464PD 韌體並使用認證 40Gbps E-Marker 線材。",
+  "max_ssd_thickness_mm": 2.5,
+  "supports_double_sided": true,
+  "thermal_design": "CNC 鋁合金殼＋內建 PWM 渦輪散熱風扇＋導熱矽膠墊＋矽膠防摔套（高負載建議拆套散熱）",
+  "quick_id_hints": ["40Gbps", "USB4", "CM642", "15976", "ASM2464PD", "風扇款"],
+  "source_ids": ["src-ugreen-cm642-15976", "src-ugreen-cm642-cdrinfo", "src-asmedia-asm2464pd", "src-eclecticlight-trim-2025", "src-hkepc-ugreen-usb4"]
+}

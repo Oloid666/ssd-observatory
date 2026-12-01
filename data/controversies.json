@@ -1,5 +1,177 @@
 {
-  "generated_at": "2026-12-01T03:22:50.864Z",
-  "count": 0,
-  "controversies": []
+  "generated_at": "2026-12-01T04:09:55.990Z",
+  "count": 5,
+  "controversies": [
+    {
+      "controversy_id": "01-crucial-t500",
+      "order": 1,
+      "title": "Crucial T500 緩外低速 (~500 MB/s) 寫入懸崖與 USB/Mac 外接相容性爭議",
+      "related_sku_ids": [
+        "crucial-t500-2tb",
+        "crucial-t500-4tb"
+      ],
+      "original_claim": "V0.1 參考清單與社群討論指出 Crucial T500 存在兩項主要缺陷：(1) 全盤連續寫入耗盡 SLC 快取後最低掉速至約 500 MB/s；(2) 對 USB 3 外接盒及 macOS 環境存在相容性不良與斷線問題。",
+      "supporting_evidence": {
+        "summary": "多篇獨立實驗室評測證實緩外降速屬實：TechPowerUp 測得 2TB 版在約 700 GB 連續寫入後掉至 ~500 MB/s（全盤平均 639 MB/s）；Tom's Hardware 在 2TB 與 4TB 測試均錄得 folding 階段劇烈震盪，平均約 460 MB/s（最低觸及 150–850 MB/s 區間）；ComputerBase 實測半盤負載後連續寫入亦顯著下滑。外接方面，社群（MacRumors / Reddit）回報搭配舊款 JMicron JMS583 或未更新韌體之 Realtek RTL9210 橋接晶片、供電不足或無導熱墊過熱時，易發生降速或卸載；且 Crucial Storage Executive 僅支援 Windows，Mac 用戶無法直接更新 T500 韌體。",
+        "source_ids": [
+          "src-v01-oem-sheet",
+          "src-v01-rec-sheet",
+          "src-tpu-crucial-t500-2tb",
+          "src-th-crucial-t500-2tb",
+          "src-th-crucial-t500-4tb",
+          "src-cb-crucial-t500-2tb",
+          "src-community-t500-usb-mac"
+        ]
+      },
+      "counter_evidence": {
+        "summary": "對日常多數使用情境而言，T500 2TB 擁有約 422–700 GB 的大型動態 pSLC 快取（4TB 約 650 GB 級別），短中期爆發寫入可維持 5.4–6.5 GB/s 以上，且隨機讀取、日常混合負載與電源效率極佳（TechPowerUp 測得待機 0.088W、全負載效率極高）。Crucial 亦釋出 P8CR003 / P8CR004 韌體改善寫入一致性和系統穩定性。此外，社群回報顯示在具備充足供電與良好散熱的 ASM2464PD (USB4) 或新版韌體 RTL9210B/RTL9210 外接盒上可正常運作，並非對所有 USB 協議全面不相容。",
+        "source_ids": [
+          "src-tpu-crucial-t500-2tb",
+          "src-sr-crucial-t500-2tb",
+          "src-crucial-t500-fw-support",
+          "src-community-t500-usb-mac"
+        ]
+      },
+      "applicable_limits": "緩外 ~500 MB/s 僅在單次連續寫入超過可用動態 SLC 快取（空盤約 422–700 GB；高填充率時可用快取等比例縮減）或高填充率垃圾回收（GC/folding）期間觸發；外接盒相容性高度取決於橋接晶片型號（避開舊版 JMS583）、橋接韌體版本、USB 供電電流上限與外接盒散熱設計。",
+      "impact_scenario_a": "影響輕微至中等：單面設計（2TB 與 4TB 皆為單面 ~2.3mm）、極佳的低功耗表現與頂級 4K 隨機讀取使 T500 在文書與多工環境表現突出；僅需留意 Mac 用戶購買外接盒時應避開舊款 JMS583 橋接晶片並確保導熱墊貼合。",
+      "impact_scenario_b": "影響顯著（扣分項）：針對大量影音素材寫入、系統鏡像傾倒或長期高填充率（>70–80%）創作碟情境，4 通道 Phison E25 搭配大型動態 pSLC 在 folding 期的 ~460–500 MB/s 表現明顯落後 8 通道 990 PRO / SN850X / P41（1,600–1,800 MB/s），且跨平台韌體維護在純 Mac 環境較不便。",
+      "objective_conclusion": "部分證實但需精確限定邊界：(1) 緩外 ~460–500 MB/s 寫入懸崖是真實存在的物理/韌體架構限制（4CH 控制器 + 大型動態 SLC folding），但僅在超過數百 GB 的連續重度寫入或高填充狀態才會浮現，不代表日常寫入速度只有 500 MB/s；(2) 外接不相容並非全盤封殺，而是集中於特定舊款 USB 橋接晶片（如 JMS583）、供電不足與過熱問題，惟 Mac 用戶無法於 macOS 原生更新韌體確為明確短板。",
+      "status": "partially_confirmed"
+    },
+    {
+      "controversy_id": "02-kingston-kc3000",
+      "order": 2,
+      "title": "Kingston KC3000 2TB/4TB 雙面顆粒、高功耗宣稱與冷資料降速韌體爭議",
+      "related_sku_ids": [
+        "kingston-kc3000-2tb",
+        "kingston-kc3000-4tb"
+      ],
+      "original_claim": "原參考網站宣稱 KC3000 2TB 為雙面顆粒（標註注意）、功耗與發熱高（引原廠 Max 9.9W），且推薦表註明外接盒相容性差、macOS 下會不穩定。",
+      "supporting_evidence": {
+        "summary": "1) 雙面顆粒屬實：Kingston 官方規格書 (MKD-06032024) 明確區分 512GB/1TB 為 2.21mm (SKC3000S)，2TB (SKC3000D/2048G) 與 4TB (SKC3000D/4096G) 為 3.5mm 雙面 PCB；TechPowerUp 與拆解亦確認雙面配置。2) 重寫功耗與溫控：官方規格最大寫入功耗達 9.9W (2TB) / 10.2W (4TB)；TechPowerUp 實測無額外散熱持續寫入表面達 75°C (SMART 73°C) 且薄型石墨烯鋁箔貼片會觸發溫控降速。3) 早期 EIFK31.6 韌體確有 Phison E18 + Micron B47R 常見的舊冷資料讀取降速問題。",
+        "source_ids": [
+          "src-b-kingston-kc3000-datasheet",
+          "src-b-kingston-kc3000-tpu-2tb",
+          "src-b-kingston-kc3000-fw-eifk317"
+        ]
+      },
+      "counter_evidence": {
+        "summary": "1) 原站將官方 Max 9.9W 直接與其他型號之 TechPowerUp 實測功耗並列比較並不精確：TechPowerUp Quarch 實測 KC3000 2TB 的實際加權負載功耗為讀 4.2W / 寫 4.6W、全頁實測峰值 7.4W，且 Mobile L1 ASPM 待機僅 0.077W，並非待機或輕載全程吃滿 9.9W。2) EIFK31.6 冷資料降速已於 2024-07 發布之 EIFK31.7 韌體修正。3) 3.5mm 雙面厚度雖超出部分超薄筆電單面限位，但多數標準 M.2 外接盒（含鋁合金殼＋導熱墊）在機構上仍可安裝；外接掉盤主因多屬外接盒供電瞬間峰值超限或橋接晶片睡眠相容問題，而非 3.5mm 尺寸本身。",
+        "source_ids": [
+          "src-b-kingston-kc3000-tpu-2tb",
+          "src-b-kingston-kc3000-fw-eifk317",
+          "src-b-kingston-kc3000-sr"
+        ]
+      },
+      "applicable_limits": "僅適用於 2TB (SKC3000D/2048G) 與 4TB (SKC3000D/4096G)；512GB/1TB (SKC3000S) 為 2.21mm 單面結構。TechPowerUp 7.4W 實測峰值僅針對 2TB，4TB 僅有原廠 10.2W 標稱值與拆解資料。",
+      "impact_scenario_a": "在情境 A（Gen3 單面筆電）直接於第一層硬性閘門判為 fail：2TB 版確為雙面 3.5mm 顆粒，未確認筆電背面 M.2 槽有額外空間前存在物理干涉風險，且實測 4.2W/4.6W 負載功耗明顯高於 MAP1602/SM2268XT2 世代無 DRAM 方案。",
+      "impact_scenario_b": "在情境 B（Apple Silicon Mac + UGREEN 外接盒）不因雙面而淘汰（3.5mm 可裝入多數支援雙面之鋁合金外接盒），但因峰值功耗（實測 7.4W / 標稱 9.9–10.2W）較高，若搭配舊款 USB 匯流排供電較緊的外接盒或未貼妥導熱墊，長時間大檔寫入有過熱降速與瞬間供電壓力；且在 10Gbps/USB4 外接盒下其 7000 MB/s 與 2GB DRAM 高持續寫入優勢多數被介面瓶頸吃掉。建議若購入務必先確認升級至 EIFK31.7 韌體。",
+      "objective_conclusion": "KC3000 2TB/4TB 雙面顆粒與高負載發熱屬於實質硬體特性（非誤傳），應排除於單面筆電情境；但其日常實測功耗為 4.2–4.6W（峰值 7.4W），原站混用官方 9.9W 誇大了與實測對照組的落差。在 Mac AI 模型讀取為主的外接盒情境下性價比不如省電單面款，且購買後應以 Kingston SSD Manager 升級至 EIFK31.7 韌體。",
+      "status": "verified_resolved"
+    },
+    {
+      "controversy_id": "03-samsung-990-evo-plus",
+      "order": 3,
+      "title": "Samsung 990 EVO Plus 低功耗實測表現、無 DRAM (HMB) 與 Mac 外接適用性",
+      "related_sku_ids": [
+        "samsung-990-evo-plus-2tb",
+        "samsung-990-evo-plus-4tb"
+      ],
+      "original_claim": "V0.1 推薦清單將 Samsung 990 EVO Plus 評為「TLC 良心、低功耗、單面 4TB、極適合筆電與 Mac 外接盒」的首選方案；同時社群亦有疑問關注其無 DRAM（僅靠 HMB）架構在 USB 外接盒無法啟用 HMB 時是否會拖累表現或影響穩定度。",
+      "supporting_evidence": {
+        "summary": "多項獨立資料驗證其筆電與外接優勢：Samsung 官方規格與 XFastest 4TB 實測確認 2TB 與 4TB 皆為單面 M.2 2280（2.38mm）且採用 V8 236 層 TLC（1200/2400 TBW）。Tom's Hardware Quarch 實測顯示 2TB 版在 50GB 拷貝測試創下全場最低平均功耗 2.94W（峰值僅 4.56W）與極佳每瓦效能，滿載溫度僅約 65°C（無額外散熱片，無降速）；4TB 搭配基本散熱片僅約 51°C。更關鍵的是，2TB 在全盤寫入耗盡約 265–300 GB 動態 SLC 後仍可維持 ~1,500 MB/s 穩定緩外寫入（4TB 達 ~1,800 MB/s），且社群回報搭配 ASM2464PD (USB4) 與 RTL9210B 在 macOS 環境連線極穩定。",
+        "source_ids": [
+          "src-v01-rec-sheet",
+          "src-samsung-990-evo-plus-ds",
+          "src-th-samsung-990evo-plus-2tb",
+          "src-th-crucial-p310-2tb",
+          "src-sr-samsung-990evo-plus",
+          "src-xfastest-990evo-plus-4tb",
+          "src-community-t500-usb-mac"
+        ]
+      },
+      "counter_evidence": {
+        "summary": "兩項細節需客觀修正與補充：(1) 在 Tom's Hardware 關閉 ASPM/LPM 的桌機測試平台下，990 EVO Plus 2TB 待機功耗為 1.086W，略高於 P41 (0.753W)、P310 (0.781W) 與 T500 (0.936W)（但開啟 APST/L1.2 時官方規格僅 60 mW / 5 mW）；(2) 本機 PCIe 可透過 HMB 借用主機記憶體補齊無 DRAM 短板，但在標準 USB / Thunderbolt-USB 橋接外接盒（尤其 macOS）無法通過 USB 協議透傳 HMB，重度隨機寫入或極高佇列負載下無法享有 DRAM 快取優勢；此外部分媒體（如 StorageReview）實測的是含多數高負載情境，不能直接將 Samsung 官方平均讀寫功耗（2TB 4.6W/4.2W；4TB 5.5W/4.8W）與不同測試儀器數值混比。",
+        "source_ids": [
+          "src-samsung-990-evo-plus-ds",
+          "src-th-crucial-p310-2tb",
+          "src-sr-samsung-990evo-plus",
+          "src-community-t500-usb-mac"
+        ]
+      },
+      "applicable_limits": "低功耗優勢在主動讀寫（筆記型電腦續航、USB 外接供電上限受限情境）最顯著；無 HMB 的折損僅出現在外接盒下的重度隨機/高佇列小檔寫入，對外接影音歸檔、備份與 Time Machine 等連續/一般讀寫影響有限。",
+      "impact_scenario_a": "高度正面（強力優勢）：單面 2TB/4TB、TLC 顆粒、極低主動寫入功耗與溫控（4.56W 峰值遠低於 990 PRO/SN850X 的 6–7W）、macOS USB 外接穩定度高，同時避開 T500 的緩外 500 MB/s 掉速問題。",
+      "impact_scenario_b": "正面偏穩健（次旗艦表現）：雖然高佇列極限寫入與外接無 HMB 的重度隨機存取不如內建 2–4GB DRAM 的 990 PRO / SN850X，但 2TB ~1,500 MB/s 與 4TB ~1,800 MB/s 的平穩緩外 TLC 寫入與低發熱，使其在創作與長時間負載同樣具有極高可用性。",
+      "objective_conclusion": "整體定位獲得實測充分支持並可列為已驗證結論：990 EVO Plus 確為目前同時兼顧單面至 4TB、V8 TLC 耐久、極低主動功耗與穩定 ~1,500–1,800 MB/s 緩外寫入的均衡主力碟；僅需補充說明外接模式不支援 HMB（不影響穩定度，但限制重度隨機表現）且桌機無 ASPM 待機約 1.09W 並非全場最低。",
+      "status": "verified_resolved"
+    },
+    {
+      "controversy_id": "04-kingston-nv3",
+      "order": 4,
+      "title": "Kingston NV3 Multi-BOM 換料現況、買前辨識可行性與保固/溫控表現",
+      "related_sku_ids": [
+        "kingston-nv3-2tb"
+      ],
+      "original_claim": "原參考網站稱 Kingston NV3 有「大雜燴 14 版」主控與 QLC/TLC 混用，僅適合輕度負載，持續寫入僅 200 MB/s、滿盤平均 300 MB/s。",
+      "supporting_evidence": {
+        "summary": "1) Multi-BOM 混料政策屬實：TechPowerUp 評測明確指出金士頓在 NV3 延續 NV2 不保證固定主控/顆粒的策略（評論提及統計過約 15 種組合），僅保證 6000/5000 MB/s 與 640 TBW 下限。已記錄組合包括 Silicon Motion SM2268XT2 + Kioxia 162L BiCS6 QLC（TPU 評測樣品）、Phison E27T + Kioxia BiCS6 或 Micron 232L B58R TLC、TenaFe TC2201 + YMTC X3-6070 QLC 等。2) 買前無法精準辨識：零售外盒 (SNV3S/2000G) 不標註主控與顆粒批次，必須拆封上機以 Flash ID / CrystalDiskInfo / 韌體前綴辨識，購買前不可預知。3) TPU 實測 QLC 樣品出緩後確實驟降至 200 MB/s（508 GB 全盤 pSLC 耗盡後），全碟平均 307 MB/s，且 4K 隨機混合僅 22K IOPS。",
+        "source_ids": [
+          "src-b-kingston-nv3-official",
+          "src-b-kingston-nv3-tpu-2tb",
+          "src-b-kingston-nv3-bom-variants"
+        ]
+      },
+      "counter_evidence": {
+        "summary": "1) 實測日常效能與功耗明顯優於前代 NV2：TechPowerUp 實測 2TB 版 Quarch 待機僅 0.111W (Mobile L1 ASPM)、讀 2.0W、寫 2.3W、最大僅 3.9W，屬極省電世代，85% 滿載日常應用測試效能可追平部分舊款 TLC 碟（如 970 EVO Plus / 980 Pro 區間）。2) 保固已從早期 3 年升級：雖早期外盒與 TPU 評測記載為 3 年保，金士頓官方後續已將台灣與全球 NV3 系列統一更新為 5 年有限保固（640 TBW 先到為準）。3) 原站未提及其 SMART 溫度低報現象：TPU 熱像儀實測裸條表面達 86°C 時 SMART 僅回報 71°C，且無散熱片寫入約 40 秒即觸發積極溫控降速。",
+        "source_ids": [
+          "src-b-kingston-nv3-tpu-2tb",
+          "src-b-kingston-nv3-official"
+        ]
+      },
+      "applicable_limits": "以上 TPU 實測數據僅對應 SM2268XT2 + Kioxia 162L QLC 樣品 (韌體 SDQ00103) 之 2TB 版本；若買到 E27T + TLC 或 TC2201 + YMTC QLC 批次，出緩寫入、功耗與溫控表現皆可能不同，且買前無法鎖定批次。",
+      "impact_scenario_a": "情境 A（Gen3 筆電）為 2TB 單面 2.3mm 且功耗極低（0.111W 待機 / 2.0W 讀），硬性閘門為 pass；但因高換料風險、QLC 出緩 200 MB/s 與無散熱片易降速，只建議在顯著低價時作為輕度文書預算選擇，不宜作為重寫入系統碟。",
+      "impact_scenario_b": "情境 B（Mac 外接盒 AI 模型讀取）因以大檔讀取為主、寫入頻率低且外接盒本身帶鋁殼散熱，QLC 出緩速度並非主要瓶頸，單面低功耗反而有助於 USB 供電穩定；但面對確定為 TLC 且價格相近的競品（如 NM790 或 MP44）時，NV3 640 TBW 與未知主控風險使其綜合評價居下風。",
+      "objective_conclusion": "Kingston NV3 確實存在高度 Multi-BOM 換料與 QLC 為主的結構性不確定性，消費者購買前無法透過型號 SNV3S/2000G 區分主控與 TLC/QLC 顆粒；惟其最新批次功耗極低且台灣已提供 5 年保固，並非全面劣質，應依實際台灣現貨價差定位為『嚴格限低價、輕寫入用途』之預算候選。",
+      "status": "partially_confirmed"
+    },
+    {
+      "controversy_id": "05-teamgroup-mp44-series",
+      "order": 5,
+      "title": "TEAMGROUP MP44 / MP44L / MP44Q 架構差異、單雙面實拍、換料與 TBW 規格書矛盾",
+      "related_sku_ids": [
+        "teamgroup-mp44-2tb",
+        "teamgroup-mp44-4tb",
+        "teamgroup-mp44l-2tb",
+        "teamgroup-mp44q-2tb",
+        "teamgroup-mp44q-4tb"
+      ],
+      "original_claim": "TEAMGROUP MP44 系列命名極為接近，網路評測與不同時期官方文件出現 MP44L 2TB 1200 vs 640 TBW、MP44 2TB 2500 vs 1000 TBW 等劇烈矛盾，且需釐清 2TB/4TB 是否全為單面與 4TB 性價比定位。",
+      "supporting_evidence": {
+        "summary": "1) 官方文件確有明確下修矛盾：對比 TEAMGROUP 現行官方規格 PDF (mp44-en.pdf、mp44l-en.pdf、mp44q-en.pdf) 與官方保固總表 (ssd-tbw-list.pdf) 及首發評測（Tom's Hardware / TechPowerUp）：\n- MP44 2TB：2023 首發評測載明 2,500 TBW、7,400/7,000 MB/s -> 保固表曾列 1,024 TBW -> 現行官方 PDF 與 TBW 總表下修為 1,000 TBW、7,000/6,000 MB/s。\n- MP44 4TB：首發載明 3,000 TBW、7,400/6,900 MB/s -> 曾列 2,048 TBW -> 現行下修為 2,000 TBW、7,000/6,000 MB/s。\n- MP44L 2TB：首發載明 1,200 TBW -> 現行官方 PDF 與 TBW 總表大幅下修為 640 TBW（有趣的是同廠牌雙胞胎產品線 T-FORCE Z44L 2TB 在同一份 ssd-tbw-list.pdf 第 2 頁仍標示 1,200 TBW，Z44A7 2TB 仍標示 2,500 TBW）。\n- MP44Q 2TB/4TB：TPU 2025-03 評測當時標 1,024 / 2,048 TBW（7,000/6,600 或 7,400/6,500），現行官方 PDF 與 TBW 總表為 1,000 / 2,000 TBW（7,000/5,900 MB/s）。\n2) 主控/NAND 換料紀錄：MP44 主流為 Maxio MAP1602 + YMTC 232L TLC，但社群與媒體拆解已記錄到個別批次混用其他方案（如 Phison E18 + BiCS5）；MP44L 主流為 Phison E21T + Micron 176L TLC，亦有跨批變動紀錄；MP44Q 則明確標示 3D QLC（TPU 實測為 MAP1602A + YMTC 232L QLC）。",
+        "source_ids": [
+          "src-b-teamgroup-mp44-official-pdf",
+          "src-b-teamgroup-mp44l-official-pdf",
+          "src-b-teamgroup-mp44q-official-pdf",
+          "src-b-teamgroup-tbw-list-pdf",
+          "src-b-teamgroup-mp44-th",
+          "src-b-teamgroup-mp44l-th",
+          "src-b-teamgroup-mp44-bom-reddit"
+        ]
+      },
+      "counter_evidence": {
+        "summary": "1) 單雙面與物理厚度高度一致：經官方尺寸表與 Tom's Hardware / TechPowerUp / PCMag 拆解確認，MP44 (2TB/4TB, 3.7mm)、MP44L (2TB, 2.25mm)、MP44Q (2TB/4TB, 3.7mm) 目前查證皆為單面 PCB 設計，無厚散熱片（僅 <1mm 石墨烯鋁箔標籤），對筆電與外接盒機構極為友善。2) MAP1602 世代能效極佳：Tom's Hardware 實測 MP44 2TB 複製功耗僅 3.01W (效率 627.2 MB/s/W)、Max 4.32W、溫度 <60°C；TechPowerUp 實測 MP44Q 2TB Mobile Idle 僅 0.038W、Read 2.4W、Write 2.8W、Max 4.5W。3) MP44Q 2TB/4TB 雖為 QLC 且出緩後掉至 160 MB/s，但其 500 TBW/TB（1000/2000 TBW）明顯高於一般 QLC 碟（NV3/Basic 僅 300–320 TBW/TB）。",
+        "source_ids": [
+          "src-b-teamgroup-mp44-th",
+          "src-b-teamgroup-mp44q-tpu-2tb",
+          "src-b-teamgroup-mp44q-th-pcmag",
+          "src-b-teamgroup-mp44-fps"
+        ]
+      },
+      "applicable_limits": "MP44L 2TB 缺乏同容量獨立媒體實測（Tom's Hardware 與 TPU 僅測 1TB，依本專案規則不跨容量套用）；MP44 4TB 與 MP44Q 4TB 亦無完整獨立媒體實測數據，僅有官方規格與 2TB 架構對照，Tier 1/2 實測欄位維持 unknown。所有官方現行規格以購買時之 TEAMGROUP 官網與 ssd-tbw-list.pdf 為準。",
+      "impact_scenario_a": "MP44 2TB、MP44L 2TB、MP44Q 2TB 皆為單面無厚散熱片，全數通過筆電硬性閘門。其中 MP44 2TB 在 TLC、低功耗與溫控（<60–64°C）上條件優異，但須標註靜默下修 TBW（2500->1000）與換料風險；MP44L 2TB 因缺乏 2TB 獨立實測及 TBW 降至 640，需視覆蓋率與價格決定；MP44Q 2TB 則受限於 QLC 出緩 160 MB/s，僅適合極輕度讀多寫少筆電用途。",
+      "impact_scenario_b": "情境 B（Mac 外接盒 AI 模型與素材讀取）下，MP44 4TB 與 MP44Q 4TB 的單面 4TB 特性與低功耗極有價值：若 MP44 4TB 每 TB 價差合理，屬兼具 TLC 與單面的高容量首選候選；MP44Q 4TB 若每 TB 明顯低價，因 AI 模型以循序讀取為主（Burst/讀取可吃滿介面）、出緩寫入影響低，具備高容量預算價值，但須明確警語「大量寫入超過動態 SLC 快取後將降至 ~160 MB/s」。",
+      "objective_conclusion": "TEAMGROUP MP44 系列確實存在嚴重的跨時期規格書下修與批次換料爭議（MP44 2TB 2500->1000 TBW、MP44L 2TB 1200->640 TBW），舊評測文章中的高 TBW 不可直接套用於現行市售貨號。不過就機構與能效而言，MP44/MP44L/MP44Q 在 2TB 與 4TB 皆維持單面薄型與極佳省電表現；選購時必須以現行官方規格（1000/2000 TBW 與 640 TBW）及台灣即時現貨價差為準，並依 TLC（MP44）與 QLC（MP44Q）區分寫入工作負載。",
+      "status": "verified_resolved"
+    }
+  ]
 }

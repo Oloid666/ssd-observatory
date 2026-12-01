@@ -1,5 +1,2590 @@
 {
-  "generated_at": "2026-12-01T03:22:50.864Z",
-  "count": 0,
-  "sources": []
+  "generated_at": "2026-12-01T04:09:55.990Z",
+  "count": 126,
+  "sources": [
+    {
+      "source_id": "src-apple-jms583-disconnect",
+      "title": "JMicron JMS583 NVMe Enclosure Disconnect Reports on macOS",
+      "publisher": "Apple Support Communities",
+      "url": "https://discussions.apple.com/thread/252112565",
+      "published_date": "2021",
+      "accessed_date": "2026-12-01",
+      "applicable_capacities_tb": [
+        2,
+        4
+      ],
+      "applicable_skus": [],
+      "test_conditions": "macOS external NVMe disconnects on JMS583 thermal/power spikes",
+      "revision_firmware": null,
+      "evidence_type": "community",
+      "credibility": "medium",
+      "notes": "",
+      "group_id": "enclosure-tw-sources"
+    },
+    {
+      "source_id": "src-apple-mac-mini-tw-specs",
+      "title": "Mac mini 技術規格 (繁體中文)",
+      "publisher": "Apple Taiwan",
+      "url": "https://www.apple.com/tw/mac-mini/specs/",
+      "published_date": "2026",
+      "accessed_date": "2026-12-01",
+      "applicable_capacities_tb": [
+        2,
+        4
+      ],
+      "applicable_skus": [],
+      "test_conditions": "Apple 官方連接與擴充規格：正面 2x USB-C (USB 3 10Gb/s)，背面標準機型 3x Thunderbolt 4 (40Gb/s) / 高階機型 3x Thunderbolt 5 (120Gb/s, USB4 40Gb/s)，未支援 USB 3.2 Gen 2x2 (20Gb/s)。",
+      "revision_firmware": null,
+      "evidence_type": "official",
+      "credibility": "high",
+      "notes": "",
+      "group_id": "enclosure-tw-sources"
+    },
+    {
+      "source_id": "src-apple-mac-mini-us-specs",
+      "title": "Mac mini Technical Specifications",
+      "publisher": "Apple",
+      "url": "https://www.apple.com/mac-mini/specs/",
+      "published_date": "2026",
+      "accessed_date": "2026-12-01",
+      "applicable_capacities_tb": [
+        2,
+        4
+      ],
+      "applicable_skus": [],
+      "test_conditions": "Official port specs confirming front 10Gb/s USB 3 and rear Thunderbolt 4/5 + USB4 40Gb/s.",
+      "revision_firmware": null,
+      "evidence_type": "official",
+      "credibility": "high",
+      "notes": "",
+      "group_id": "enclosure-tw-sources"
+    },
+    {
+      "source_id": "src-asmedia-asm2364",
+      "title": "ASMedia ASM2364 Product Specification",
+      "publisher": "ASMedia Technology",
+      "url": "https://www.asmedia.com.tw/zh-Hant/product/BD5YqfdsPDqXFqi3/BF2yq24XzDuS5Tr4.html",
+      "published_date": "2020",
+      "accessed_date": "2026-12-01",
+      "applicable_capacities_tb": [
+        2,
+        4
+      ],
+      "applicable_skus": [],
+      "test_conditions": "USB 3.2 Gen 2x2 (20Gbps) to PCIe Gen3 x4 NVMe bridge IC",
+      "revision_firmware": null,
+      "evidence_type": "official",
+      "credibility": "high",
+      "notes": "",
+      "group_id": "enclosure-tw-sources"
+    },
+    {
+      "source_id": "src-asmedia-asm2464pd",
+      "title": "ASMedia ASM2464PD Product Specification",
+      "publisher": "ASMedia Technology",
+      "url": "https://www.asmedia.com.tw/product/802zX91Yw3tsFgm4/C64ZX59yu4sY1GW5.html",
+      "published_date": "2023",
+      "accessed_date": "2026-12-01",
+      "applicable_capacities_tb": [
+        2,
+        4
+      ],
+      "applicable_skus": [],
+      "test_conditions": "USB4 40Gbps / Thunderbolt 3/4 PCIe Gen4 x4 tunneling bridge IC",
+      "revision_firmware": null,
+      "evidence_type": "official",
+      "credibility": "high",
+      "notes": "",
+      "group_id": "enclosure-tw-sources"
+    },
+    {
+      "source_id": "src-b-kingston-kc3000-4tb-specs-review",
+      "title": "Kingston KC3000 4TB Specifications, Teardown & Review Summary (TweakTown / The SSD Review)",
+      "publisher": "TweakTown / The SSD Review",
+      "url": "https://www.kingston.com/en/ssd/kc3000-nvme-m2-solid-state-drive",
+      "published_date": "2022-05",
+      "accessed_date": "2026-12-01",
+      "applicable_capacities_tb": [
+        4
+      ],
+      "applicable_skus": [
+        "kingston-kc3000-4tb"
+      ],
+      "test_conditions": "SKC3000D/4096G 4TB 雙面 PCB、Phison E18 + Micron 176L B47R + 4GB DDR4 DRAM",
+      "revision_firmware": null,
+      "evidence_type": "teardown",
+      "credibility": "high",
+      "notes": "確認 4TB 為雙面 PCB 並搭載 4GB DDR4 DRAM；CrystalDiskMark 4K Q1T1 讀約 75-92 MB/s、寫約 220-365 MB/s 區間報告，高寫入需主機板散熱片",
+      "group_id": "core-b-sources"
+    },
+    {
+      "source_id": "src-b-kingston-kc3000-datasheet",
+      "title": "Kingston KC3000 PCIe 4.0 NVMe M.2 SSD Datasheet (MKD-06032024)",
+      "publisher": "Kingston Technology",
+      "url": "https://www.kingston.com/datasheets/KC3000_us.pdf",
+      "published_date": "2024-06",
+      "accessed_date": "2026-12-01",
+      "applicable_capacities_tb": [
+        2,
+        4
+      ],
+      "applicable_skus": [
+        "kingston-kc3000-2tb",
+        "kingston-kc3000-4tb"
+      ],
+      "test_conditions": "原廠規格表；2048GB (SKC3000D/2048G) 與 4096GB (SKC3000D/4096G) 皆為 3.5mm 雙面設計",
+      "revision_firmware": null,
+      "evidence_type": "official",
+      "credibility": "high",
+      "notes": "官方標稱 2TB/4TB 循序讀寫 7000/7000 MB/s、隨機 1M/1M IOPS、TBW 1600/3200、5年保固、Idle 50mW、Avg 0.36W、Max Read 2.8W/2.7W、Max Write 9.9W/10.2W",
+      "group_id": "core-b-sources"
+    },
+    {
+      "source_id": "src-b-kingston-kc3000-fw-eifk317",
+      "title": "Kingston KC3000 / FURY Renegade Firmware EIFK31.7 Release Notes & Community Verification",
+      "publisher": "Kingston Technology / Reddit / Tech Communities",
+      "url": "https://www.kingston.com/en/ssd/kc3000-nvme-m2-solid-state-drive",
+      "published_date": "2024-07",
+      "accessed_date": "2026-12-01",
+      "applicable_capacities_tb": [
+        2,
+        4
+      ],
+      "applicable_skus": [
+        "kingston-kc3000-2tb",
+        "kingston-kc3000-4tb"
+      ],
+      "test_conditions": "Phison E18 + Micron B47R 冷資料讀取降速修正韌體",
+      "revision_firmware": "EIFK31.7",
+      "evidence_type": "official",
+      "credibility": "high",
+      "notes": "EIFK31.6 存在舊檔案冷資料讀取降速問題，2024-07 發布之 EIFK31.7 已透過 Kingston SSD Manager 修正",
+      "group_id": "core-b-sources"
+    },
+    {
+      "source_id": "src-b-kingston-kc3000-sr",
+      "title": "Kingston KC3000 SSD Review",
+      "publisher": "StorageReview",
+      "url": "https://www.storagereview.com/review/kingston-kc3000-ssd-review",
+      "published_date": "2021-11",
+      "accessed_date": "2026-12-01",
+      "applicable_capacities_tb": [
+        2
+      ],
+      "applicable_skus": [
+        "kingston-kc3000-2tb"
+      ],
+      "test_conditions": "2TB 測試平台，Blackmagic 與 64K/4K FIO",
+      "revision_firmware": null,
+      "evidence_type": "lab_review",
+      "credibility": "high",
+      "notes": "Blackmagic 5.59 GB/s 讀 / 5.80 GB/s 寫；64K 循序讀 6.62 GB/s、4K 隨機讀 585,182 IOPS",
+      "group_id": "core-b-sources"
+    },
+    {
+      "source_id": "src-b-kingston-kc3000-tpu-2tb",
+      "title": "Kingston KC3000 2 TB Review - Faster Than Samsung 980 Pro",
+      "publisher": "TechPowerUp",
+      "url": "https://www.techpowerup.com/review/kingston-kc3000/",
+      "published_date": "2021-11-18",
+      "accessed_date": "2026-12-01",
+      "applicable_capacities_tb": [
+        2
+      ],
+      "applicable_skus": [
+        "kingston-kc3000-2tb"
+      ],
+      "test_conditions": "2TB (SKC3000D/2048G), Windows 10/11, Phison PS5018-E18 + Micron 176L B47R TLC + 2GB DDR4-2666, 80% 滿載實測與 Quarch 功耗追蹤",
+      "revision_firmware": "EIFK31.6",
+      "evidence_type": "lab_review",
+      "credibility": "high",
+      "notes": "實測 SLC 快取 643 GB、全碟平均寫入近 2000 MB/s、FLIR 表面最高溫 75°C (SMART 73°C)、原薄片易降速；於後續 TPU 2024 功耗圖表追蹤得 Mobile Idle 0.077W / Read 4.2W / Write 4.6W / Max 7.4W",
+      "group_id": "core-b-sources"
+    },
+    {
+      "source_id": "src-b-kingston-nv3-bom-variants",
+      "title": "Kingston NV3 Multi-BOM Variants & Retail Component Lottery Reports",
+      "publisher": "Tom's Hardware / APH Networks / Reddit / HKEPC",
+      "url": "https://www.tomshardware.com/pc-components/ssds",
+      "published_date": "2024-10",
+      "accessed_date": "2026-12-01",
+      "applicable_capacities_tb": [
+        2
+      ],
+      "applicable_skus": [
+        "kingston-nv3-2tb"
+      ],
+      "test_conditions": "多批次零售拆解與軟體辨識回報整理（含 SM2268XT2+BiCS6 QLC、Phison E27T+BiCS6/Micron B58R TLC、TenaFe TC2201+YMTC X3-6070 QLC 等）",
+      "revision_firmware": null,
+      "evidence_type": "community",
+      "credibility": "medium",
+      "notes": "金士頓官方採 Multi-BOM 政策，外盒無版本代碼可供買前辨識主控與 TLC/QLC 顆粒",
+      "group_id": "core-b-sources"
+    },
+    {
+      "source_id": "src-b-kingston-nv3-official",
+      "title": "Kingston NV3 PCIe 4.0 NVMe SSD Official Specifications & 5-Year Warranty Update",
+      "publisher": "Kingston Technology",
+      "url": "https://www.kingston.com/en/ssd/nv3-nvme-pcie-ssd",
+      "published_date": "2024-08",
+      "accessed_date": "2026-12-01",
+      "applicable_capacities_tb": [
+        2
+      ],
+      "applicable_skus": [
+        "kingston-nv3-2tb"
+      ],
+      "test_conditions": "原廠規格表 (SNV3S/2000G)；標註採 Multi-BOM 供料不鎖定單一主控/NAND",
+      "revision_firmware": null,
+      "evidence_type": "official",
+      "credibility": "high",
+      "notes": "官方 2TB 標稱 6000/5000 MB/s、640 TBW、2.3mm 單面 M.2 2280；早期上市標示 3 年保固，後續台灣與官方條款更新為 5 年有限保固",
+      "group_id": "core-b-sources"
+    },
+    {
+      "source_id": "src-b-kingston-nv3-tpu-2tb",
+      "title": "Kingston NV3 Review - Much Improved Over NV2 (2 TB)",
+      "publisher": "TechPowerUp",
+      "url": "https://www.techpowerup.com/review/kingston-nv3/",
+      "published_date": "2024-08-30",
+      "accessed_date": "2026-12-01",
+      "applicable_capacities_tb": [
+        2
+      ],
+      "applicable_skus": [
+        "kingston-nv3-2tb"
+      ],
+      "test_conditions": "2TB (SNV3S/2000G), SM2268XT2 + Kioxia 162L BiCS6 QLC + 64MB HMB, Quarch QTL1999 功耗與 85% 滿載實測",
+      "revision_firmware": "SDQ00103",
+      "evidence_type": "lab_review",
+      "credibility": "high",
+      "notes": "CDM 6234.27/5743.93 MB/s、4K Q1T1 81.69/338.80 MB/s；Quarch Idle Mobile 0.111W (Desktop 0.58W)、Read 2.0W、Write 2.3W、Max 3.9W；SLC 508GB、出緩 200 MB/s、全碟平均 307 MB/s；FLIR 表面 86°C (SMART 低報為 71°C)、無散熱片約 40 秒降速；文內指出與 NV2 同樣不保證固定料號（曾記錄 15 種組合）",
+      "group_id": "core-b-sources"
+    },
+    {
+      "source_id": "src-b-kingston-tw-warranty-service",
+      "title": "Kingston 台灣授權代理商與授權換修中心保固說明",
+      "publisher": "Kingston Technology Taiwan / 聯強 / 捷元 / 群環",
+      "url": "https://www.kingston.com/tw/support",
+      "published_date": "2025-01",
+      "accessed_date": "2026-12-01",
+      "applicable_capacities_tb": [
+        2,
+        4
+      ],
+      "applicable_skus": [
+        "kingston-kc3000-2tb",
+        "kingston-kc3000-4tb",
+        "kingston-nv3-2tb"
+      ],
+      "test_conditions": "台灣公司貨代理與授權換修通路",
+      "revision_firmware": null,
+      "evidence_type": "official",
+      "credibility": "high",
+      "notes": "台灣代理包含聯強國際、捷元、群環科技等，並設有全台 Kingston 授權換修中心",
+      "group_id": "core-b-sources"
+    },
+    {
+      "source_id": "src-b-kioxia-basic-4gamers",
+      "title": "KIOXIA EXCERIA BASIC PCIe Gen4 NVMe SSD 2TB 實測評測",
+      "publisher": "4Gamers Taiwan",
+      "url": "https://www.4gamers.com.tw/news/detail/68593/kioxia-exceria-basic-pcie-gen4-nvme-ssd-review",
+      "published_date": "2025-12",
+      "accessed_date": "2026-12-01",
+      "applicable_capacities_tb": [
+        2
+      ],
+      "applicable_skus": [
+        "kioxia-exceria-basic-2tb"
+      ],
+      "test_conditions": "2TB 台灣市售樣品實測（SMI SM2268XT2F + BiCS8 QLC 單面），裸條與含主機板散熱片溫測",
+      "revision_firmware": null,
+      "evidence_type": "lab_review",
+      "credibility": "high",
+      "notes": "CDM Seq 7463/6838 MB/s；裸條待機 38°C / 燒機最高 66°C；加散熱片待機 33°C / 燒機最高 52°C；確認台灣公司貨由富基電通與捷元代理",
+      "group_id": "core-b-sources"
+    },
+    {
+      "source_id": "src-b-kioxia-basic-jisakuhibi",
+      "title": "「KIOXIA EXCERIA BASIC 2TB」をレビュー。QLC型BiCS8で省電力、高性能、高コスパを実現！",
+      "publisher": "自作とゲームと趣味の日々 (jisakuhibi.jp)",
+      "url": "https://jisakuhibi.jp/kioxia-exceria-basic-2tb-ssd-ck20n4bn",
+      "published_date": "2025-12",
+      "accessed_date": "2026-12-01",
+      "applicable_capacities_tb": [
+        2
+      ],
+      "applicable_skus": [
+        "kioxia-exceria-basic-2tb"
+      ],
+      "test_conditions": "2TB (SSD-CK2.0N4B/N = LSF10Z002TG8), Windows 11, SMI SM2268XT2 + KIOXIA 218L BiCS8 QLC, GPU Power Tester 實測",
+      "revision_firmware": null,
+      "evidence_type": "lab_review",
+      "credibility": "high",
+      "notes": "CDM 8.0.4: Seq Read 7479.55 / Write 6845.45 MB/s、4K Q1T1 Read 90.56 / Write 255.93 MB/s；功耗 Idle ASPM 0.03W (Desktop 0.59W)、Seq Read 3.18W、Seq Write 3.35-3.39W、Max ~3.5W；SLC 快取空盤最大 340GB（剩餘空間<500GB 降為 20GB 固定）、出緩 738->348 MB/s",
+      "group_id": "core-b-sources"
+    },
+    {
+      "source_id": "src-b-kioxia-basic-tw-official",
+      "title": "KIOXIA EXCERIA BASIC NVMe SSD 台灣官方規格頁 (LSF10Z002TG8)",
+      "publisher": "KIOXIA Taiwan",
+      "url": "https://tw.kioxia.com/zh-tw/personal/ssd/exceria-basic.html",
+      "published_date": "2025-11",
+      "accessed_date": "2026-12-01",
+      "applicable_capacities_tb": [
+        2
+      ],
+      "applicable_skus": [
+        "kioxia-exceria-basic-2tb"
+      ],
+      "test_conditions": "原廠 2TB 規格表 (PN: LSF10Z002TG8, M.2 2280-S3-M 單面, PCIe Gen4 x4, NVMe 2.0d)",
+      "revision_firmware": null,
+      "evidence_type": "official",
+      "credibility": "high",
+      "notes": "BiCS FLASH QLC；循序讀寫 7300/6800 MB/s、隨機 1000K/1250K IOPS、600 TBW、5 年保固、尺寸 80.15x22.15x2.38mm、功耗 2TB Active 4.3W (typ.) / PS3 50mW / PS4 3mW",
+      "group_id": "core-b-sources"
+    },
+    {
+      "source_id": "src-b-kioxia-g2-fw-advisory",
+      "title": "KIOXIA EXCERIA G2 Firmware Security & Stability Update (ECFA17.3)",
+      "publisher": "KIOXIA / ComputerBase / Hardwareluxx",
+      "url": "https://tw.kioxia.com/zh-tw/personal/support/download/ssd.html",
+      "published_date": "2024-06-13",
+      "accessed_date": "2026-12-01",
+      "applicable_capacities_tb": [
+        2
+      ],
+      "applicable_skus": [
+        "kioxia-exceria-g2-2tb"
+      ],
+      "test_conditions": "EXCERIA G2 韌體更新與 1GB DDR4 + Phison E12C/E12S + BiCS TLC 拆解紀錄",
+      "revision_firmware": "ECFA17.3",
+      "evidence_type": "official",
+      "credibility": "high",
+      "notes": "2024-06-13 針對 ECFA17.0/17.1 等版本發布 ECFA17.3 修正穩定性與溫控回報；拆解確認 2TB 為單面 PCB 搭載 1GB DDR4 DRAM 與 Phison E12 系列主控（E12C/E12S 客製版）",
+      "group_id": "core-b-sources"
+    },
+    {
+      "source_id": "src-b-kioxia-g2-tw-official",
+      "title": "KIOXIA EXCERIA G2 NVMe SSD 台灣官方規格頁 (LRC20Z002TG8)",
+      "publisher": "KIOXIA Taiwan",
+      "url": "https://tw.kioxia.com/zh-tw/personal/ssd/exceria-g2.html",
+      "published_date": "2024-01",
+      "accessed_date": "2026-12-01",
+      "applicable_capacities_tb": [
+        2
+      ],
+      "applicable_skus": [
+        "kioxia-exceria-g2-2tb"
+      ],
+      "test_conditions": "原廠 2TB 規格表 (PN: LRC20Z002TG8, M.2 2280-S2-M 單面, PCIe Gen3 x4, NVMe 1.3c)",
+      "revision_firmware": null,
+      "evidence_type": "official",
+      "credibility": "high",
+      "notes": "循序讀寫 2100/1700 MB/s、隨機 360K/400K IOPS、800 TBW、5 年保固、尺寸 80.15x22.15x2.23mm、功耗 2TB Active 5.3W (typ.) / PS3 50mW / PS4 5mW",
+      "group_id": "core-b-sources"
+    },
+    {
+      "source_id": "src-b-kioxia-pro-guru3d",
+      "title": "KIOXIA Exceria Pro 2 TB M.2 NVMe SSD Review",
+      "publisher": "Guru3D",
+      "url": "https://www.guru3d.com/review/kioxia-exceria-pro-2-tb-m-2-nvme-ssd-review/",
+      "published_date": "2022-04",
+      "accessed_date": "2026-12-01",
+      "applicable_capacities_tb": [
+        2
+      ],
+      "applicable_skus": [
+        "kioxia-exceria-pro-2tb"
+      ],
+      "test_conditions": "2TB 評測驗證",
+      "revision_firmware": null,
+      "evidence_type": "lab_review",
+      "credibility": "high",
+      "notes": "確認 Gen4 x4 旗艦級讀寫與單面設計，高負載建議搭配散熱片",
+      "group_id": "core-b-sources"
+    },
+    {
+      "source_id": "src-b-kioxia-pro-tpu-2tb",
+      "title": "Kioxia Exceria Pro 2 TB M.2 NVMe SSD Review",
+      "publisher": "TechPowerUp",
+      "url": "https://www.techpowerup.com/review/kioxia-exceria-pro-2-tb/",
+      "published_date": "2022-04-04",
+      "accessed_date": "2026-12-01",
+      "applicable_capacities_tb": [
+        2
+      ],
+      "applicable_skus": [
+        "kioxia-exceria-pro-2tb"
+      ],
+      "test_conditions": "2TB (LSE10Z002TG8), Toshiba TC58NC1210GSE-00-BB (Phison E18) + KIOXIA 112L BiCS5 TLC + 2GB SK Hynix DDR4-3200, 單面 PCB",
+      "revision_firmware": "EIFA10.1",
+      "evidence_type": "lab_review",
+      "credibility": "high",
+      "notes": "PCB 背面無元件確定為單面；512K 循序加權讀 5570 / 寫 5470 MB/s、4K 隨機加權讀 72298 / 寫 81203 IOPS；SLC 200GB、全碟平均寫入 1200 MB/s；FLIR 表面 95°C (SMART 75°C) 會觸發溫控降速",
+      "group_id": "core-b-sources"
+    },
+    {
+      "source_id": "src-b-kioxia-pro-tw-official",
+      "title": "KIOXIA EXCERIA PRO NVMe SSD 台灣官方規格頁 (LSE10Z002TG8)",
+      "publisher": "KIOXIA Taiwan",
+      "url": "https://tw.kioxia.com/zh-tw/personal/ssd/exceria-pro.html",
+      "published_date": "2024-01",
+      "accessed_date": "2026-12-01",
+      "applicable_capacities_tb": [
+        2
+      ],
+      "applicable_skus": [
+        "kioxia-exceria-pro-2tb"
+      ],
+      "test_conditions": "原廠 2TB 規格表 (PN: LSE10Z002TG8, M.2 2280-S2-M 單面)",
+      "revision_firmware": null,
+      "evidence_type": "official",
+      "credibility": "high",
+      "notes": "循序讀寫 7300/6400 MB/s、隨機 800K/1300K IOPS、800 TBW、5 年保固、尺寸 80.15x22.15x2.23mm、功耗 Active 8.9W (typ.) / PS3 50mW / PS4 5mW",
+      "group_id": "core-b-sources"
+    },
+    {
+      "source_id": "src-b-lexar-nm790-official",
+      "title": "Lexar NM790 M.2 2280 PCIe Gen 4x4 NVMe SSD Official Page",
+      "publisher": "Lexar",
+      "url": "https://www.lexar.com/global/products/Lexar-NM790-M-2-2280-PCIe-Gen-4x4-NVMe-SSD/",
+      "published_date": "2023-07",
+      "accessed_date": "2026-12-01",
+      "applicable_capacities_tb": [
+        2,
+        4
+      ],
+      "applicable_skus": [
+        "lexar-nm790-2tb",
+        "lexar-nm790-4tb"
+      ],
+      "test_conditions": "原廠無散熱片版本 LNM790X002T / LNM790X004T 規格表",
+      "revision_firmware": null,
+      "evidence_type": "official",
+      "credibility": "high",
+      "notes": "2TB (NVMe 1.4) 1500 TBW、1000K/900K IOPS；4TB (NVMe 2.0) 3000 TBW、900K/900K IOPS；均標稱 7400/6500 MB/s、5 年保固",
+      "group_id": "core-b-sources"
+    },
+    {
+      "source_id": "src-b-lexar-nm790-tpu-2tb",
+      "title": "Lexar NM790 2 TB Review",
+      "publisher": "TechPowerUp",
+      "url": "https://www.techpowerup.com/review/lexar-nm790-2-tb/",
+      "published_date": "2023-11-03",
+      "accessed_date": "2026-12-01",
+      "applicable_capacities_tb": [
+        2
+      ],
+      "applicable_skus": [
+        "lexar-nm790-2tb"
+      ],
+      "test_conditions": "2TB (LNM790X002T), Maxiotech MAP1602A + YMTC 232L TLC + 32MB HMB, Quarch QTL1999 與 80% 滿載測試",
+      "revision_firmware": "9597",
+      "evidence_type": "lab_review",
+      "credibility": "high",
+      "notes": "CDM 7121.18/6667.35 MB/s、4K Q1T1 90.62/351.32 MB/s；Quarch Idle Mobile 0.049W、Read 2.2W、Write 2.6W、Max 4.1W；SLC 280GB、出緩 2500->800 MB/s、全碟平均 1450 MB/s；裸條寫入極限 FLIR 88°C (SMART ~78°C) 輕微降速",
+      "group_id": "core-b-sources"
+    },
+    {
+      "source_id": "src-b-lexar-nm790-tpu-4tb",
+      "title": "Lexar NM790 4 TB Review - Tons of Fast Storage at a Great Price",
+      "publisher": "TechPowerUp",
+      "url": "https://www.techpowerup.com/review/lexar-nm790-4-tb/",
+      "published_date": "2023-08-17",
+      "accessed_date": "2026-12-01",
+      "applicable_capacities_tb": [
+        4
+      ],
+      "applicable_skus": [
+        "lexar-nm790-4tb"
+      ],
+      "test_conditions": "4TB (LNM790X004T), Maxiotech MAP1602A + YMTC 232L TLC + 40MB HMB, Quarch QTL1999 (2023 測試平台) 與 80% 滿載測試",
+      "revision_firmware": "12237",
+      "evidence_type": "lab_review",
+      "credibility": "high",
+      "notes": "單面 4 顆 NAND 晶片；CDM 7118.82/6501.68 MB/s、4K Q1T1 89.25/347.14 MB/s；Quarch (2023) Idle Mobile 0.043W、Read 1.3W、Write 3.0W、Max 4.1W；SLC 273GB、出緩 4000->2000->800 MB/s、全碟平均 1280 MB/s；FLIR 82°C 輕微降速；大範圍 32GB 隨機寫入因 40MB HMB 上限降至 28,586 IOPS",
+      "group_id": "core-b-sources"
+    },
+    {
+      "source_id": "src-b-lexar-nm790-tw-fw-community",
+      "title": "Lexar 台灣代理（正成集團）與 NM790 韌體更新注意事項",
+      "publisher": "正成集團 / 建翰電子 / Reddit Community",
+      "url": "https://www.lexar.com/global/support/",
+      "published_date": "2024-05",
+      "accessed_date": "2026-12-01",
+      "applicable_capacities_tb": [
+        2,
+        4
+      ],
+      "applicable_skus": [
+        "lexar-nm790-2tb",
+        "lexar-nm790-4tb"
+      ],
+      "test_conditions": "台灣公司貨代理與 DiskMaster 韌體更新社群回報",
+      "revision_firmware": "v21572 / v16949",
+      "evidence_type": "community",
+      "credibility": "medium",
+      "notes": "台灣消費通路公司貨由正成集團代理；早期韌體更新需於更新後冷關機斷電方能生效，後續韌體已穩定",
+      "group_id": "core-b-sources"
+    },
+    {
+      "source_id": "src-b-teamgroup-mp44-bom-reddit",
+      "title": "TEAMGROUP MP44 Silent TBW Downgrade & Hardware Revision Reports (Igor's LAB / Reddit / TH Comments)",
+      "publisher": "Igor's LAB / Reddit / Community",
+      "url": "https://www.tomshardware.com/reviews/teamgroup-mp44-ssd-review/2",
+      "published_date": "2024-06",
+      "accessed_date": "2026-12-01",
+      "applicable_capacities_tb": [
+        2,
+        4
+      ],
+      "applicable_skus": [
+        "teamgroup-mp44-2tb",
+        "teamgroup-mp44-4tb"
+      ],
+      "test_conditions": "社群與媒體針對 MP44 無預警下修 TBW（2500 -> 1024 -> 1000）及少數批次使用不同主控/NAND（如 Phison E18+BiCS5）之回報",
+      "revision_firmware": null,
+      "evidence_type": "community",
+      "credibility": "medium",
+      "notes": "雖主流量測批次為 MAP1602 + YMTC 232L TLC 單面設計，但官方規格書不保證單一主控且確有靜默下修 TBW 與跨批換料紀錄",
+      "group_id": "core-b-sources"
+    },
+    {
+      "source_id": "src-b-teamgroup-mp44-fps",
+      "title": "TEAMGROUP MP44 2TB PCIe Gen4 M.2 NVMe SSD Review",
+      "publisher": "The FPS Review",
+      "url": "https://www.thefpsreview.com/2023/08/10/teamgroup-mp44-2tb-pcie-gen4-m-2-nvme-ssd-review/",
+      "published_date": "2023-08-10",
+      "accessed_date": "2026-12-01",
+      "applicable_capacities_tb": [
+        2
+      ],
+      "applicable_skus": [
+        "teamgroup-mp44-2tb"
+      ],
+      "test_conditions": "2TB (TM8FPW002T0C101), Windows 11, CrystalDiskMark 8.0.4 NVMe Profile",
+      "revision_firmware": null,
+      "evidence_type": "lab_review",
+      "credibility": "high",
+      "notes": "CDM Q8T1 Read 7477.33 MB/s / Write 6667.18 MB/s、4K Q1T1 Read 81.64 MB/s / Write 241.99 MB/s；重負載壓力測試最高溫 64°C",
+      "group_id": "core-b-sources"
+    },
+    {
+      "source_id": "src-b-teamgroup-mp44-official-pdf",
+      "title": "TEAMGROUP MP44 M.2 PCIe 4.0 SSD Official Spec Sheet (mp44-en.pdf)",
+      "publisher": "TEAMGROUP",
+      "url": "https://images.teamgroupinc.com/products/ssd/m2/mp44/spec-sheet/mp44-en.pdf",
+      "published_date": "2025-01",
+      "accessed_date": "2026-12-01",
+      "applicable_capacities_tb": [
+        2,
+        4
+      ],
+      "applicable_skus": [
+        "teamgroup-mp44-2tb",
+        "teamgroup-mp44-4tb"
+      ],
+      "test_conditions": "現行官方規格表 (TM8FPW002T0C101 / TM8FPW004T0C101)",
+      "revision_firmware": null,
+      "evidence_type": "official",
+      "credibility": "high",
+      "notes": "現行規格下修為 2TB: 1000 TBW、4TB: 2000 TBW；循序讀寫 7000/6000 MB/s；尺寸 80x22x3.7mm、DRAM Cache NO、5 年保固",
+      "group_id": "core-b-sources"
+    },
+    {
+      "source_id": "src-b-teamgroup-mp44-th",
+      "title": "Teamgroup MP44 SSD Review: A Competent, Efficient Contender",
+      "publisher": "Tom's Hardware",
+      "url": "https://www.tomshardware.com/reviews/teamgroup-mp44-ssd-review",
+      "published_date": "2023-08",
+      "accessed_date": "2026-12-01",
+      "applicable_capacities_tb": [
+        2,
+        4
+      ],
+      "applicable_skus": [
+        "teamgroup-mp44-2tb",
+        "teamgroup-mp44-4tb"
+      ],
+      "test_conditions": "2TB 實測平台 (Z690/Z790), Maxio MAP1602 + YMTC 232L TLC, Quarch HD PPM 功耗測定；4TB 為首發規格表對照",
+      "revision_firmware": null,
+      "evidence_type": "lab_review",
+      "credibility": "high",
+      "notes": "2TB 實測 Desktop Idle (ASPM 關閉) 0.777W、50GB 複製平均 3.01W (627.2 MB/s/W)、Max 4.32W、15分鐘穩態寫入 873 MB/s、峰值溫度 <60°C 無降速；文中確認 MP44 連 4TB 亦為單面 PCB；首發規格表載明 2TB 7400/7000 MB/s 2500 TBW、4TB 7400/6900 MB/s 3000 TBW",
+      "group_id": "core-b-sources"
+    },
+    {
+      "source_id": "src-b-teamgroup-mp44l-2tb-community",
+      "title": "TEAMGROUP MP44L 2TB Single-Sided & BOM / TBW Revision Tracking",
+      "publisher": "Geekawhat / Reddit / Tech Communities",
+      "url": "https://geekawhat.com/teamgroup-mp44l-review/",
+      "published_date": "2023-05",
+      "accessed_date": "2026-12-01",
+      "applicable_capacities_tb": [
+        2
+      ],
+      "applicable_skus": [
+        "teamgroup-mp44l-2tb"
+      ],
+      "test_conditions": "MP44L 系列零售版拆解與 2TB 單面/640 vs 1200 TBW 追蹤",
+      "revision_firmware": null,
+      "evidence_type": "community",
+      "credibility": "medium",
+      "notes": "2TB 確認為單面 M.2 2280 (2.25mm)，早期批次搭載 Phison E21T + Micron 176L TLC，後期存在多批換料與 TBW 從 1200 下修至 640 之爭議",
+      "group_id": "core-b-sources"
+    },
+    {
+      "source_id": "src-b-teamgroup-mp44l-official-pdf",
+      "title": "TEAMGROUP MP44L M.2 PCIe Gen4 Official Spec Sheet (mp44l-en.pdf)",
+      "publisher": "TEAMGROUP",
+      "url": "https://images.teamgroupinc.com/products/ssd/m2/mp44l/spec-sheet/mp44l-en.pdf",
+      "published_date": "2025-01",
+      "accessed_date": "2026-12-01",
+      "applicable_capacities_tb": [
+        2
+      ],
+      "applicable_skus": [
+        "teamgroup-mp44l-2tb"
+      ],
+      "test_conditions": "現行官方規格表 (TM8FPK002T0C101)",
+      "revision_firmware": null,
+      "evidence_type": "official",
+      "credibility": "high",
+      "notes": "現行規格 2TB 標示 640 TBW（早期為 1200 TBW）、循序讀寫 4800/4400 MB/s、IOPS 525K/550K、尺寸 80x22x2.25mm、DRAM Cache NO、5 年保固",
+      "group_id": "core-b-sources"
+    },
+    {
+      "source_id": "src-b-teamgroup-mp44l-th",
+      "title": "Team Group MP44L SSD Review: A Budget Drive Done Right (1TB Tested, 2TB Launch Specs)",
+      "publisher": "Tom's Hardware",
+      "url": "https://www.tomshardware.com/reviews/team-group-mp44l-ssd-review",
+      "published_date": "2022-11",
+      "accessed_date": "2026-12-01",
+      "applicable_capacities_tb": [
+        2
+      ],
+      "applicable_skus": [
+        "teamgroup-mp44l-2tb"
+      ],
+      "test_conditions": "實測樣品為 1TB（Phison E21T + Micron 176L TLC 單面）；文中亦收錄上市初期 2TB 官方標稱 1200 TBW，並警告 2TB 四通道表現可能略遜於 1TB",
+      "revision_firmware": null,
+      "evidence_type": "lab_review",
+      "credibility": "high",
+      "notes": "嚴守不跨容量套用原則：本來源僅用於佐證 MP44L 2TB 首發 1200 TBW 矛盾紀錄與系列 Phison E21T + 176L TLC 單面架構；1TB 實測溫控數據不套用至 2TB",
+      "group_id": "core-b-sources"
+    },
+    {
+      "source_id": "src-b-teamgroup-mp44q-official-pdf",
+      "title": "TEAMGROUP MP44Q M.2 PCIe 4.0 SSD Official Spec Sheet (mp44q-en.pdf)",
+      "publisher": "TEAMGROUP",
+      "url": "https://images.teamgroupinc.com/products/ssd/m2/mp44q/spec-sheet/mp44q-en.pdf",
+      "published_date": "2025-01",
+      "accessed_date": "2026-12-01",
+      "applicable_capacities_tb": [
+        2,
+        4
+      ],
+      "applicable_skus": [
+        "teamgroup-mp44q-2tb",
+        "teamgroup-mp44q-4tb"
+      ],
+      "test_conditions": "現行官方規格表 (TM8FFD002T0C101 / TM8FFD004T0C101)",
+      "revision_firmware": null,
+      "evidence_type": "official",
+      "credibility": "high",
+      "notes": "明載 3D QLC NAND；2TB 1000 TBW、4TB 2000 TBW；循序讀寫 7000/5900 MB/s；尺寸 80x22x3.7mm、DRAM Cache NO、5 年保固",
+      "group_id": "core-b-sources"
+    },
+    {
+      "source_id": "src-b-teamgroup-mp44q-th-pcmag",
+      "title": "TeamGroup MP44Q SSD Review (Tom's Hardware / PCMag)",
+      "publisher": "Tom's Hardware / PCMag",
+      "url": "https://www.tomshardware.com/reviews/teamgroup-mp44q-2tb-ssd-review",
+      "published_date": "2024-08",
+      "accessed_date": "2026-12-01",
+      "applicable_capacities_tb": [
+        2,
+        4
+      ],
+      "applicable_skus": [
+        "teamgroup-mp44q-2tb",
+        "teamgroup-mp44q-4tb"
+      ],
+      "test_conditions": "MP44Q 系列實測與 4TB 單面 PCB 規格確認（MAP1602 + YMTC 232L QLC）",
+      "revision_firmware": null,
+      "evidence_type": "lab_review",
+      "credibility": "high",
+      "notes": "確認 MP44Q 全系列包含 4TB 皆為單面設計，上市標稱達 7400/6500 MB/s（現行官方 PDF 標 7000/5900 MB/s）",
+      "group_id": "core-b-sources"
+    },
+    {
+      "source_id": "src-b-teamgroup-mp44q-tpu-2tb",
+      "title": "Team Group MP44Q 2 TB Review",
+      "publisher": "TechPowerUp",
+      "url": "https://www.techpowerup.com/review/team-group-mp44q-2-tb/",
+      "published_date": "2025-03-18",
+      "accessed_date": "2026-12-01",
+      "applicable_capacities_tb": [
+        2
+      ],
+      "applicable_skus": [
+        "teamgroup-mp44q-2tb"
+      ],
+      "test_conditions": "2TB (TM8FFD002T0C101), Maxiotech MAP1602A + YMTC 232L 3D QLC + 40MB HMB, Quarch QTL1999 與 85% 滿載實測",
+      "revision_firmware": "SN15772",
+      "evidence_type": "lab_review",
+      "credibility": "high",
+      "notes": "CDM 7126.35/6492.91 MB/s、4K Q1T1 91.16/362.23 MB/s；Quarch Idle Mobile 0.038W、Read 2.4W、Write 2.8W、Max 4.5W；SLC 465GB、出緩 160 MB/s、全碟平均 179 MB/s；裸條寫入極限 FLIR 97°C 漸進式降速、加散熱片無降速；評測當時標稱 1024 TBW（4TB 2048 TBW）",
+      "group_id": "core-b-sources"
+    },
+    {
+      "source_id": "src-b-teamgroup-tbw-list-pdf",
+      "title": "TEAMGROUP SSD TBW List (Official Warranty Policy Document)",
+      "publisher": "TEAMGROUP",
+      "url": "https://file.teamgroupinc.com/support/warranty-policy/ssd-tbw-list.pdf",
+      "published_date": "2025-01",
+      "accessed_date": "2026-12-01",
+      "applicable_capacities_tb": [
+        2,
+        4
+      ],
+      "applicable_skus": [
+        "teamgroup-mp44-2tb",
+        "teamgroup-mp44-4tb",
+        "teamgroup-mp44l-2tb",
+        "teamgroup-mp44q-2tb",
+        "teamgroup-mp44q-4tb"
+      ],
+      "test_conditions": "官方保固 TBW 總表（對比 MP44/MP44L/MP44Q 與 T-FORCE Z44A7/Z44L）",
+      "revision_firmware": null,
+      "evidence_type": "official",
+      "credibility": "high",
+      "notes": "官方保固表載明 MP44 (2TB 1000 / 4TB 2000)、MP44L (2TB 640)、MP44Q (2TB 1000 / 4TB 2000)，同時可見同架構 T-FORCE Z44A7 (2TB 2500) 與 Z44L (2TB 1200) 仍保留舊高 TBW 數值",
+      "group_id": "core-b-sources"
+    },
+    {
+      "source_id": "src-b-teamgroup-tw-distributor",
+      "title": "十銓科技 TEAMGROUP 台灣代理與保固服務（建達國際 / 增你強）",
+      "publisher": "TEAMGROUP / Xander / Zenitron",
+      "url": "https://www.teamgroupinc.com/tw/product-detail/ssd/TEAMGROUP/mp44/mp44-TM8FPW002T0C101/",
+      "published_date": "2025-01",
+      "accessed_date": "2026-12-01",
+      "applicable_capacities_tb": [
+        2,
+        4
+      ],
+      "applicable_skus": [
+        "teamgroup-mp44-2tb",
+        "teamgroup-mp44-4tb",
+        "teamgroup-mp44l-2tb",
+        "teamgroup-mp44q-2tb",
+        "teamgroup-mp44q-4tb"
+      ],
+      "test_conditions": "台灣官網產品頁與代理商售後資訊",
+      "revision_firmware": null,
+      "evidence_type": "official",
+      "credibility": "high",
+      "notes": "十銓台灣主要代理為建達國際與增你強，並支援官網線上報修 RMA",
+      "group_id": "core-b-sources"
+    },
+    {
+      "source_id": "src-cb-crucial-t500-2tb",
+      "title": "Crucial T500 SSD im Test (ComputerBase)",
+      "publisher": "ComputerBase",
+      "url": "https://www.computerbase.de/artikel/storage/crucial-t500-ssd-test.85835/",
+      "published_date": "2023-10",
+      "accessed_date": "2026-12-01",
+      "applicable_capacities_tb": [
+        2
+      ],
+      "applicable_skus": [
+        "crucial-t500-2tb"
+      ],
+      "test_conditions": "2TB 單面版 (B58R 232L TLC + 2GB LPDDR4)，10GB RAR 連續寫入空盤與 50% 滿載休眠 30 分鐘恢復測試",
+      "revision_firmware": null,
+      "evidence_type": "lab_review",
+      "credibility": "high",
+      "notes": "獨立驗證 T500 2TB 在 SLC 快取耗盡與 50% 滿載下寫入速率大幅跌落（僅 ~300–500 MB/s 區間），結論指出低溫表現佳但持續寫入弱點影響其與 SN850X/990 Pro 競爭。",
+      "group_id": "core-a-sources"
+    },
+    {
+      "source_id": "src-community-p41-cache-bug",
+      "title": "All SK hynix P41 SSDs suffer from write performance loss (Level1Techs Forum)",
+      "publisher": "Level1Techs Community",
+      "url": "https://forum.level1techs.com/t/all-sk-hynix-p41-ssds-suffer-from-write-performance-loss/223604",
+      "published_date": "2024",
+      "accessed_date": "2026-12-01",
+      "applicable_capacities_tb": [
+        2
+      ],
+      "applicable_skus": [
+        "skhynix-platinum-p41-2tb"
+      ],
+      "test_conditions": "長期使用後之 pSLC 快取回收失效與韌體 51061A20 回報彙整",
+      "revision_firmware": "51060A20 -> 51061A20",
+      "evidence_type": "community",
+      "credibility": "medium",
+      "notes": "多起案例回報長期使用後寫入鎖在 ~1500–2500 MB/s；SK hynix 釋出 51061A20 韌體後多數恢復，但仍有部分使用者回報需搭配 Secure Erase 或仍偶發掉速。",
+      "group_id": "core-a-sources"
+    },
+    {
+      "source_id": "src-community-t500-usb-mac",
+      "title": "External NVMe & USB4/USB-C Enclosure Compatibility Discussions (MacRumors Forums)",
+      "publisher": "MacRumors Forums",
+      "url": "https://forums.macrumors.com/threads/best-nvme-in-usb-4-enclosure-for-creative-professionals.2444157/",
+      "published_date": "2024",
+      "accessed_date": "2026-12-01",
+      "applicable_capacities_tb": [
+        2,
+        4
+      ],
+      "applicable_skus": [
+        "crucial-t500-2tb",
+        "crucial-t500-4tb",
+        "samsung-990-evo-plus-2tb",
+        "samsung-990-evo-plus-4tb"
+      ],
+      "test_conditions": "社群回報 T500 與 990 EVO Plus 搭配 USB 3 / USB4 外接盒於 macOS 下之橋接晶片、溫控、休眠與無 HMB 表現",
+      "revision_firmware": "P8CR002 / P8CR003 / P8CR004",
+      "evidence_type": "community",
+      "credibility": "medium",
+      "notes": "T500 掉盤問題多集中在早期 JMS583、未更新韌體之 RTL9210、散熱不良或供電不足埠；990 EVO Plus 在 macOS 外接環境下雖無主動 HMB，但於 USB4/10Gbps 外接盒仍穩定且低溫，僅重寫入表現低於內接。",
+      "group_id": "core-a-sources"
+    },
+    {
+      "source_id": "src-coolpc-list",
+      "title": "原價屋 CoolPC 線上估價系統報價單",
+      "publisher": "原價屋 CoolPC",
+      "url": "https://www.coolpc.com.tw/evaluate.php",
+      "published_date": "2026-12-01",
+      "accessed_date": "2026-12-01",
+      "applicable_capacities_tb": [
+        2,
+        4
+      ],
+      "applicable_skus": [
+        "crucial-p310-2tb",
+        "samsung-990-evo-plus-2tb",
+        "samsung-990-evo-plus-4tb",
+        "samsung-990-pro-2tb",
+        "samsung-990-pro-4tb",
+        "wd-black-sn850x-2tb",
+        "kingston-kc3000-2tb",
+        "kingston-kc3000-4tb",
+        "kingston-nv3-2tb",
+        "kioxia-exceria-basic-2tb"
+      ],
+      "test_conditions": "2026-12-01 公開估價單擷取；門市自取價，先行匯款或滿 NT$10,000 免運（未滿 NT$10,000 貨到付款另計運費及代收費）",
+      "revision_firmware": null,
+      "evidence_type": "retail_listing",
+      "credibility": "high",
+      "notes": "",
+      "group_id": "enclosure-tw-sources"
+    },
+    {
+      "source_id": "src-crucial-p310-2tb-official",
+      "title": "Crucial P310 2TB PCIe Gen4 NVMe 2280 M.2 SSD Official Product Page (CT2000P310SSD8)",
+      "publisher": "Crucial / Micron",
+      "url": "https://www.crucial.com/products/ssd/crucial-p310-ssd/ct2000p310ssd8",
+      "published_date": "2024-09",
+      "accessed_date": "2026-12-01",
+      "applicable_capacities_tb": [
+        2
+      ],
+      "applicable_skus": [
+        "crucial-p310-2tb"
+      ],
+      "test_conditions": "原廠規格表 (CT2000P310SSD8 2280 無散熱片版)",
+      "revision_firmware": null,
+      "evidence_type": "official",
+      "credibility": "high",
+      "notes": "官方標稱 7100/6000 MB/s、1200K/1200K IOPS、440 TBW、5 年保固、Micron 3D QLC NAND。",
+      "group_id": "core-a-sources"
+    },
+    {
+      "source_id": "src-crucial-t500-2tb-official",
+      "title": "Crucial T500 2TB PCIe Gen4 NVMe M.2 SSD Official Product Page (CT2000T500SSD8)",
+      "publisher": "Crucial / Micron",
+      "url": "https://www.crucial.com/products/ssd/crucial-t500-ssd/ct2000t500ssd8",
+      "published_date": "2023-10",
+      "accessed_date": "2026-12-01",
+      "applicable_capacities_tb": [
+        2
+      ],
+      "applicable_skus": [
+        "crucial-t500-2tb"
+      ],
+      "test_conditions": "原廠規格表 (CT2000T500SSD8 無散熱片版)",
+      "revision_firmware": null,
+      "evidence_type": "official",
+      "credibility": "high",
+      "notes": "官方標稱 7400/7000 MB/s、1200 TBW、5 年保固、單面 2280、2.3 mm 厚度。",
+      "group_id": "core-a-sources"
+    },
+    {
+      "source_id": "src-crucial-t500-4tb-official",
+      "title": "Crucial T500 4TB PCIe Gen4 NVMe M.2 SSD Official Product Page (CT4000T500SSD3)",
+      "publisher": "Crucial / Micron",
+      "url": "https://www.crucial.com/products/ssd/crucial-t500-ssd/ct4000t500ssd3",
+      "published_date": "2024-06",
+      "accessed_date": "2026-12-01",
+      "applicable_capacities_tb": [
+        4
+      ],
+      "applicable_skus": [
+        "crucial-t500-4tb"
+      ],
+      "test_conditions": "原廠規格表 (CT4000T500SSD3 無散熱片版)",
+      "revision_firmware": null,
+      "evidence_type": "official",
+      "credibility": "high",
+      "notes": "官方標稱 7000/6900 MB/s、1050K/1350K IOPS、2400 TBW、5 年保固。",
+      "group_id": "core-a-sources"
+    },
+    {
+      "source_id": "src-crucial-t500-fw-support",
+      "title": "Crucial T500 SSD Firmware & Support (P8CR003 / P8CR004 Release Notes)",
+      "publisher": "Crucial / Micron",
+      "url": "https://www.crucial.com/support/t500",
+      "published_date": "2024",
+      "accessed_date": "2026-12-01",
+      "applicable_capacities_tb": [
+        2,
+        4
+      ],
+      "applicable_skus": [
+        "crucial-t500-2tb",
+        "crucial-t500-4tb"
+      ],
+      "test_conditions": "官方韌體更新說明",
+      "revision_firmware": "P8CR003 / P8CR004",
+      "evidence_type": "official",
+      "credibility": "high",
+      "notes": "P8CR003 改善 SLC 快取滿載時寫入一致性與 PS5 測試效能；P8CR004 修正 Linux 512B/4KB 格式切換同步問題並提升穩定性；Crucial Storage Executive 僅支援 Windows。",
+      "group_id": "core-a-sources"
+    },
+    {
+      "source_id": "src-eclecticlight-smart",
+      "title": "External SSD SMART & USB4/Thunderbolt Diagnostics on macOS",
+      "publisher": "The Eclectic Light Company (Howard Oakley)",
+      "url": "https://eclecticlight.co/tag/smart/",
+      "published_date": "2025",
+      "accessed_date": "2026-12-01",
+      "applicable_capacities_tb": [
+        2,
+        4
+      ],
+      "applicable_skus": [],
+      "test_conditions": "macOS SMART passthrough over Thunderbolt/USB4 PCIe tunneling vs USB bridge limitation",
+      "revision_firmware": null,
+      "evidence_type": "lab_review",
+      "credibility": "high",
+      "notes": "",
+      "group_id": "enclosure-tw-sources"
+    },
+    {
+      "source_id": "src-eclecticlight-trim-2025",
+      "title": "Does that SSD TRIM, and why is it important?",
+      "publisher": "The Eclectic Light Company (Howard Oakley)",
+      "url": "https://eclecticlight.co/2025/11/13/does-that-ssd-trim-and-why-is-it-important/",
+      "published_date": "2025-11-13",
+      "accessed_date": "2026-12-01",
+      "applicable_capacities_tb": [
+        2,
+        4
+      ],
+      "applicable_skus": [],
+      "test_conditions": "macOS APFS TRIM behavior on internal, Thunderbolt/USB4 PCIe-tunneled (TRIM active), and USB-bridged external SSDs (no native USB UNMAP TRIM)",
+      "revision_firmware": null,
+      "evidence_type": "lab_review",
+      "credibility": "high",
+      "notes": "",
+      "group_id": "enclosure-tw-sources"
+    },
+    {
+      "source_id": "src-hkepc-ugreen-usb4",
+      "title": "UGREEN USB4 40Gbps NVMe Enclosure Test",
+      "publisher": "HKEPC",
+      "url": "https://www.hkepc.com/forum/viewthread.php?fid=129&tid=2718557&page=1&authorid=89985",
+      "published_date": "2024",
+      "accessed_date": "2026-12-01",
+      "applicable_capacities_tb": [
+        2,
+        4
+      ],
+      "applicable_skus": [],
+      "test_conditions": "UGREEN ASM2464PD USB4 real-world Mac/PC throughput and thermal testing",
+      "revision_firmware": null,
+      "evidence_type": "community",
+      "credibility": "medium",
+      "notes": "",
+      "group_id": "enclosure-tw-sources"
+    },
+    {
+      "source_id": "src-macrumors-t500-enclosure",
+      "title": "NVMe Enclosure Failing / Crucial T500 Disconnection Thread",
+      "publisher": "MacRumors Forums",
+      "url": "https://forums.macrumors.com/threads/nvme-enclosure-failing-on-me.2462675/",
+      "published_date": "2025",
+      "accessed_date": "2026-12-01",
+      "applicable_capacities_tb": [
+        2,
+        4
+      ],
+      "applicable_skus": [
+        "crucial-t500-2tb",
+        "crucial-t500-4tb"
+      ],
+      "test_conditions": "macOS USB/TB enclosure drops under load/sleep; bridge firmware, cable quality, and thermal causes",
+      "revision_firmware": null,
+      "evidence_type": "community",
+      "credibility": "medium",
+      "notes": "",
+      "group_id": "enclosure-tw-sources"
+    },
+    {
+      "source_id": "src-momo-blocked",
+      "title": "momo 購物網 WAF 封鎖紀錄",
+      "publisher": "momo 購物網",
+      "url": "https://www.momoshop.com.tw/goods/GoodsDetail.jsp?i_code=15228880",
+      "published_date": "2026-12-01",
+      "accessed_date": "2026-12-01",
+      "applicable_capacities_tb": [
+        2
+      ],
+      "applicable_skus": [
+        "crucial-p310-2tb"
+      ],
+      "test_conditions": "HTTP 403 Forbidden WAF block; fail-fast skipped without retry/bypass",
+      "revision_firmware": null,
+      "evidence_type": "retail_listing",
+      "credibility": "low",
+      "notes": "",
+      "group_id": "enclosure-tw-sources"
+    },
+    {
+      "source_id": "src-official-tw-portals",
+      "title": "台灣原廠官網通路導購頁查核（Crucial / Samsung / SanDisk / TEAMGROUP / KIOXIA / Water3F）",
+      "publisher": "Brands Official TW",
+      "url": "https://www.crucial.tw/ssd/t500/ct2000t500ssd8",
+      "published_date": "2026-12-01",
+      "accessed_date": "2026-12-01",
+      "applicable_capacities_tb": [
+        2,
+        4
+      ],
+      "applicable_skus": [],
+      "test_conditions": "台灣原廠官網僅提供規格查詢與授權經銷導購，無直接 B2C 線上結帳報價",
+      "revision_firmware": null,
+      "evidence_type": "official",
+      "credibility": "high",
+      "notes": "",
+      "group_id": "enclosure-tw-sources"
+    },
+    {
+      "source_id": "src-pchome-990evoplus-2tb",
+      "title": "PChome 24h SAMSUNG 990 EVO Plus 2TB (MZ-V9S2T0BW)",
+      "publisher": "PChome 24h",
+      "url": "https://24h.pchome.com.tw/prod/DRAH31-A900J9GVB",
+      "published_date": "2026-12-01",
+      "accessed_date": "2026-12-01",
+      "applicable_capacities_tb": [
+        2
+      ],
+      "applicable_skus": [
+        "samsung-990-evo-plus-2tb"
+      ],
+      "test_conditions": "PChome 24h Consign，Qty=5，滿 NT$490 免運",
+      "revision_firmware": null,
+      "evidence_type": "retail_listing",
+      "credibility": "high",
+      "notes": "",
+      "group_id": "enclosure-tw-sources"
+    },
+    {
+      "source_id": "src-pchome-990evoplus-4tb",
+      "title": "PChome 24h SAMSUNG 990 EVO Plus 4TB (MZ-V9S4T0BW)",
+      "publisher": "PChome 24h",
+      "url": "https://24h.pchome.com.tw/prod/DRAH31-A900J9GVV",
+      "published_date": "2026-12-01",
+      "accessed_date": "2026-12-01",
+      "applicable_capacities_tb": [
+        4
+      ],
+      "applicable_skus": [
+        "samsung-990-evo-plus-4tb"
+      ],
+      "test_conditions": "PChome 24h Consign，Qty=1，滿 NT$490 免運",
+      "revision_firmware": null,
+      "evidence_type": "retail_listing",
+      "credibility": "high",
+      "notes": "",
+      "group_id": "enclosure-tw-sources"
+    },
+    {
+      "source_id": "src-pchome-990pro-2tb",
+      "title": "PChome 24h SAMSUNG 990 PRO 2TB (MZ-V9P2T0BW)",
+      "publisher": "PChome 24h",
+      "url": "https://24h.pchome.com.tw/prod/DRAH31-A900J9GWV",
+      "published_date": "2026-12-01",
+      "accessed_date": "2026-12-01",
+      "applicable_capacities_tb": [
+        2
+      ],
+      "applicable_skus": [
+        "samsung-990-pro-2tb"
+      ],
+      "test_conditions": "PChome 24h Consign，Qty=5，滿 NT$490 免運",
+      "revision_firmware": null,
+      "evidence_type": "retail_listing",
+      "credibility": "high",
+      "notes": "",
+      "group_id": "enclosure-tw-sources"
+    },
+    {
+      "source_id": "src-pchome-990pro-4tb",
+      "title": "PChome 24h SAMSUNG 990 PRO 4TB (MZ-V9P4T0BW)",
+      "publisher": "PChome 24h",
+      "url": "https://24h.pchome.com.tw/prod/DRAH31-A900J9GXR",
+      "published_date": "2026-12-01",
+      "accessed_date": "2026-12-01",
+      "applicable_capacities_tb": [
+        4
+      ],
+      "applicable_skus": [
+        "samsung-990-pro-4tb"
+      ],
+      "test_conditions": "PChome 24h Consign，Qty=1，滿 NT$490 免運",
+      "revision_firmware": null,
+      "evidence_type": "retail_listing",
+      "credibility": "high",
+      "notes": "",
+      "group_id": "enclosure-tw-sources"
+    },
+    {
+      "source_id": "src-pchome-exceria-basic-2tb",
+      "title": "PChome 24h KIOXIA Exceria Basic 2TB",
+      "publisher": "PChome 24h",
+      "url": "https://24h.pchome.com.tw/prod/DRAHGT-A900JINYJ",
+      "published_date": "2026-12-01",
+      "accessed_date": "2026-12-01",
+      "applicable_capacities_tb": [
+        2
+      ],
+      "applicable_skus": [
+        "kioxia-exceria-basic-2tb"
+      ],
+      "test_conditions": "PChome 24h Consign，Qty=6，滿 NT$490 免運",
+      "revision_firmware": null,
+      "evidence_type": "retail_listing",
+      "credibility": "high",
+      "notes": "",
+      "group_id": "enclosure-tw-sources"
+    },
+    {
+      "source_id": "src-pchome-exceria-g2-2tb",
+      "title": "PChome 24h KIOXIA Exceria G2 2TB",
+      "publisher": "PChome 24h",
+      "url": "https://24h.pchome.com.tw/prod/DRAHGT-A900JOQ0O",
+      "published_date": "2026-12-01",
+      "accessed_date": "2026-12-01",
+      "applicable_capacities_tb": [
+        2
+      ],
+      "applicable_skus": [
+        "kioxia-exceria-g2-2tb"
+      ],
+      "test_conditions": "PChome 24h Consign，Qty=20，滿 NT$490 免運",
+      "revision_firmware": null,
+      "evidence_type": "retail_listing",
+      "credibility": "high",
+      "notes": "",
+      "group_id": "enclosure-tw-sources"
+    },
+    {
+      "source_id": "src-pchome-kc3000-2tb",
+      "title": "PChome 24h Kingston KC3000 2TB (SKC3000D/2048G)",
+      "publisher": "PChome 24h",
+      "url": "https://24h.pchome.com.tw/prod/DRAH6Y-A900C20IQ",
+      "published_date": "2026-12-01",
+      "accessed_date": "2026-12-01",
+      "applicable_capacities_tb": [
+        2
+      ],
+      "applicable_skus": [
+        "kingston-kc3000-2tb"
+      ],
+      "test_conditions": "PChome 24h Consign，Qty=2，滿 NT$490 免運",
+      "revision_firmware": null,
+      "evidence_type": "retail_listing",
+      "credibility": "high",
+      "notes": "",
+      "group_id": "enclosure-tw-sources"
+    },
+    {
+      "source_id": "src-pchome-kc3000-4tb",
+      "title": "PChome 24h Kingston KC3000 4TB (SKC3000D/4096G)",
+      "publisher": "PChome 24h",
+      "url": "https://24h.pchome.com.tw/prod/DRAH6Y-A900C20HR",
+      "published_date": "2026-12-01",
+      "accessed_date": "2026-12-01",
+      "applicable_capacities_tb": [
+        4
+      ],
+      "applicable_skus": [
+        "kingston-kc3000-4tb"
+      ],
+      "test_conditions": "PChome 24h Consign，Qty=2，滿 NT$490 免運",
+      "revision_firmware": null,
+      "evidence_type": "retail_listing",
+      "credibility": "high",
+      "notes": "",
+      "group_id": "enclosure-tw-sources"
+    },
+    {
+      "source_id": "src-pchome-mp44-2tb",
+      "title": "PChome 24h TEAM 十銓 MP44 2TB",
+      "publisher": "PChome 24h",
+      "url": "https://24h.pchome.com.tw/prod/DRAH78-A900GDRJI",
+      "published_date": "2026-12-01",
+      "accessed_date": "2026-12-01",
+      "applicable_capacities_tb": [
+        2
+      ],
+      "applicable_skus": [
+        "teamgroup-mp44-2tb"
+      ],
+      "test_conditions": "PChome 24h Consign，Qty=20，滿 NT$490 免運",
+      "revision_firmware": null,
+      "evidence_type": "retail_listing",
+      "credibility": "high",
+      "notes": "",
+      "group_id": "enclosure-tw-sources"
+    },
+    {
+      "source_id": "src-pchome-mp44l-2tb",
+      "title": "PChome 24h TEAM 十銓 MP44L 2TB",
+      "publisher": "PChome 24h",
+      "url": "https://24h.pchome.com.tw/prod/DRAH78-A900FTN37",
+      "published_date": "2026-12-01",
+      "accessed_date": "2026-12-01",
+      "applicable_capacities_tb": [
+        2
+      ],
+      "applicable_skus": [
+        "teamgroup-mp44l-2tb"
+      ],
+      "test_conditions": "PChome 24h Consign，Qty=20，滿 NT$490 免運",
+      "revision_firmware": null,
+      "evidence_type": "retail_listing",
+      "credibility": "high",
+      "notes": "",
+      "group_id": "enclosure-tw-sources"
+    },
+    {
+      "source_id": "src-pchome-nv3-2tb",
+      "title": "PChome 24h Kingston NV3 2TB (SNV3S/2000G)",
+      "publisher": "PChome 24h",
+      "url": "https://24h.pchome.com.tw/prod/DRAH6Y-A900HQRQ0",
+      "published_date": "2026-12-01",
+      "accessed_date": "2026-12-01",
+      "applicable_capacities_tb": [
+        2
+      ],
+      "applicable_skus": [
+        "kingston-nv3-2tb"
+      ],
+      "test_conditions": "PChome 24h Consign，Qty=17，滿 NT$490 免運",
+      "revision_firmware": null,
+      "evidence_type": "retail_listing",
+      "credibility": "high",
+      "notes": "",
+      "group_id": "enclosure-tw-sources"
+    },
+    {
+      "source_id": "src-pchome-p310-2tb",
+      "title": "PChome 廠商出貨 Crucial P310 2TB 2280 (CT2000P310SSD8)",
+      "publisher": "PChome 24h (南紡3C 廠商出貨)",
+      "url": "https://24h.pchome.com.tw/prod/DRAHKS-A900JL2BB",
+      "published_date": "2026-12-01",
+      "accessed_date": "2026-12-01",
+      "applicable_capacities_tb": [
+        2
+      ],
+      "applicable_skus": [
+        "crucial-p310-2tb"
+      ],
+      "test_conditions": "ShipType=Trans 廠商出貨，Qty=4，頁標 2 年有限保固",
+      "revision_firmware": null,
+      "evidence_type": "retail_listing",
+      "credibility": "high",
+      "notes": "",
+      "group_id": "enclosure-tw-sources"
+    },
+    {
+      "source_id": "src-pchome-sn850x-2tb",
+      "title": "PChome 24h WD 黑標 SN850X 2TB (WDS200T2X0E)",
+      "publisher": "PChome 24h",
+      "url": "https://24h.pchome.com.tw/prod/DRAH7O-A900KDREH",
+      "published_date": "2026-12-01",
+      "accessed_date": "2026-12-01",
+      "applicable_capacities_tb": [
+        2
+      ],
+      "applicable_skus": [
+        "wd-black-sn850x-2tb"
+      ],
+      "test_conditions": "PChome 24h Consign，Qty=20，滿 NT$490 免運",
+      "revision_firmware": null,
+      "evidence_type": "retail_listing",
+      "credibility": "high",
+      "notes": "",
+      "group_id": "enclosure-tw-sources"
+    },
+    {
+      "source_id": "src-pchome-sn850x-4tb",
+      "title": "PChome 24h WD_BLACK 黑標 SN850X 4TB (WDS400T2X0E)",
+      "publisher": "PChome 24h",
+      "url": "https://24h.pchome.com.tw/prod/DRAHI2-A900H3ONH",
+      "published_date": "2026-12-01",
+      "accessed_date": "2026-12-01",
+      "applicable_capacities_tb": [
+        4
+      ],
+      "applicable_skus": [
+        "wd-black-sn850x-4tb"
+      ],
+      "test_conditions": "PChome 24h Consign，Qty=8，滿 NT$490 免運",
+      "revision_firmware": null,
+      "evidence_type": "retail_listing",
+      "credibility": "high",
+      "notes": "",
+      "group_id": "enclosure-tw-sources"
+    },
+    {
+      "source_id": "src-pchome-t500-2tb-3p",
+      "title": "PChome 廠商出貨 南紡購物中心 Crucial T500 2TB (CT2000T500SSD8)",
+      "publisher": "PChome 24h (南紡3C 廠商出貨)",
+      "url": "https://24h.pchome.com.tw/prod/DSBC7E-A900H35MY",
+      "published_date": "2026-12-01",
+      "accessed_date": "2026-12-01",
+      "applicable_capacities_tb": [
+        2
+      ],
+      "applicable_skus": [
+        "crucial-t500-2tb"
+      ],
+      "test_conditions": "ShipType=Trans 廠商出貨，Qty=1，頁標保固 2-year limited warranty",
+      "revision_firmware": null,
+      "evidence_type": "retail_listing",
+      "credibility": "high",
+      "notes": "",
+      "group_id": "enclosure-tw-sources"
+    },
+    {
+      "source_id": "src-pchome-t500-2tb-oos",
+      "title": "PChome 24h 美光 Crucial T500 2TB (CT2000T500SSD8)",
+      "publisher": "PChome 24h",
+      "url": "https://24h.pchome.com.tw/prod/DRAHC0-A900J8363",
+      "published_date": "2026-12-01",
+      "accessed_date": "2026-12-01",
+      "applicable_capacities_tb": [
+        2
+      ],
+      "applicable_skus": [
+        "crucial-t500-2tb"
+      ],
+      "test_conditions": "PChome 24h 自營倉 Qty=0（補貨中）",
+      "revision_firmware": null,
+      "evidence_type": "retail_listing",
+      "credibility": "high",
+      "notes": "",
+      "group_id": "enclosure-tw-sources"
+    },
+    {
+      "source_id": "src-pchome-t500-4tb-3p",
+      "title": "PChome 廠商出貨 Crucial T500 4TB (CT4000T500SSD8)",
+      "publisher": "PChome 24h (廠商出貨)",
+      "url": "https://24h.pchome.com.tw/prod/DSBC7E-A900IXE2H",
+      "published_date": "2026-12-01",
+      "accessed_date": "2026-12-01",
+      "applicable_capacities_tb": [
+        4
+      ],
+      "applicable_skus": [
+        "crucial-t500-4tb"
+      ],
+      "test_conditions": "ShipType=Trans 廠商出貨，Qty=1，頁標 2-year limited warranty",
+      "revision_firmware": null,
+      "evidence_type": "retail_listing",
+      "credibility": "high",
+      "notes": "",
+      "group_id": "enclosure-tw-sources"
+    },
+    {
+      "source_id": "src-realtek-rtl9210b",
+      "title": "Realtek RTL9210B Product Page",
+      "publisher": "Realtek Semiconductor",
+      "url": "https://www.realtek.com/Product/Index?id=4075",
+      "published_date": "2021",
+      "accessed_date": "2026-12-01",
+      "applicable_capacities_tb": [
+        2,
+        4
+      ],
+      "applicable_skus": [],
+      "test_conditions": "USB 3.2 Gen 2 (10Gbps) to PCIe NVMe / SATA dual-protocol bridge IC with UASP & UNMAP",
+      "revision_firmware": null,
+      "evidence_type": "official",
+      "credibility": "high",
+      "notes": "",
+      "group_id": "enclosure-tw-sources"
+    },
+    {
+      "source_id": "src-reddit-990pro-asm2464-idle",
+      "title": "ASM2464PD Idle Power Usage with Samsung 990 PRO on macOS",
+      "publisher": "Reddit r/UsbCHardware",
+      "url": "https://www.reddit.com/r/UsbCHardware/comments/1f7olrp/asm2464pd_idle_power_usage_with_samsung_990_pro/",
+      "published_date": "2024",
+      "accessed_date": "2026-12-01",
+      "applicable_capacities_tb": [
+        2,
+        4
+      ],
+      "applicable_skus": [
+        "samsung-990-pro-2tb",
+        "samsung-990-pro-4tb"
+      ],
+      "test_conditions": "macOS Apple Silicon + ASM2464PD + Samsung 990 PRO measured ~4-5.5W idle draw vs ~3.2W on Windows",
+      "revision_firmware": null,
+      "evidence_type": "community",
+      "credibility": "medium",
+      "notes": "",
+      "group_id": "enclosure-tw-sources"
+    },
+    {
+      "source_id": "src-reddit-macos-gen2x2",
+      "title": "Apple Silicon Mac USB 3.2 Gen 2x2 (20Gbps) 10Gbps Fallback Discussion",
+      "publisher": "Reddit r/mac",
+      "url": "https://www.reddit.com/r/mac/comments/1gnhwuq/do_you_know_if_usb_32_gen_2x2_usbc_works_on_new/",
+      "published_date": "2024",
+      "accessed_date": "2026-12-01",
+      "applicable_capacities_tb": [
+        2,
+        4
+      ],
+      "applicable_skus": [],
+      "test_conditions": "Apple Silicon Mac + USB 3.2 Gen 2x2 devices negotiate to 10Gbps USB 3.2 Gen 2",
+      "revision_firmware": null,
+      "evidence_type": "community",
+      "credibility": "medium",
+      "notes": "",
+      "group_id": "enclosure-tw-sources"
+    },
+    {
+      "source_id": "src-reddit-p41-firmware",
+      "title": "SK hynix Platinum P41 Write Speed Degradation & Firmware 51061A20",
+      "publisher": "Reddit r/pcmasterrace",
+      "url": "https://www.reddit.com/r/pcmasterrace/comments/1jd7ti2/sk_hynix_p41_speed_drop_issues_try_this_thank_me/",
+      "published_date": "2025",
+      "accessed_date": "2026-12-01",
+      "applicable_capacities_tb": [
+        2
+      ],
+      "applicable_skus": [
+        "skhynix-platinum-p41-2tb"
+      ],
+      "test_conditions": "SLC cache clearing bug fixed by firmware 51061A20 (requires Windows Drive Manager or Linux nvme-cli)",
+      "revision_firmware": "51061A20",
+      "evidence_type": "community",
+      "credibility": "medium",
+      "notes": "",
+      "group_id": "enclosure-tw-sources"
+    },
+    {
+      "source_id": "src-reddit-sn850x-sleep",
+      "title": "Mac mini External SSD Sleep/Wake Disconnect Reports",
+      "publisher": "Reddit r/macmini",
+      "url": "https://www.reddit.com/r/macmini/comments/1pw9q0m/external_ssd_disconnects_after_sleep/",
+      "published_date": "2026",
+      "accessed_date": "2026-12-01",
+      "applicable_capacities_tb": [
+        2,
+        4
+      ],
+      "applicable_skus": [
+        "wd-black-sn850x-2tb",
+        "wd-black-sn850x-4tb"
+      ],
+      "test_conditions": "Mac mini sleep/wake ejects on external NVMe enclosures; mitigated by pmset disksleep 0 or firmware update",
+      "revision_firmware": null,
+      "evidence_type": "community",
+      "credibility": "medium",
+      "notes": "",
+      "group_id": "enclosure-tw-sources"
+    },
+    {
+      "source_id": "src-samsung-990-evo-plus-ds",
+      "title": "Samsung V-NAND SSD 990 EVO Plus 2024 Data Sheet (Rev 1.0)",
+      "publisher": "Samsung Electronics",
+      "url": "https://download.semiconductor.samsung.com/resources/data-sheet/samsung_nvme_ssd_990_evo_plus_datasheet_rev.1.0.pdf",
+      "published_date": "2024-10",
+      "accessed_date": "2026-12-01",
+      "applicable_capacities_tb": [
+        2,
+        4
+      ],
+      "applicable_skus": [
+        "samsung-990-evo-plus-2tb",
+        "samsung-990-evo-plus-4tb"
+      ],
+      "test_conditions": "原廠 Data Sheet Rev 1.0 (IOmeter 1.1.0, AMD Ryzen 9 7950X / Ryzen 5 7600)",
+      "revision_firmware": null,
+      "evidence_type": "official",
+      "credibility": "high",
+      "notes": "完整列出 2TB (MZ-V9S2T0BW) 與 4TB (MZ-V9S4T0BW) 官方功耗（2TB 讀 4.6W / 寫 4.2W；4TB 讀 5.5W / 寫 4.8W；PS3 APST Idle 60mW、L1.2 5mW）、Max 2.38mm、NVMe 2.0、PCIe 4.0 x4 / 5.0 x2、TBW 1200/2400。",
+      "group_id": "core-a-sources"
+    },
+    {
+      "source_id": "src-samsung-990-pro-ds",
+      "title": "Samsung V-NAND SSD 990 PRO 2023 Data Sheet (Rev 2.0)",
+      "publisher": "Samsung Electronics",
+      "url": "https://download.semiconductor.samsung.com/resources/data-sheet/samsung_nvme_ssd_990_pro_datasheet_rev.2.0.pdf",
+      "published_date": "2023-07",
+      "accessed_date": "2026-12-01",
+      "applicable_capacities_tb": [
+        2,
+        4
+      ],
+      "applicable_skus": [
+        "samsung-990-pro-2tb",
+        "samsung-990-pro-4tb"
+      ],
+      "test_conditions": "原廠 Data Sheet Rev 2.0 (IOmeter 1.1.0, AMD Ryzen 7 5800X)",
+      "revision_firmware": null,
+      "evidence_type": "official",
+      "credibility": "high",
+      "notes": "完整列出 2TB (MZ-V9P2T0BW) 與 4TB (MZ-V9P4T0BW) 規格：2GB/4GB LPDDR4、Max 2.3mm、7450/6900 MB/s、1400K/1600K 讀 IOPS、1550K 寫 IOPS、官方平均功耗 2TB(讀6.1W/寫5.5W) / 4TB(讀6.5W/寫5.7W)、PS3 55mW、TBW 1200/2400。",
+      "group_id": "core-a-sources"
+    },
+    {
+      "source_id": "src-servethehome-nm790-compat",
+      "title": "Lexar NM790 4TB SSD Review",
+      "publisher": "ServeTheHome",
+      "url": "https://www.servethehome.com/lexar-nm790-4tb-ssd-review/",
+      "published_date": "2023",
+      "accessed_date": "2026-12-01",
+      "applicable_capacities_tb": [
+        2,
+        4
+      ],
+      "applicable_skus": [
+        "lexar-nm790-2tb",
+        "lexar-nm790-4tb"
+      ],
+      "test_conditions": "Single-sided 2TB/4TB Maxio MAP1602 DRAM-less HMB, cool thermals",
+      "revision_firmware": null,
+      "evidence_type": "lab_review",
+      "credibility": "high",
+      "notes": "",
+      "group_id": "enclosure-tw-sources"
+    },
+    {
+      "source_id": "src-sinya-166266",
+      "title": "欣亞數位 金士頓 Kingston KC3000 2TB",
+      "publisher": "欣亞數位 Sinya",
+      "url": "https://www.sinya.com.tw/prod/166266",
+      "published_date": "2026-12-01",
+      "accessed_date": "2026-12-01",
+      "applicable_capacities_tb": [
+        2
+      ],
+      "applicable_skus": [
+        "kingston-kc3000-2tb"
+      ],
+      "test_conditions": "現貨可加入購物車",
+      "revision_firmware": null,
+      "evidence_type": "retail_listing",
+      "credibility": "high",
+      "notes": "",
+      "group_id": "enclosure-tw-sources"
+    },
+    {
+      "source_id": "src-sinya-183829",
+      "title": "欣亞數位 三星 SAMSUNG 990 PRO 2TB",
+      "publisher": "欣亞數位 Sinya",
+      "url": "https://www.sinya.com.tw/prod/183829",
+      "published_date": "2026-12-01",
+      "accessed_date": "2026-12-01",
+      "applicable_capacities_tb": [
+        2
+      ],
+      "applicable_skus": [
+        "samsung-990-pro-2tb"
+      ],
+      "test_conditions": "現貨可加入購物車",
+      "revision_firmware": null,
+      "evidence_type": "retail_listing",
+      "credibility": "high",
+      "notes": "",
+      "group_id": "enclosure-tw-sources"
+    },
+    {
+      "source_id": "src-sinya-195078",
+      "title": "欣亞數位 美光 Crucial T500 2TB (無散熱片)",
+      "publisher": "欣亞數位 Sinya",
+      "url": "https://www.sinya.com.tw/prod/195078",
+      "published_date": "2026-12-01",
+      "accessed_date": "2026-12-01",
+      "applicable_capacities_tb": [
+        2
+      ],
+      "applicable_skus": [
+        "crucial-t500-2tb"
+      ],
+      "test_conditions": "顯示「補貨中 / 貨到通知我」，無現貨可下單",
+      "revision_firmware": null,
+      "evidence_type": "retail_listing",
+      "credibility": "high",
+      "notes": "",
+      "group_id": "enclosure-tw-sources"
+    },
+    {
+      "source_id": "src-sinya-197427",
+      "title": "欣亞數位 三星 SAMSUNG 990 PRO 4TB",
+      "publisher": "欣亞數位 Sinya",
+      "url": "https://www.sinya.com.tw/prod/197427",
+      "published_date": "2026-12-01",
+      "accessed_date": "2026-12-01",
+      "applicable_capacities_tb": [
+        4
+      ],
+      "applicable_skus": [
+        "samsung-990-pro-4tb"
+      ],
+      "test_conditions": "現貨可加入購物車",
+      "revision_firmware": null,
+      "evidence_type": "retail_listing",
+      "credibility": "high",
+      "notes": "",
+      "group_id": "enclosure-tw-sources"
+    },
+    {
+      "source_id": "src-sinya-202666",
+      "title": "欣亞數位 金士頓 Kingston NV3 2TB",
+      "publisher": "欣亞數位 Sinya",
+      "url": "https://www.sinya.com.tw/prod/202666",
+      "published_date": "2026-12-01",
+      "accessed_date": "2026-12-01",
+      "applicable_capacities_tb": [
+        2
+      ],
+      "applicable_skus": [
+        "kingston-nv3-2tb"
+      ],
+      "test_conditions": "顯示「補貨中 / 貨到通知我」",
+      "revision_firmware": null,
+      "evidence_type": "retail_listing",
+      "credibility": "high",
+      "notes": "",
+      "group_id": "enclosure-tw-sources"
+    },
+    {
+      "source_id": "src-sinya-205244",
+      "title": "欣亞數位 美光 Crucial P310 2TB (無散熱片)",
+      "publisher": "欣亞數位 Sinya",
+      "url": "https://www.sinya.com.tw/prod/205244",
+      "published_date": "2026-12-01",
+      "accessed_date": "2026-12-01",
+      "applicable_capacities_tb": [
+        2
+      ],
+      "applicable_skus": [
+        "crucial-p310-2tb"
+      ],
+      "test_conditions": "現貨可加入購物車，捷元代理商公司貨",
+      "revision_firmware": null,
+      "evidence_type": "retail_listing",
+      "credibility": "high",
+      "notes": "",
+      "group_id": "enclosure-tw-sources"
+    },
+    {
+      "source_id": "src-sinya-205951",
+      "title": "欣亞數位 金士頓 Kingston KC3000 4TB",
+      "publisher": "欣亞數位 Sinya",
+      "url": "https://www.sinya.com.tw/prod/205951",
+      "published_date": "2026-12-01",
+      "accessed_date": "2026-12-01",
+      "applicable_capacities_tb": [
+        4
+      ],
+      "applicable_skus": [
+        "kingston-kc3000-4tb"
+      ],
+      "test_conditions": "顯示「補貨中 / 貨到通知我」",
+      "revision_firmware": null,
+      "evidence_type": "retail_listing",
+      "credibility": "high",
+      "notes": "",
+      "group_id": "enclosure-tw-sources"
+    },
+    {
+      "source_id": "src-sinya-211979",
+      "title": "欣亞數位 美光 Crucial P310 4TB (無散熱片)",
+      "publisher": "欣亞數位 Sinya",
+      "url": "https://www.sinya.com.tw/prod/211979",
+      "published_date": "2026-12-01",
+      "accessed_date": "2026-12-01",
+      "applicable_capacities_tb": [
+        4
+      ],
+      "applicable_skus": [],
+      "test_conditions": "現貨可加入購物車，捷元代理商公司貨",
+      "revision_firmware": null,
+      "evidence_type": "retail_listing",
+      "credibility": "high",
+      "notes": "",
+      "group_id": "enclosure-tw-sources"
+    },
+    {
+      "source_id": "src-sinya-218865",
+      "title": "欣亞數位 鎧俠 KIOXIA Exceria BASIC 2TB",
+      "publisher": "欣亞數位 Sinya",
+      "url": "https://www.sinya.com.tw/prod/218865",
+      "published_date": "2026-12-01",
+      "accessed_date": "2026-12-01",
+      "applicable_capacities_tb": [
+        2
+      ],
+      "applicable_skus": [
+        "kioxia-exceria-basic-2tb"
+      ],
+      "test_conditions": "現貨可加入購物車，富基代理五年保",
+      "revision_firmware": null,
+      "evidence_type": "retail_listing",
+      "credibility": "high",
+      "notes": "",
+      "group_id": "enclosure-tw-sources"
+    },
+    {
+      "source_id": "src-sinya-219445",
+      "title": "欣亞數位 三星 SAMSUNG 990 EVO Plus 2TB",
+      "publisher": "欣亞數位 Sinya",
+      "url": "https://www.sinya.com.tw/prod/219445",
+      "published_date": "2026-12-01",
+      "accessed_date": "2026-12-01",
+      "applicable_capacities_tb": [
+        2
+      ],
+      "applicable_skus": [
+        "samsung-990-evo-plus-2tb"
+      ],
+      "test_conditions": "現貨可加入購物車",
+      "revision_firmware": null,
+      "evidence_type": "retail_listing",
+      "credibility": "high",
+      "notes": "",
+      "group_id": "enclosure-tw-sources"
+    },
+    {
+      "source_id": "src-sinya-219826",
+      "title": "欣亞數位 WD_BLACK SN850X 4TB (無散熱片)",
+      "publisher": "欣亞數位 Sinya",
+      "url": "https://www.sinya.com.tw/prod/219826",
+      "published_date": "2026-12-01",
+      "accessed_date": "2026-12-01",
+      "applicable_capacities_tb": [
+        4
+      ],
+      "applicable_skus": [
+        "wd-black-sn850x-4tb"
+      ],
+      "test_conditions": "現貨可加入購物車，展碁代理五年保",
+      "revision_firmware": null,
+      "evidence_type": "retail_listing",
+      "credibility": "high",
+      "notes": "",
+      "group_id": "enclosure-tw-sources"
+    },
+    {
+      "source_id": "src-sinya-219845",
+      "title": "欣亞數位 三星 SAMSUNG 990 EVO Plus 4TB",
+      "publisher": "欣亞數位 Sinya",
+      "url": "https://www.sinya.com.tw/prod/219845",
+      "published_date": "2026-12-01",
+      "accessed_date": "2026-12-01",
+      "applicable_capacities_tb": [
+        4
+      ],
+      "applicable_skus": [
+        "samsung-990-evo-plus-4tb"
+      ],
+      "test_conditions": "現貨可加入購物車",
+      "revision_firmware": null,
+      "evidence_type": "retail_listing",
+      "credibility": "high",
+      "notes": "",
+      "group_id": "enclosure-tw-sources"
+    },
+    {
+      "source_id": "src-sinya-220306",
+      "title": "欣亞數位 十銓 TEAM MP44 2TB",
+      "publisher": "欣亞數位 Sinya",
+      "url": "https://www.sinya.com.tw/prod/220306",
+      "published_date": "2026-12-01",
+      "accessed_date": "2026-12-01",
+      "applicable_capacities_tb": [
+        2
+      ],
+      "applicable_skus": [
+        "teamgroup-mp44-2tb"
+      ],
+      "test_conditions": "顯示「補貨中 / 貨到通知我」",
+      "revision_firmware": null,
+      "evidence_type": "retail_listing",
+      "credibility": "high",
+      "notes": "",
+      "group_id": "enclosure-tw-sources"
+    },
+    {
+      "source_id": "src-sinya-220307",
+      "title": "欣亞數位 十銓 TEAM MP44 4TB",
+      "publisher": "欣亞數位 Sinya",
+      "url": "https://www.sinya.com.tw/prod/220307",
+      "published_date": "2026-12-01",
+      "accessed_date": "2026-12-01",
+      "applicable_capacities_tb": [
+        4
+      ],
+      "applicable_skus": [
+        "teamgroup-mp44-4tb"
+      ],
+      "test_conditions": "顯示「補貨中 / 貨到通知我」",
+      "revision_firmware": null,
+      "evidence_type": "retail_listing",
+      "credibility": "high",
+      "notes": "",
+      "group_id": "enclosure-tw-sources"
+    },
+    {
+      "source_id": "src-sinya-223150",
+      "title": "欣亞數位 WD_BLACK SN850X 2TB (無散熱片)",
+      "publisher": "欣亞數位 Sinya",
+      "url": "https://www.sinya.com.tw/prod/223150",
+      "published_date": "2026-12-01",
+      "accessed_date": "2026-12-01",
+      "applicable_capacities_tb": [
+        2
+      ],
+      "applicable_skus": [
+        "wd-black-sn850x-2tb"
+      ],
+      "test_conditions": "現貨可加入購物車",
+      "revision_firmware": null,
+      "evidence_type": "retail_listing",
+      "credibility": "high",
+      "notes": "",
+      "group_id": "enclosure-tw-sources"
+    },
+    {
+      "source_id": "src-sinya-shipping-faq",
+      "title": "欣亞數位購物滿額享免運說明",
+      "publisher": "欣亞數位 Sinya",
+      "url": "https://www.sinya.com.tw/faq/faq18",
+      "published_date": "2026",
+      "accessed_date": "2026-12-01",
+      "applicable_capacities_tb": [
+        2,
+        4
+      ],
+      "applicable_skus": [],
+      "test_conditions": "ATM 轉帳滿 NT$499 免運，或單筆滿 NT$10,000 免運；未達免運本島酌收 NT$100",
+      "revision_firmware": null,
+      "evidence_type": "retail_listing",
+      "credibility": "high",
+      "notes": "",
+      "group_id": "enclosure-tw-sources"
+    },
+    {
+      "source_id": "src-skhynix-p41-official",
+      "title": "SK hynix Platinum P41 PCIe NVMe M.2 SSD Official Product Page (SHPP41-2000GM-2)",
+      "publisher": "SK hynix",
+      "url": "https://ssd.skhynix.com/platinum_p41/",
+      "published_date": "2022",
+      "accessed_date": "2026-12-01",
+      "applicable_capacities_tb": [
+        2
+      ],
+      "applicable_skus": [
+        "skhynix-platinum-p41-2tb"
+      ],
+      "test_conditions": "原廠規格表 (SHPP41-2000GM-2)",
+      "revision_firmware": null,
+      "evidence_type": "official",
+      "credibility": "high",
+      "notes": "官方標稱 7000/6500 MB/s、1400K/1300K IOPS、1200 TBW、5 年保固、M.2 2280 單面 (Max 2.38mm)、待機 <50mW、L1.2 <5mW、最大功耗 7.5W。",
+      "group_id": "core-a-sources"
+    },
+    {
+      "source_id": "src-sr-crucial-p310",
+      "title": "Crucial P310 SSD Review (StorageReview)",
+      "publisher": "StorageReview",
+      "url": "https://www.storagereview.com/review/crucial-p310-ssd-review",
+      "published_date": "2024-07",
+      "accessed_date": "2026-12-01",
+      "applicable_capacities_tb": [
+        2
+      ],
+      "applicable_skus": [
+        "crucial-p310-2tb"
+      ],
+      "test_conditions": "P310 2230 2TB 平台架構驗證 (Phison PS5027-E27T + Micron 232L QLC)",
+      "revision_firmware": null,
+      "evidence_type": "lab_review",
+      "credibility": "medium",
+      "notes": "交叉佐證 P310 2TB 系列之 Phison E27T 主控與 440 TBW 規格（該篇實測樣品為 2230 2TB）。",
+      "group_id": "core-a-sources"
+    },
+    {
+      "source_id": "src-sr-crucial-t500-2tb",
+      "title": "Crucial T500 SSD Review (StorageReview)",
+      "publisher": "StorageReview",
+      "url": "https://www.storagereview.com/review/crucial-t500-ssd-review",
+      "published_date": "2023-11",
+      "accessed_date": "2026-12-01",
+      "applicable_capacities_tb": [
+        2
+      ],
+      "applicable_skus": [
+        "crucial-t500-2tb"
+      ],
+      "test_conditions": "2TB 測試；Windows 11 CDM/Blackmagic 與 ThinkSystem SR635 vdBench 測試",
+      "revision_firmware": null,
+      "evidence_type": "lab_review",
+      "credibility": "high",
+      "notes": "消費端 CDM 達 7.12 GB/s 讀 / 6.97 GB/s 寫、Blackmagic 5.67/5.95 GB/s；伺服器重載 vdBench 寫入延遲與持續吞吐表現偏弱。",
+      "group_id": "core-a-sources"
+    },
+    {
+      "source_id": "src-sr-samsung-990evo-plus",
+      "title": "Samsung 990 EVO Plus SSD Review (StorageReview)",
+      "publisher": "StorageReview",
+      "url": "https://www.storagereview.com/review/samsung-990-evo-plus-ssd-review",
+      "published_date": "2024-10",
+      "accessed_date": "2026-12-01",
+      "applicable_capacities_tb": [
+        2
+      ],
+      "applicable_skus": [
+        "samsung-990-evo-plus-2tb",
+        "samsung-990-evo-plus-4tb"
+      ],
+      "test_conditions": "2TB 實測樣品與官方規格交叉對照",
+      "revision_firmware": null,
+      "evidence_type": "lab_review",
+      "credibility": "high",
+      "notes": "驗證 2TB 1000K/1350K 與 4TB 1050K/1400K 規格，及無 DRAM 在伺服器重度隨機寫入下之表現限制。",
+      "group_id": "core-a-sources"
+    },
+    {
+      "source_id": "src-sr-wd-sn850x-2tb",
+      "title": "WD BLACK SN850X SSD Review (StorageReview)",
+      "publisher": "StorageReview",
+      "url": "https://www.storagereview.com/review/wd-black-sn850x-ssd-review",
+      "published_date": "2022-08",
+      "accessed_date": "2026-12-01",
+      "applicable_capacities_tb": [
+        2
+      ],
+      "applicable_skus": [
+        "wd-black-sn850x-2tb"
+      ],
+      "test_conditions": "2TB 無散熱片單面版",
+      "revision_firmware": null,
+      "evidence_type": "lab_review",
+      "credibility": "high",
+      "notes": "拆解確認 2TB 為單面 PCB、2GB DRAM 與兩顆 NAND 封裝，並驗證 1200/2400 TBW 官方規格。",
+      "group_id": "core-a-sources"
+    },
+    {
+      "source_id": "src-storagereview-p310-compat",
+      "title": "Crucial P310 2TB 2280 NVMe SSD Review",
+      "publisher": "StorageReview",
+      "url": "https://www.storagereview.com/review/crucial-p310-2tb-review-budget-friendly-nvme-ssd-with-heatsink",
+      "published_date": "2024",
+      "accessed_date": "2026-12-01",
+      "applicable_capacities_tb": [
+        2
+      ],
+      "applicable_skus": [
+        "crucial-p310-2tb"
+      ],
+      "test_conditions": "Single-sided 2280 PCB, Phison E27T DRAM-less HMB, low idle power",
+      "revision_firmware": null,
+      "evidence_type": "lab_review",
+      "credibility": "high",
+      "notes": "",
+      "group_id": "enclosure-tw-sources"
+    },
+    {
+      "source_id": "src-th-crucial-p310-2tb",
+      "title": "Crucial P310 2280 2TB SSD Review (Tom's Hardware)",
+      "publisher": "Tom's Hardware",
+      "url": "https://www.tomshardware.com/pc-components/ssds/crucial-p310-2280-ssd-review",
+      "published_date": "2024-10",
+      "accessed_date": "2026-12-01",
+      "applicable_capacities_tb": [
+        2
+      ],
+      "applicable_skus": [
+        "crucial-p310-2tb",
+        "crucial-t500-2tb",
+        "samsung-990-evo-plus-2tb",
+        "samsung-990-pro-2tb",
+        "wd-black-sn850x-2tb",
+        "skhynix-platinum-p41-2tb"
+      ],
+      "test_conditions": "Tom's Hardware 統一 2TB 測試平台：Quarch PPM (ASPM/LPM Disabled Idle & 50GB Copy)、CrystalDiskMark、IOMeter 15分鐘持續寫入",
+      "revision_firmware": null,
+      "evidence_type": "lab_review",
+      "credibility": "high",
+      "notes": "含 6 款 M1 2TB 主力同平台對比圖表！P310 2280 2TB 為單面 Phison E27T + Micron 232L QLC、CDM 7017/6173 MB/s、4K QD1 23249/106930 IOPS (42.95us)、pSLC 約 400GB (6.3 GB/s 維持 64 秒) 後降至 ~330 MB/s；Quarch Idle 781mW、平均 3.48W、峰值 5.30W、最高溫 52°C 無降速。",
+      "group_id": "core-a-sources"
+    },
+    {
+      "source_id": "src-th-crucial-t500-2tb",
+      "title": "Crucial T500 2TB SSD Review (Tom's Hardware)",
+      "publisher": "Tom's Hardware",
+      "url": "https://www.tomshardware.com/reviews/crucial-2tb-t500-ssd-review",
+      "published_date": "2023-10-31",
+      "accessed_date": "2026-12-01",
+      "applicable_capacities_tb": [
+        2
+      ],
+      "applicable_skus": [
+        "crucial-t500-2tb"
+      ],
+      "test_conditions": "Tom's Hardware Gen4 測試平台、Quarch PPM 50GB Copy、IOMeter 持續寫入飽和測試",
+      "revision_firmware": null,
+      "evidence_type": "lab_review",
+      "credibility": "high",
+      "notes": "證實出緩後折疊(folding)階段平均約 460 MB/s 並在 150–850 MB/s 間劇烈振盪；含散熱片版最高 53°C（無散熱片版預期高約 20°C 內，臨界降速點 86°C）。",
+      "group_id": "core-a-sources"
+    },
+    {
+      "source_id": "src-th-crucial-t500-4tb",
+      "title": "Crucial T500 4TB SSD Review (Tom's Hardware)",
+      "publisher": "Tom's Hardware",
+      "url": "https://www.tomshardware.com/pc-components/ssds/crucial-t500-4tb-ssd-review",
+      "published_date": "2024-07",
+      "accessed_date": "2026-12-01",
+      "applicable_capacities_tb": [
+        4
+      ],
+      "applicable_skus": [
+        "crucial-t500-4tb"
+      ],
+      "test_conditions": "CT4000T500SSD3 / 4TB 雙面顆粒實測，Quarch PPM、CDM、IOMeter 2 小時持續寫入",
+      "revision_firmware": null,
+      "evidence_type": "lab_review",
+      "credibility": "high",
+      "notes": "拆解確認 4TB 為雙面顆粒且附 4 顆 TI DDR4000 多工器；CDM 7095/6705 MB/s、4K QD1 24231/92638 IOPS (41.30us)；Quarch Idle(無ASPM) 918mW、50GB Copy 平均 4.68W / 峰值 6.58W / 494.4 MB/s/W；最高溫 57°C 無降速；出緩後仍於 ~150–850 MB/s 振盪（平均 ~460 MB/s）。",
+      "group_id": "core-a-sources"
+    },
+    {
+      "source_id": "src-th-samsung-990evo-plus-2tb",
+      "title": "Samsung 990 EVO Plus SSD Review (Tom's Hardware)",
+      "publisher": "Tom's Hardware",
+      "url": "https://www.tomshardware.com/pc-components/ssds/samsung-990-evo-plus-ssd-review",
+      "published_date": "2024-10",
+      "accessed_date": "2026-12-01",
+      "applicable_capacities_tb": [
+        2
+      ],
+      "applicable_skus": [
+        "samsung-990-evo-plus-2tb"
+      ],
+      "test_conditions": "受測容量為 2TB 單面設計（僅單顆 NAND 封裝）；Quarch PPM、CDM、IOMeter 持續寫入",
+      "revision_firmware": null,
+      "evidence_type": "lab_review",
+      "credibility": "high",
+      "notes": "2TB 採 Samsung Piccolo (5nm) + V8 236L TLC、單面單顆粒；CDM 7116/5917 MB/s、4K QD1 23221/84468 IOPS (43.02us)；Quarch Idle(無ASPM) 1086mW、50GB Copy 平均 2.94W / 峰值 4.56W / 524.3 MB/s/W；TurboWrite 約 226GB 後穩態 ~1500 MB/s；最高溫 65°C 無降速。",
+      "group_id": "core-a-sources"
+    },
+    {
+      "source_id": "src-th-samsung-990pro-2tb",
+      "title": "Samsung 990 Pro SSD Review (Tom's Hardware)",
+      "publisher": "Tom's Hardware",
+      "url": "https://www.tomshardware.com/reviews/samsung-990-pro-ssd-review",
+      "published_date": "2022-11",
+      "accessed_date": "2026-12-01",
+      "applicable_capacities_tb": [
+        2
+      ],
+      "applicable_skus": [
+        "samsung-990-pro-2tb"
+      ],
+      "test_conditions": "2TB 單面 176L V7 TLC + Pascal + 2GB LPDDR4",
+      "revision_firmware": null,
+      "evidence_type": "lab_review",
+      "credibility": "high",
+      "notes": "確認 2TB 單面規格、Full Power Mode 與一般模式效率差異及溫控表現。",
+      "group_id": "core-a-sources"
+    },
+    {
+      "source_id": "src-th-skhynix-p41",
+      "title": "SK hynix Platinum P41 SSD Review (Tom's Hardware)",
+      "publisher": "Tom's Hardware",
+      "url": "https://www.tomshardware.com/reviews/sk-hynix-platinum-p41-ssd-review",
+      "published_date": "2022-06",
+      "accessed_date": "2026-12-01",
+      "applicable_capacities_tb": [
+        2
+      ],
+      "applicable_skus": [
+        "skhynix-platinum-p41-2tb"
+      ],
+      "test_conditions": "2TB 單面 (SHPP41-2000GM)，Aries 12nm + 176L TLC + 2GB LPDDR4",
+      "revision_firmware": null,
+      "evidence_type": "lab_review",
+      "credibility": "high",
+      "notes": "實測 2TB pSLC 快取約 325GB（起始 5.35 GB/s、隨後 6.6 GB/s 約 50 秒），出緩後直寫 TLC 約 1.7 GB/s；SMART 84–86°C 觸發降速點（與 TechPowerUp 無降速測試環境有別）。",
+      "group_id": "core-a-sources"
+    },
+    {
+      "source_id": "src-th-wd-sn850x",
+      "title": "WD Black SN850X SSD Review: Back in Black (Tom's Hardware)",
+      "publisher": "Tom's Hardware",
+      "url": "https://www.tomshardware.com/reviews/wd-black-sn850x-ssd-review-back-in-black",
+      "published_date": "2022-08",
+      "accessed_date": "2026-12-01",
+      "applicable_capacities_tb": [
+        2
+      ],
+      "applicable_skus": [
+        "wd-black-sn850x-2tb"
+      ],
+      "test_conditions": "2TB 無散熱片單面版拆解與溫控實測（無額外風扇環境）",
+      "revision_firmware": null,
+      "evidence_type": "lab_review",
+      "credibility": "high",
+      "notes": "確認 2TB 為單面 PCB、2GB Micron D9XPG DDR4 DRAM + BiCS5 112L TLC；pSLC 約 600GB；無散熱片寫滿快取時 SMART 升至 78–85°C 進入降速區間（待機 48°C）。",
+      "group_id": "core-a-sources"
+    },
+    {
+      "source_id": "src-tomshardware-kc3000-compat",
+      "title": "Kingston KC3000 M.2 NVMe SSD Review",
+      "publisher": "Tom's Hardware",
+      "url": "https://www.tomshardware.com/reviews/kingston-kc3000-m2-ssd-review",
+      "published_date": "2021",
+      "accessed_date": "2026-12-01",
+      "applicable_capacities_tb": [
+        2,
+        4
+      ],
+      "applicable_skus": [
+        "kingston-kc3000-2tb",
+        "kingston-kc3000-4tb"
+      ],
+      "test_conditions": "2TB/4TB double-sided PCB, Phison E18 power, ASPM L1.2 support",
+      "revision_firmware": null,
+      "evidence_type": "lab_review",
+      "credibility": "high",
+      "notes": "",
+      "group_id": "enclosure-tw-sources"
+    },
+    {
+      "source_id": "src-tomshardware-kioxia-compat",
+      "title": "KIOXIA Exceria Pro / G2 Single-Sided M.2 2280 Form Factor Reference",
+      "publisher": "Tom's Hardware",
+      "url": "https://www.tomshardware.com/pc-components/ssds/kioxia-exceria-pro-g2-2tb-ssd-review",
+      "published_date": "2025",
+      "accessed_date": "2026-12-01",
+      "applicable_capacities_tb": [
+        2
+      ],
+      "applicable_skus": [
+        "kioxia-exceria-pro-2tb",
+        "kioxia-exceria-g2-2tb",
+        "kioxia-exceria-basic-2tb"
+      ],
+      "test_conditions": "Single-sided M.2 2280-S3-M layout reference",
+      "revision_firmware": null,
+      "evidence_type": "lab_review",
+      "credibility": "high",
+      "notes": "",
+      "group_id": "enclosure-tw-sources"
+    },
+    {
+      "source_id": "src-tomshardware-mp44-compat",
+      "title": "TeamGroup MP44 M.2 NVMe SSD Review",
+      "publisher": "Tom's Hardware",
+      "url": "https://www.tomshardware.com/reviews/teamgroup-mp44-ssd-review",
+      "published_date": "2023",
+      "accessed_date": "2026-12-01",
+      "applicable_capacities_tb": [
+        2,
+        4
+      ],
+      "applicable_skus": [
+        "teamgroup-mp44-2tb",
+        "teamgroup-mp44-4tb"
+      ],
+      "test_conditions": "Single-sided 2TB/4TB M.2 2280, thin graphene label, Maxio MAP1602",
+      "revision_firmware": null,
+      "evidence_type": "lab_review",
+      "credibility": "high",
+      "notes": "",
+      "group_id": "enclosure-tw-sources"
+    },
+    {
+      "source_id": "src-tomshardware-mp44q-compat",
+      "title": "TeamGroup MP44Q 2TB SSD Review",
+      "publisher": "Tom's Hardware",
+      "url": "https://www.tomshardware.com/pc-components/ssds/teamgroup-mp44q-2tb-ssd-review",
+      "published_date": "2024",
+      "accessed_date": "2026-12-01",
+      "applicable_capacities_tb": [
+        2,
+        4
+      ],
+      "applicable_skus": [
+        "teamgroup-mp44q-2tb",
+        "teamgroup-mp44q-4tb"
+      ],
+      "test_conditions": "Single-sided QLC M.2 2280 with thin graphene label",
+      "revision_firmware": null,
+      "evidence_type": "lab_review",
+      "credibility": "high",
+      "notes": "",
+      "group_id": "enclosure-tw-sources"
+    },
+    {
+      "source_id": "src-tpu-crucial-t500-2tb",
+      "title": "Crucial T500 2 TB Review (TechPowerUp)",
+      "publisher": "TechPowerUp",
+      "url": "https://www.techpowerup.com/review/crucial-t500-2-tb/",
+      "published_date": "2024-03-16",
+      "accessed_date": "2026-12-01",
+      "applicable_capacities_tb": [
+        2
+      ],
+      "applicable_skus": [
+        "crucial-t500-2tb"
+      ],
+      "test_conditions": "受測樣品為含原廠散熱片版 CT2000T500SSD5 (FW P8CR002)；Quarch QTL1999 功耗量測、CrystalDiskMark 8.0.4、全碟寫入與 FLIR 熱像儀測試",
+      "revision_firmware": "P8CR002",
+      "evidence_type": "lab_review",
+      "credibility": "high",
+      "notes": "實測 CDM 7110.67/6868.26 MB/s、4K QD1 94.34/340.04 MB/s；Quarch 待機 Mobile 0.088W / Desktop 0.791W、加權讀 2.3W、寫 3.9W、最大 5.8W；pSLC 約 700GB 後掉至 500 MB/s（全碟平均 639 MB/s）；散熱片表面最高 78°C，僅輕微降速。注意測試版為 SSD5 含散熱片版，與零售無散熱片 SSD8 散熱條件有別。",
+      "group_id": "core-a-sources"
+    },
+    {
+      "source_id": "src-tpu-samsung-990pro-2tb",
+      "title": "Samsung 990 Pro 2 TB Review (TechPowerUp)",
+      "publisher": "TechPowerUp",
+      "url": "https://www.techpowerup.com/review/samsung-990-pro-2-tb/",
+      "published_date": "2023-08-09",
+      "accessed_date": "2026-12-01",
+      "applicable_capacities_tb": [
+        2
+      ],
+      "applicable_skus": [
+        "samsung-990-pro-2tb"
+      ],
+      "test_conditions": "無散熱片版 MZ-V9P2T0B (FW 3B2QJXD7)，176L V7 TLC + 2GB LPDDR4-4266；Quarch QTL1999 功耗與 CDM 8.0.4",
+      "revision_firmware": "3B2QJXD7",
+      "evidence_type": "lab_review",
+      "credibility": "high",
+      "notes": "實測 CDM 7134.14/6793.73 MB/s、4K QD1 84.98/331.69 MB/s；Quarch 待機 Mobile 0.544W / Desktop 0.880W、加權讀 2.3W、寫 3.6W、最大 5.4W；pSLC 187GB 後穩態 1700 MB/s（全碟平均 1800 MB/s）；無風道重寫熱點達 101°C 並有輕微寫入降速。",
+      "group_id": "core-a-sources"
+    },
+    {
+      "source_id": "src-tpu-skhynix-p41-2tb",
+      "title": "SK hynix Platinum P41 2 TB Review (TechPowerUp)",
+      "publisher": "TechPowerUp",
+      "url": "https://www.techpowerup.com/review/sk-hynix-platinum-p41-2-tb/",
+      "published_date": "2022-06-03",
+      "accessed_date": "2026-12-01",
+      "applicable_capacities_tb": [
+        2
+      ],
+      "applicable_skus": [
+        "skhynix-platinum-p41-2tb"
+      ],
+      "test_conditions": "SHPP41-2000GM (FW 51060A20)，單面 176L TLC + 2GB LPDDR4-4266；2022 年平台尚未納入試驗新版 Quarch 功耗圖表",
+      "revision_firmware": "51060A20",
+      "evidence_type": "lab_review",
+      "credibility": "high",
+      "notes": "實測加權 512K 循序讀 5418 MB/s、4K 隨機讀 73666 IOPS；pSLC 296GB 後寫入近 2000 MB/s（全碟平均 1973 MB/s）；無散熱片寫入控制器 SMART 86°C / FLIR 熱點 94°C 且未出現降速。",
+      "group_id": "core-a-sources"
+    },
+    {
+      "source_id": "src-ugreen-25573-20gbps",
+      "title": "UGREEN 20Gbps M.2 NVMe & SATA SSD Enclosure (SKU 25573)",
+      "publisher": "UGREEN UK",
+      "url": "https://uk.ugreen.com/products/25573",
+      "published_date": "2025",
+      "accessed_date": "2026-12-01",
+      "applicable_capacities_tb": [
+        2,
+        4
+      ],
+      "applicable_skus": [],
+      "test_conditions": "USB 3.2 Gen 2x2 20Gbps, ASM2364 bridge (falls back to 10Gbps on macOS)",
+      "revision_firmware": null,
+      "evidence_type": "official",
+      "credibility": "high",
+      "notes": "",
+      "group_id": "enclosure-tw-sources"
+    },
+    {
+      "source_id": "src-ugreen-cm400-90264",
+      "title": "UGREEN M.2 NVMe & SATA SSD Enclosure 10Gbps (90264 / CM400)",
+      "publisher": "UGREEN",
+      "url": "https://nz.ugreen.com/products/90264-2",
+      "published_date": "2024",
+      "accessed_date": "2026-12-01",
+      "applicable_capacities_tb": [
+        2,
+        4
+      ],
+      "applicable_skus": [],
+      "test_conditions": "USB 3.2 Gen 2 10Gbps, RTL9210B dual-protocol NVMe/SATA",
+      "revision_firmware": null,
+      "evidence_type": "official",
+      "credibility": "high",
+      "notes": "CM400 系列依批號與區域料號（10902/70533/90264）曾混用 RTL9210 / RTL9210B / ASM2362 等橋接晶片",
+      "group_id": "enclosure-tw-sources"
+    },
+    {
+      "source_id": "src-ugreen-cm400-manual",
+      "title": "UGREEN CM400 M.2 NVMe Enclosure User Manual",
+      "publisher": "Manuals.plus / UGREEN",
+      "url": "https://manuals.plus/ae/1005012346953548",
+      "published_date": "2024",
+      "accessed_date": "2026-12-01",
+      "applicable_capacities_tb": [
+        2,
+        4
+      ],
+      "applicable_skus": [],
+      "test_conditions": "CM400 10Gbps NVMe bridge specs (ASM2362 / RTL9210B revisions)",
+      "revision_firmware": null,
+      "evidence_type": "official",
+      "credibility": "medium",
+      "notes": "",
+      "group_id": "enclosure-tw-sources"
+    },
+    {
+      "source_id": "src-ugreen-cm559-manual",
+      "title": "UGREEN CM559 M.2 NVMe/SATA Enclosure Manual",
+      "publisher": "Manuals.plus / UGREEN",
+      "url": "https://manuals.plus/ae/1005004622441562",
+      "published_date": "2024",
+      "accessed_date": "2026-12-01",
+      "applicable_capacities_tb": [
+        2,
+        4
+      ],
+      "applicable_skus": [],
+      "test_conditions": "CM559 finned aluminum chassis, RTL9210B 10Gbps dual-protocol (15511/90541)",
+      "revision_firmware": null,
+      "evidence_type": "official",
+      "credibility": "medium",
+      "notes": "",
+      "group_id": "enclosure-tw-sources"
+    },
+    {
+      "source_id": "src-ugreen-cm578-manual",
+      "title": "UGREEN CM578 Tool-Free 10Gbps NVMe Enclosure Manual",
+      "publisher": "Manuals.plus / UGREEN",
+      "url": "https://zh-tw.manuals.plus/ae/32975190381",
+      "published_date": "2024",
+      "accessed_date": "2026-12-01",
+      "applicable_capacities_tb": [
+        2,
+        4
+      ],
+      "applicable_skus": [],
+      "test_conditions": "CM578 10Gbps tool-free latch enclosure, RTL9210B",
+      "revision_firmware": null,
+      "evidence_type": "official",
+      "credibility": "medium",
+      "notes": "",
+      "group_id": "enclosure-tw-sources"
+    },
+    {
+      "source_id": "src-ugreen-cm642-15976",
+      "title": "UGREEN 40Gbps USB4 M.2 NVMe SSD Enclosure with Cooling Fan (CM642 / 15976)",
+      "publisher": "UGREEN",
+      "url": "https://www.ugreen.com/en-ca/products/ca-15976",
+      "published_date": "2024",
+      "accessed_date": "2026-12-01",
+      "applicable_capacities_tb": [
+        2,
+        4
+      ],
+      "applicable_skus": [],
+      "test_conditions": "USB4 40Gbps / Thunderbolt 3 & 4 compatible, PWM cooling fan, PCIe Gen4 x4 NVMe",
+      "revision_firmware": null,
+      "evidence_type": "official",
+      "credibility": "high",
+      "notes": "",
+      "group_id": "enclosure-tw-sources"
+    },
+    {
+      "source_id": "src-ugreen-cm642-cdrinfo",
+      "title": "UGREEN CM642 USB4.0 Enclosure Review",
+      "publisher": "CDRInfo",
+      "url": "https://www.cdrinfo.com/d7/content/ugreen-cm642-usb40-enclosure?page=3",
+      "published_date": "2024",
+      "accessed_date": "2026-12-01",
+      "applicable_capacities_tb": [
+        2,
+        4
+      ],
+      "applicable_skus": [],
+      "test_conditions": "ASM2464PD USB4 lab test; documents tight clearance for double-sided 4TB SSDs and thermal pad thickness",
+      "revision_firmware": null,
+      "evidence_type": "lab_review",
+      "credibility": "high",
+      "notes": "",
+      "group_id": "enclosure-tw-sources"
+    },
+    {
+      "source_id": "src-ugreen-cm777-25665",
+      "title": "UGREEN 40Gbps M.2 NVMe RGB Enclosure (CM777 / 25665)",
+      "publisher": "UGREEN",
+      "url": "https://ugreen.lk/product/ugreen-40gbps-m-2-nvme-rgb-lighting-aluminum-alloy-enclosure-cm777-25665-1-year-warranty/",
+      "published_date": "2025",
+      "accessed_date": "2026-12-01",
+      "applicable_capacities_tb": [
+        2,
+        4
+      ],
+      "applicable_skus": [],
+      "test_conditions": "USB4 40Gbps ASM2464PD variant",
+      "revision_firmware": null,
+      "evidence_type": "official",
+      "credibility": "medium",
+      "notes": "",
+      "group_id": "enclosure-tw-sources"
+    },
+    {
+      "source_id": "src-ugreen-cm850-macworld",
+      "title": "Ugreen CM850 USB4 Enclosure Review: Fast 40Gbps with any NVMe SSD",
+      "publisher": "Macworld",
+      "url": "https://www.macworld.com/article/2585804/ugreen-cm850-usb4-enclosure-review.html",
+      "published_date": "2025",
+      "accessed_date": "2026-12-01",
+      "applicable_capacities_tb": [
+        2,
+        4
+      ],
+      "applicable_skus": [],
+      "test_conditions": "macOS Thunderbolt/USB4 test of UGREEN CM850 (ASM2464PD); notes removing silicone sleeve helps sustained thermal stability",
+      "revision_firmware": null,
+      "evidence_type": "lab_review",
+      "credibility": "high",
+      "notes": "",
+      "group_id": "enclosure-tw-sources"
+    },
+    {
+      "source_id": "src-v01-oem-sheet",
+      "title": "消費級 M.2 PCIe SSD 零售–OEM 對應關係表及用料方案 (V0.1 來源1)",
+      "publisher": "Community Spreadsheet",
+      "url": "https://docs.google.com/spreadsheets/d/1_Y3BiUDucFdO0zVD8o1idcTVsi80xPwwQ2NrqqsHVQU/edit?gid=0#gid=0",
+      "published_date": "2026",
+      "accessed_date": "2026-12-01",
+      "applicable_capacities_tb": [
+        2,
+        4
+      ],
+      "applicable_skus": [
+        "crucial-t500-2tb",
+        "crucial-t500-4tb",
+        "crucial-p310-2tb",
+        "samsung-990-evo-plus-2tb",
+        "samsung-990-evo-plus-4tb",
+        "samsung-990-pro-2tb",
+        "samsung-990-pro-4tb",
+        "wd-black-sn850x-2tb",
+        "wd-black-sn850x-4tb",
+        "skhynix-platinum-p41-2tb"
+      ],
+      "test_conditions": "社群整理表（表頭自註「本表僅為參考，並非 100% 準確」）",
+      "revision_firmware": null,
+      "evidence_type": "community",
+      "credibility": "low",
+      "notes": "宣稱 P310 有第 2 版(E27 + B68S 276L TLC)與第 3 版(E29 + N69R 276L QLC)、990 EVO Plus 有 V8 236L 與 V9 286L 兩版、990 PRO 有 V7/V8/V9 三版；作為換料線索與待查聲明留存，不直接覆蓋官方與實驗室拆解。",
+      "group_id": "core-a-sources"
+    },
+    {
+      "source_id": "src-v01-rec-sheet",
+      "title": "M.2 2280 SSD 推薦表 (V0.1 來源2，版本標註 260221)",
+      "publisher": "Community Spreadsheet",
+      "url": "https://docs.google.com/spreadsheets/d/1MmHra8EGj931npyCaVre7eQZMk7jfHNHlytrQl_qRVE/edit?gid=760360176",
+      "published_date": "2026-02-21",
+      "accessed_date": "2026-12-01",
+      "applicable_capacities_tb": [
+        2
+      ],
+      "applicable_skus": [
+        "crucial-t500-2tb",
+        "crucial-p310-2tb",
+        "samsung-990-evo-plus-2tb"
+      ],
+      "test_conditions": "原站引用之 Google 試算表（目前為非公開權限 401）",
+      "revision_firmware": null,
+      "evidence_type": "community",
+      "credibility": "low",
+      "notes": "原參考網站宣稱 Crucial T500 最低持續寫入 500 MB/s 與 USB 3 外接可能不相容之出處之一；因權限受限無法直接讀取，改以 TechPowerUp / Tom's Hardware / ComputerBase 等公開實測獨立驗證。",
+      "group_id": "core-a-sources"
+    },
+    {
+      "source_id": "src-wd-sn850x-official",
+      "title": "WD_BLACK SN850X NVMe SSD Official Product Page (WDS200T2X0E / WDS400T2X0E)",
+      "publisher": "SanDisk / Western Digital",
+      "url": "https://www.sandisk.com/products/ssd/internal-ssd/wd-black-sn850x-nvme-ssd",
+      "published_date": "2022-08",
+      "accessed_date": "2026-12-01",
+      "applicable_capacities_tb": [
+        2,
+        4
+      ],
+      "applicable_skus": [
+        "wd-black-sn850x-2tb",
+        "wd-black-sn850x-4tb"
+      ],
+      "test_conditions": "原廠規格表 (無散熱片版)",
+      "revision_firmware": null,
+      "evidence_type": "official",
+      "credibility": "high",
+      "notes": "官方標稱 2TB/4TB 皆為 7300/6600 MB/s、1200K/1100K IOPS、5 年保固、TBW 1200/2400；2TB 厚度 2.38mm 單面，4TB 厚度 3.88mm 雙面。",
+      "group_id": "core-a-sources"
+    },
+    {
+      "source_id": "src-xfastest-990evo-plus-4tb",
+      "title": "SAMSUNG SSD 990 EVO Plus 4TB 開箱測試 (XFastest)",
+      "publisher": "XFastest",
+      "url": "https://news.xfastest.com/146517/samsung-ssd-990-evo-plus-4tb-%e9%96%8b%e7%ae%b1%e6%b8%ac%e8%a9%a6/",
+      "published_date": "2024-11",
+      "accessed_date": "2026-12-01",
+      "applicable_capacities_tb": [
+        4
+      ],
+      "applicable_skus": [
+        "samsung-990-evo-plus-4tb"
+      ],
+      "test_conditions": "4TB 零售樣品於 Windows 11 24H2、PCIe 5.0 x2 模式、主板散熱片與基本氣流下實測",
+      "revision_firmware": null,
+      "evidence_type": "lab_review",
+      "credibility": "high",
+      "notes": "確認 4TB 為單面兩顆 NAND 配置；CDM 7020.34/5726.85 MB/s、Real-World 4K Q1T1 22979/98086 IOPS (94.1/401.8 MB/s)；AIDA64 線性寫入全碟平均 2845.1 MB/s（20% 後降至 ~1800 MB/s）；控制器最高溫 51°C、NAND 45°C。",
+      "group_id": "core-a-sources"
+    }
+  ]
 }

@@ -1,0 +1,18 @@
+{
+  "enclosure_id": "ugreen-cm559",
+  "brand": "UGREEN",
+  "model": "CM559 (15511 / 90541 10Gbps 版)",
+  "product_name": "UGREEN CM559 M.2 NVMe/SATA 雙協議鰭紋外接盒 10Gbps",
+  "advertised_rate_gbps": 10,
+  "interface_type": "usb_bridge",
+  "usb_spec": "USB 3.2 Gen 2 (10Gbps)",
+  "bridge_chip": "RTL9210B",
+  "bridge_chip_status": "verified",
+  "effective_cap_mbps": 1000,
+  "macos_negotiation_note": "Apple Silicon Mac 原生支援單通道 USB 3.2 Gen 2 (10Gbps)，實測上限約 1,000 MB/s；RTL9210B 功耗與溫度較 JMS583 溫和且支援 UASP，但 USB 橋接模式下無 HMB 與系統原生 TRIM，建議使用 Windows 更新 RTL9210B 韌體至 1.32+ 強化休眠穩定性。",
+  "max_ssd_thickness_mm": 3.5,
+  "supports_double_sided": true,
+  "thermal_design": "鋁合金鰭紋散熱機身＋導熱矽膠墊＋矽膠防摔套",
+  "quick_id_hints": ["10Gbps", "CM559", "15511", "90541", "鰭紋雙協議"],
+  "source_ids": ["src-ugreen-cm559-manual", "src-realtek-rtl9210b", "src-eclecticlight-trim-2025"]
+}

@@ -1,5 +1,182 @@
 {
-  "generated_at": "2026-12-01T03:22:50.864Z",
-  "count": 0,
-  "enclosures": []
+  "generated_at": "2026-12-01T04:09:55.990Z",
+  "count": 6,
+  "enclosures": [
+    {
+      "enclosure_id": "ugreen-25573-20g",
+      "brand": "UGREEN",
+      "model": "CM559 / CM767 20Gbps 版 (SKU 25573 / 55150)",
+      "product_name": "UGREEN M.2 NVMe & SATA 外接盒 20Gbps (USB 3.2 Gen 2x2)",
+      "advertised_rate_gbps": 20,
+      "interface_type": "usb_bridge",
+      "usb_spec": "USB 3.2 Gen 2x2 (20Gbps)",
+      "bridge_chip": "ASM2364",
+      "bridge_chip_status": "revision_dependent",
+      "effective_cap_mbps": 1000,
+      "macos_negotiation_note": "重要降速提醒：雖採 ASM2364 支援 Windows/Linux USB 3.2 Gen 2x2 (20Gbps，約 2,000 MB/s)，但 Apple Silicon Mac（含正面 USB 3 10Gbps 與背面 Thunderbolt 4/5 / USB4 埠）與 macOS 皆不支援雙通道 USB 3.2 Gen 2x2，實測會自動降回單通道 USB 3.2 Gen 2 (10Gbps，實際上限約 1,000 MB/s)。對 Mac 用戶無速度優勢，應選 10Gbps 省錢款或直上 40Gbps USB4。",
+      "max_ssd_thickness_mm": 3.5,
+      "supports_double_sided": true,
+      "thermal_design": "鋁合金外殼＋散熱鰭片＋導熱矽膠墊",
+      "quick_id_hints": [
+        "20Gbps",
+        "USB 3.2 Gen 2x2",
+        "25573",
+        "55150",
+        "ASM2364",
+        "CM767"
+      ],
+      "source_ids": [
+        "src-ugreen-25573-20gbps",
+        "src-asmedia-asm2364",
+        "src-apple-mac-mini-tw-specs",
+        "src-reddit-macos-gen2x2"
+      ]
+    },
+    {
+      "enclosure_id": "ugreen-cm400",
+      "brand": "UGREEN",
+      "model": "CM400 (10902 / 90264 / 70533 系列)",
+      "product_name": "UGREEN CM400 M.2 NVMe / 雙協議硬碟外接盒 10Gbps",
+      "advertised_rate_gbps": 10,
+      "interface_type": "usb_bridge",
+      "usb_spec": "USB 3.2 Gen 2 (10Gbps)",
+      "bridge_chip": "RTL9210B (批號含 RTL9210 / ASM2362 / 早期 JMS583 變體)",
+      "bridge_chip_status": "revision_dependent",
+      "effective_cap_mbps": 1000,
+      "macos_negotiation_note": "於 Apple Silicon Mac 正面 USB 3 (10Gbps) 與背面 Thunderbolt/USB4 埠皆穩定協商為 USB 3.2 Gen 2 (10Gbps)，實測有效循序上限約 950–1,030 MB/s；經 USB 橋接無 HMB 且 macOS 不原生發送 USB UNMAP TRIM，若誤買早期 JMS583 批號於 macOS 大檔寫入高溫時較易斷線。",
+      "max_ssd_thickness_mm": 3.5,
+      "supports_double_sided": true,
+      "thermal_design": "滑蓋免工具鋁合金外殼＋導熱矽膠墊（部分 SKU 附矽膠保護套）",
+      "quick_id_hints": [
+        "10Gbps",
+        "CM400",
+        "90264",
+        "10902",
+        "70533",
+        "USB 3.2 Gen 2"
+      ],
+      "source_ids": [
+        "src-ugreen-cm400-90264",
+        "src-ugreen-cm400-manual",
+        "src-realtek-rtl9210b",
+        "src-apple-jms583-disconnect"
+      ]
+    },
+    {
+      "enclosure_id": "ugreen-cm559",
+      "brand": "UGREEN",
+      "model": "CM559 (15511 / 90541 10Gbps 版)",
+      "product_name": "UGREEN CM559 M.2 NVMe/SATA 雙協議鰭紋外接盒 10Gbps",
+      "advertised_rate_gbps": 10,
+      "interface_type": "usb_bridge",
+      "usb_spec": "USB 3.2 Gen 2 (10Gbps)",
+      "bridge_chip": "RTL9210B",
+      "bridge_chip_status": "verified",
+      "effective_cap_mbps": 1000,
+      "macos_negotiation_note": "Apple Silicon Mac 原生支援單通道 USB 3.2 Gen 2 (10Gbps)，實測上限約 1,000 MB/s；RTL9210B 功耗與溫度較 JMS583 溫和且支援 UASP，但 USB 橋接模式下無 HMB 與系統原生 TRIM，建議使用 Windows 更新 RTL9210B 韌體至 1.32+ 強化休眠穩定性。",
+      "max_ssd_thickness_mm": 3.5,
+      "supports_double_sided": true,
+      "thermal_design": "鋁合金鰭紋散熱機身＋導熱矽膠墊＋矽膠防摔套",
+      "quick_id_hints": [
+        "10Gbps",
+        "CM559",
+        "15511",
+        "90541",
+        "鰭紋雙協議"
+      ],
+      "source_ids": [
+        "src-ugreen-cm559-manual",
+        "src-realtek-rtl9210b",
+        "src-eclecticlight-trim-2025"
+      ]
+    },
+    {
+      "enclosure_id": "ugreen-cm578",
+      "brand": "UGREEN",
+      "model": "CM578 (15512 / 90540)",
+      "product_name": "UGREEN CM578 免工具卡扣式 NVMe 外接盒 10Gbps",
+      "advertised_rate_gbps": 10,
+      "interface_type": "usb_bridge",
+      "usb_spec": "USB 3.2 Gen 2 (10Gbps)",
+      "bridge_chip": "RTL9210B",
+      "bridge_chip_status": "verified",
+      "effective_cap_mbps": 1000,
+      "macos_negotiation_note": "於 Apple Silicon Mac 正/背面 USB-C 埠均協商為 10Gbps (約 950–1,000 MB/s)；純 NVMe M-Key 設計，RTL9210B USB 橋接模式下 HMB 不啟用且 macOS 不自動送出 USB UNMAP TRIM。",
+      "max_ssd_thickness_mm": 3.5,
+      "supports_double_sided": true,
+      "thermal_design": "免工具按壓鎖扣鋁合金殼＋導熱矽膠墊＋矽膠保護套",
+      "quick_id_hints": [
+        "10Gbps",
+        "CM578",
+        "15512",
+        "90540",
+        "免工具純NVMe"
+      ],
+      "source_ids": [
+        "src-ugreen-cm578-manual",
+        "src-realtek-rtl9210b"
+      ]
+    },
+    {
+      "enclosure_id": "ugreen-cm642",
+      "brand": "UGREEN",
+      "model": "CM642 (SKU 15976)",
+      "product_name": "UGREEN CM642 USB4 40Gbps M.2 NVMe 主動散熱風扇外接盒",
+      "advertised_rate_gbps": 40,
+      "interface_type": "pcie_tunneling",
+      "usb_spec": "USB4 40Gbps / Thunderbolt 3 & 4 & 5 相容 (PCIe Gen4 x4 Tunneling)",
+      "bridge_chip": "ASM2464PD",
+      "bridge_chip_status": "verified",
+      "effective_cap_mbps": 3800,
+      "macos_negotiation_note": "接 Apple Silicon Mac 背面 Thunderbolt 4/5 / USB4 埠可透過 PCIe Tunneling 跑出 3,100–3,800 MB/s，且 APFS 原生支援 TRIM 與 SMART 穿透；插正面 USB 3 埠則退回 10Gbps (~1,000 MB/s)。雙面顆粒（如 KC3000 2TB/4TB、SN850X 4TB）內部高度極緊，依 CDRInfo 實測需換更薄導熱墊或省略背面墊片；早期韌體於 macOS 偶有高負載斷線，建議更新 ASM2464PD 韌體並使用認證 40Gbps E-Marker 線材。",
+      "max_ssd_thickness_mm": 2.5,
+      "supports_double_sided": true,
+      "thermal_design": "CNC 鋁合金殼＋內建 PWM 渦輪散熱風扇＋導熱矽膠墊＋矽膠防摔套（高負載建議拆套散熱）",
+      "quick_id_hints": [
+        "40Gbps",
+        "USB4",
+        "CM642",
+        "15976",
+        "ASM2464PD",
+        "風扇款"
+      ],
+      "source_ids": [
+        "src-ugreen-cm642-15976",
+        "src-ugreen-cm642-cdrinfo",
+        "src-asmedia-asm2464pd",
+        "src-eclecticlight-trim-2025",
+        "src-hkepc-ugreen-usb4"
+      ]
+    },
+    {
+      "enclosure_id": "ugreen-cm850",
+      "brand": "UGREEN",
+      "model": "CM850 (SKU 45196 / 25277)",
+      "product_name": "UGREEN CM850 USB4 40Gbps M.2 NVMe 外接盒 (輕量化風扇版)",
+      "advertised_rate_gbps": 40,
+      "interface_type": "pcie_tunneling",
+      "usb_spec": "USB4 40Gbps / Thunderbolt 3 & 4 & 5 相容 (PCIe Gen4 x4 Tunneling)",
+      "bridge_chip": "ASM2464PD",
+      "bridge_chip_status": "verified",
+      "effective_cap_mbps": 3800,
+      "macos_negotiation_note": "CM642 的輕量化改款，同採 ASM2464PD 晶片；於 Apple Silicon Mac 背面 Thunderbolt/USB4 埠以 PCIe Tunneling 跑滿約 3,100–3,800 MB/s，支援 APFS 原生 TRIM 與 SMART 穿透。Macworld 實測指出長時間大檔寫入時移除外部矽膠套可明顯改善散熱穩定性；高功耗 PCIe 4.0 SSD 建議先更新 ASM2464PD 韌體以防休眠或長時重負載斷線。",
+      "max_ssd_thickness_mm": 2.5,
+      "supports_double_sided": true,
+      "thermal_design": "免工具鋁合金殼＋內建散熱風扇＋導熱矽膠墊＋可拆矽膠套",
+      "quick_id_hints": [
+        "40Gbps",
+        "USB4",
+        "CM850",
+        "45196",
+        "25277",
+        "ASM2464PD"
+      ],
+      "source_ids": [
+        "src-ugreen-cm850-macworld",
+        "src-asmedia-asm2464pd",
+        "src-eclecticlight-trim-2025",
+        "src-apple-mac-mini-tw-specs"
+      ]
+    }
+  ]
 }

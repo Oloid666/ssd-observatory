@@ -1,0 +1,18 @@
+{
+  "enclosure_id": "ugreen-cm578",
+  "brand": "UGREEN",
+  "model": "CM578 (15512 / 90540)",
+  "product_name": "UGREEN CM578 免工具卡扣式 NVMe 外接盒 10Gbps",
+  "advertised_rate_gbps": 10,
+  "interface_type": "usb_bridge",
+  "usb_spec": "USB 3.2 Gen 2 (10Gbps)",
+  "bridge_chip": "RTL9210B",
+  "bridge_chip_status": "verified",
+  "effective_cap_mbps": 1000,
+  "macos_negotiation_note": "於 Apple Silicon Mac 正/背面 USB-C 埠均協商為 10Gbps (約 950–1,000 MB/s)；純 NVMe M-Key 設計，RTL9210B USB 橋接模式下 HMB 不啟用且 macOS 不自動送出 USB UNMAP TRIM。",
+  "max_ssd_thickness_mm": 3.5,
+  "supports_double_sided": true,
+  "thermal_design": "免工具按壓鎖扣鋁合金殼＋導熱矽膠墊＋矽膠保護套",
+  "quick_id_hints": ["10Gbps", "CM578", "15512", "90540", "免工具純NVMe"],
+  "source_ids": ["src-ugreen-cm578-manual", "src-realtek-rtl9210b"]
+}

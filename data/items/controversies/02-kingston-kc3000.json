@@ -1,0 +1,20 @@
+{
+  "controversy_id": "02-kingston-kc3000",
+  "order": 2,
+  "title": "Kingston KC3000 2TB/4TB 雙面顆粒、高功耗宣稱與冷資料降速韌體爭議",
+  "related_sku_ids": ["kingston-kc3000-2tb", "kingston-kc3000-4tb"],
+  "original_claim": "原參考網站宣稱 KC3000 2TB 為雙面顆粒（標註注意）、功耗與發熱高（引原廠 Max 9.9W），且推薦表註明外接盒相容性差、macOS 下會不穩定。",
+  "supporting_evidence": {
+    "summary": "1) 雙面顆粒屬實：Kingston 官方規格書 (MKD-06032024) 明確區分 512GB/1TB 為 2.21mm (SKC3000S)，2TB (SKC3000D/2048G) 與 4TB (SKC3000D/4096G) 為 3.5mm 雙面 PCB；TechPowerUp 與拆解亦確認雙面配置。2) 重寫功耗與溫控：官方規格最大寫入功耗達 9.9W (2TB) / 10.2W (4TB)；TechPowerUp 實測無額外散熱持續寫入表面達 75°C (SMART 73°C) 且薄型石墨烯鋁箔貼片會觸發溫控降速。3) 早期 EIFK31.6 韌體確有 Phison E18 + Micron B47R 常見的舊冷資料讀取降速問題。",
+    "source_ids": ["src-b-kingston-kc3000-datasheet", "src-b-kingston-kc3000-tpu-2tb", "src-b-kingston-kc3000-fw-eifk317"]
+  },
+  "counter_evidence": {
+    "summary": "1) 原站將官方 Max 9.9W 直接與其他型號之 TechPowerUp 實測功耗並列比較並不精確：TechPowerUp Quarch 實測 KC3000 2TB 的實際加權負載功耗為讀 4.2W / 寫 4.6W、全頁實測峰值 7.4W，且 Mobile L1 ASPM 待機僅 0.077W，並非待機或輕載全程吃滿 9.9W。2) EIFK31.6 冷資料降速已於 2024-07 發布之 EIFK31.7 韌體修正。3) 3.5mm 雙面厚度雖超出部分超薄筆電單面限位，但多數標準 M.2 外接盒（含鋁合金殼＋導熱墊）在機構上仍可安裝；外接掉盤主因多屬外接盒供電瞬間峰值超限或橋接晶片睡眠相容問題，而非 3.5mm 尺寸本身。",
+    "source_ids": ["src-b-kingston-kc3000-tpu-2tb", "src-b-kingston-kc3000-fw-eifk317", "src-b-kingston-kc3000-sr"]
+  },
+  "applicable_limits": "僅適用於 2TB (SKC3000D/2048G) 與 4TB (SKC3000D/4096G)；512GB/1TB (SKC3000S) 為 2.21mm 單面結構。TechPowerUp 7.4W 實測峰值僅針對 2TB，4TB 僅有原廠 10.2W 標稱值與拆解資料。",
+  "impact_scenario_a": "在情境 A（Gen3 單面筆電）直接於第一層硬性閘門判為 fail：2TB 版確為雙面 3.5mm 顆粒，未確認筆電背面 M.2 槽有額外空間前存在物理干涉風險，且實測 4.2W/4.6W 負載功耗明顯高於 MAP1602/SM2268XT2 世代無 DRAM 方案。",
+  "impact_scenario_b": "在情境 B（Apple Silicon Mac + UGREEN 外接盒）不因雙面而淘汰（3.5mm 可裝入多數支援雙面之鋁合金外接盒），但因峰值功耗（實測 7.4W / 標稱 9.9–10.2W）較高，若搭配舊款 USB 匯流排供電較緊的外接盒或未貼妥導熱墊，長時間大檔寫入有過熱降速與瞬間供電壓力；且在 10Gbps/USB4 外接盒下其 7000 MB/s 與 2GB DRAM 高持續寫入優勢多數被介面瓶頸吃掉。建議若購入務必先確認升級至 EIFK31.7 韌體。",
+  "objective_conclusion": "KC3000 2TB/4TB 雙面顆粒與高負載發熱屬於實質硬體特性（非誤傳），應排除於單面筆電情境；但其日常實測功耗為 4.2–4.6W（峰值 7.4W），原站混用官方 9.9W 誇大了與實測對照組的落差。在 Mac AI 模型讀取為主的外接盒情境下性價比不如省電單面款，且購買後應以 Kingston SSD Manager 升級至 EIFK31.7 韌體。",
+  "status": "verified_resolved"
+}

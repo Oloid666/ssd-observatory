@@ -1,0 +1,36 @@
+{
+  "controversy_id": "03-samsung-990-evo-plus",
+  "order": 3,
+  "title": "Samsung 990 EVO Plus 低功耗實測表現、無 DRAM (HMB) 與 Mac 外接適用性",
+  "related_sku_ids": [
+    "samsung-990-evo-plus-2tb",
+    "samsung-990-evo-plus-4tb"
+  ],
+  "original_claim": "V0.1 推薦清單將 Samsung 990 EVO Plus 評為「TLC 良心、低功耗、單面 4TB、極適合筆電與 Mac 外接盒」的首選方案；同時社群亦有疑問關注其無 DRAM（僅靠 HMB）架構在 USB 外接盒無法啟用 HMB 時是否會拖累表現或影響穩定度。",
+  "supporting_evidence": {
+    "summary": "多項獨立資料驗證其筆電與外接優勢：Samsung 官方規格與 XFastest 4TB 實測確認 2TB 與 4TB 皆為單面 M.2 2280（2.38mm）且採用 V8 236 層 TLC（1200/2400 TBW）。Tom's Hardware Quarch 實測顯示 2TB 版在 50GB 拷貝測試創下全場最低平均功耗 2.94W（峰值僅 4.56W）與極佳每瓦效能，滿載溫度僅約 65°C（無額外散熱片，無降速）；4TB 搭配基本散熱片僅約 51°C。更關鍵的是，2TB 在全盤寫入耗盡約 265–300 GB 動態 SLC 後仍可維持 ~1,500 MB/s 穩定緩外寫入（4TB 達 ~1,800 MB/s），且社群回報搭配 ASM2464PD (USB4) 與 RTL9210B 在 macOS 環境連線極穩定。",
+    "source_ids": [
+      "src-v01-rec-sheet",
+      "src-samsung-990-evo-plus-ds",
+      "src-th-samsung-990evo-plus-2tb",
+      "src-th-crucial-p310-2tb",
+      "src-sr-samsung-990evo-plus",
+      "src-xfastest-990evo-plus-4tb",
+      "src-community-t500-usb-mac"
+    ]
+  },
+  "counter_evidence": {
+    "summary": "兩項細節需客觀修正與補充：(1) 在 Tom's Hardware 關閉 ASPM/LPM 的桌機測試平台下，990 EVO Plus 2TB 待機功耗為 1.086W，略高於 P41 (0.753W)、P310 (0.781W) 與 T500 (0.936W)（但開啟 APST/L1.2 時官方規格僅 60 mW / 5 mW）；(2) 本機 PCIe 可透過 HMB 借用主機記憶體補齊無 DRAM 短板，但在標準 USB / Thunderbolt-USB 橋接外接盒（尤其 macOS）無法通過 USB 協議透傳 HMB，重度隨機寫入或極高佇列負載下無法享有 DRAM 快取優勢；此外部分媒體（如 StorageReview）實測的是含多數高負載情境，不能直接將 Samsung 官方平均讀寫功耗（2TB 4.6W/4.2W；4TB 5.5W/4.8W）與不同測試儀器數值混比。",
+    "source_ids": [
+      "src-samsung-990-evo-plus-ds",
+      "src-th-crucial-p310-2tb",
+      "src-sr-samsung-990evo-plus",
+      "src-community-t500-usb-mac"
+    ]
+  },
+  "applicable_limits": "低功耗優勢在主動讀寫（筆記型電腦續航、USB 外接供電上限受限情境）最顯著；無 HMB 的折損僅出現在外接盒下的重度隨機/高佇列小檔寫入，對外接影音歸檔、備份與 Time Machine 等連續/一般讀寫影響有限。",
+  "impact_scenario_a": "高度正面（強力優勢）：單面 2TB/4TB、TLC 顆粒、極低主動寫入功耗與溫控（4.56W 峰值遠低於 990 PRO/SN850X 的 6–7W）、macOS USB 外接穩定度高，同時避開 T500 的緩外 500 MB/s 掉速問題。",
+  "impact_scenario_b": "正面偏穩健（次旗艦表現）：雖然高佇列極限寫入與外接無 HMB 的重度隨機存取不如內建 2–4GB DRAM 的 990 PRO / SN850X，但 2TB ~1,500 MB/s 與 4TB ~1,800 MB/s 的平穩緩外 TLC 寫入與低發熱，使其在創作與長時間負載同樣具有極高可用性。",
+  "objective_conclusion": "整體定位獲得實測充分支持並可列為已驗證結論：990 EVO Plus 確為目前同時兼顧單面至 4TB、V8 TLC 耐久、極低主動功耗與穩定 ~1,500–1,800 MB/s 緩外寫入的均衡主力碟；僅需補充說明外接模式不支援 HMB（不影響穩定度，但限制重度隨機表現）且桌機無 ASPM 待機約 1.09W 並非全場最低。",
+  "status": "verified_resolved"
+}

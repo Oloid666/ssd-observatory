@@ -1,0 +1,20 @@
+{
+  "controversy_id": "04-kingston-nv3",
+  "order": 4,
+  "title": "Kingston NV3 Multi-BOM 換料現況、買前辨識可行性與保固/溫控表現",
+  "related_sku_ids": ["kingston-nv3-2tb"],
+  "original_claim": "原參考網站稱 Kingston NV3 有「大雜燴 14 版」主控與 QLC/TLC 混用，僅適合輕度負載，持續寫入僅 200 MB/s、滿盤平均 300 MB/s。",
+  "supporting_evidence": {
+    "summary": "1) Multi-BOM 混料政策屬實：TechPowerUp 評測明確指出金士頓在 NV3 延續 NV2 不保證固定主控/顆粒的策略（評論提及統計過約 15 種組合），僅保證 6000/5000 MB/s 與 640 TBW 下限。已記錄組合包括 Silicon Motion SM2268XT2 + Kioxia 162L BiCS6 QLC（TPU 評測樣品）、Phison E27T + Kioxia BiCS6 或 Micron 232L B58R TLC、TenaFe TC2201 + YMTC X3-6070 QLC 等。2) 買前無法精準辨識：零售外盒 (SNV3S/2000G) 不標註主控與顆粒批次，必須拆封上機以 Flash ID / CrystalDiskInfo / 韌體前綴辨識，購買前不可預知。3) TPU 實測 QLC 樣品出緩後確實驟降至 200 MB/s（508 GB 全盤 pSLC 耗盡後），全碟平均 307 MB/s，且 4K 隨機混合僅 22K IOPS。",
+    "source_ids": ["src-b-kingston-nv3-official", "src-b-kingston-nv3-tpu-2tb", "src-b-kingston-nv3-bom-variants"]
+  },
+  "counter_evidence": {
+    "summary": "1) 實測日常效能與功耗明顯優於前代 NV2：TechPowerUp 實測 2TB 版 Quarch 待機僅 0.111W (Mobile L1 ASPM)、讀 2.0W、寫 2.3W、最大僅 3.9W，屬極省電世代，85% 滿載日常應用測試效能可追平部分舊款 TLC 碟（如 970 EVO Plus / 980 Pro 區間）。2) 保固已從早期 3 年升級：雖早期外盒與 TPU 評測記載為 3 年保，金士頓官方後續已將台灣與全球 NV3 系列統一更新為 5 年有限保固（640 TBW 先到為準）。3) 原站未提及其 SMART 溫度低報現象：TPU 熱像儀實測裸條表面達 86°C 時 SMART 僅回報 71°C，且無散熱片寫入約 40 秒即觸發積極溫控降速。",
+    "source_ids": ["src-b-kingston-nv3-tpu-2tb", "src-b-kingston-nv3-official"]
+  },
+  "applicable_limits": "以上 TPU 實測數據僅對應 SM2268XT2 + Kioxia 162L QLC 樣品 (韌體 SDQ00103) 之 2TB 版本；若買到 E27T + TLC 或 TC2201 + YMTC QLC 批次，出緩寫入、功耗與溫控表現皆可能不同，且買前無法鎖定批次。",
+  "impact_scenario_a": "情境 A（Gen3 筆電）為 2TB 單面 2.3mm 且功耗極低（0.111W 待機 / 2.0W 讀），硬性閘門為 pass；但因高換料風險、QLC 出緩 200 MB/s 與無散熱片易降速，只建議在顯著低價時作為輕度文書預算選擇，不宜作為重寫入系統碟。",
+  "impact_scenario_b": "情境 B（Mac 外接盒 AI 模型讀取）因以大檔讀取為主、寫入頻率低且外接盒本身帶鋁殼散熱，QLC 出緩速度並非主要瓶頸，單面低功耗反而有助於 USB 供電穩定；但面對確定為 TLC 且價格相近的競品（如 NM790 或 MP44）時，NV3 640 TBW 與未知主控風險使其綜合評價居下風。",
+  "objective_conclusion": "Kingston NV3 確實存在高度 Multi-BOM 換料與 QLC 為主的結構性不確定性，消費者購買前無法透過型號 SNV3S/2000G 區分主控與 TLC/QLC 顆粒；惟其最新批次功耗極低且台灣已提供 5 年保固，並非全面劣質，應依實際台灣現貨價差定位為『嚴格限低價、輕寫入用途』之預算候選。",
+  "status": "partially_confirmed"
+}

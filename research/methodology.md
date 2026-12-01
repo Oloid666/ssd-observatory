@@ -29,7 +29,7 @@
 1. **硬體適配分（`hardwareFitScore`）**：移除價格權重後，將其餘硬體權重等比例縮放至 100%，純粹評估硬體適配度，**完全不受缺貨或無台灣現貨價影響**。
 2. **綜合購買價值分（`purchaseValueScore`）**：僅對具備已驗證台灣全新現貨價（或使用者手動覆寫報價）之 SKU，依完整權重計算：
    - **情境 A（筆電 Gen3 2TB）**：功耗 25、價格 20、散熱 15、穩定相容 15、TLC 8、Gen3 性能 7、DRAM 5、保固 5。
-   - **情境 B（Mac mini M5 Pro ＋ UGREEN 外接盒）**：價格與容量價值 30、穩定相容 25、功耗與散熱 15、讀取表現 10、TLC 7、DRAM 5、保固 5、持續寫入 3。
+   - **情境 B（Apple Silicon Mac ＋ UGREEN 外接盒）**：價格與容量價值 30、穩定相容 25、功耗與散熱 15、讀取表現 10、TLC 7、DRAM 5、保固 5、持續寫入 3。
 3. **有效速率封頂（Anti-Overpay Cap）**：
    所有循序讀寫速率在正規化前先取：
    $$\text{effectiveSpeed} = \min(\text{measuredSpeed}, \text{interfaceCapMBps})$$

@@ -1,0 +1,36 @@
+{
+  "controversy_id": "01-crucial-t500",
+  "order": 1,
+  "title": "Crucial T500 緩外低速 (~500 MB/s) 寫入懸崖與 USB/Mac 外接相容性爭議",
+  "related_sku_ids": [
+    "crucial-t500-2tb",
+    "crucial-t500-4tb"
+  ],
+  "original_claim": "V0.1 參考清單與社群討論指出 Crucial T500 存在兩項主要缺陷：(1) 全盤連續寫入耗盡 SLC 快取後最低掉速至約 500 MB/s；(2) 對 USB 3 外接盒及 macOS 環境存在相容性不良與斷線問題。",
+  "supporting_evidence": {
+    "summary": "多篇獨立實驗室評測證實緩外降速屬實：TechPowerUp 測得 2TB 版在約 700 GB 連續寫入後掉至 ~500 MB/s（全盤平均 639 MB/s）；Tom's Hardware 在 2TB 與 4TB 測試均錄得 folding 階段劇烈震盪，平均約 460 MB/s（最低觸及 150–850 MB/s 區間）；ComputerBase 實測半盤負載後連續寫入亦顯著下滑。外接方面，社群（MacRumors / Reddit）回報搭配舊款 JMicron JMS583 或未更新韌體之 Realtek RTL9210 橋接晶片、供電不足或無導熱墊過熱時，易發生降速或卸載；且 Crucial Storage Executive 僅支援 Windows，Mac 用戶無法直接更新 T500 韌體。",
+    "source_ids": [
+      "src-v01-oem-sheet",
+      "src-v01-rec-sheet",
+      "src-tpu-crucial-t500-2tb",
+      "src-th-crucial-t500-2tb",
+      "src-th-crucial-t500-4tb",
+      "src-cb-crucial-t500-2tb",
+      "src-community-t500-usb-mac"
+    ]
+  },
+  "counter_evidence": {
+    "summary": "對日常多數使用情境而言，T500 2TB 擁有約 422–700 GB 的大型動態 pSLC 快取（4TB 約 650 GB 級別），短中期爆發寫入可維持 5.4–6.5 GB/s 以上，且隨機讀取、日常混合負載與電源效率極佳（TechPowerUp 測得待機 0.088W、全負載效率極高）。Crucial 亦釋出 P8CR003 / P8CR004 韌體改善寫入一致性和系統穩定性。此外，社群回報顯示在具備充足供電與良好散熱的 ASM2464PD (USB4) 或新版韌體 RTL9210B/RTL9210 外接盒上可正常運作，並非對所有 USB 協議全面不相容。",
+    "source_ids": [
+      "src-tpu-crucial-t500-2tb",
+      "src-sr-crucial-t500-2tb",
+      "src-crucial-t500-fw-support",
+      "src-community-t500-usb-mac"
+    ]
+  },
+  "applicable_limits": "緩外 ~500 MB/s 僅在單次連續寫入超過可用動態 SLC 快取（空盤約 422–700 GB；高填充率時可用快取等比例縮減）或高填充率垃圾回收（GC/folding）期間觸發；外接盒相容性高度取決於橋接晶片型號（避開舊版 JMS583）、橋接韌體版本、USB 供電電流上限與外接盒散熱設計。",
+  "impact_scenario_a": "影響輕微至中等：單面設計（2TB 與 4TB 皆為單面 ~2.3mm）、極佳的低功耗表現與頂級 4K 隨機讀取使 T500 在文書與多工環境表現突出；僅需留意 Mac 用戶購買外接盒時應避開舊款 JMS583 橋接晶片並確保導熱墊貼合。",
+  "impact_scenario_b": "影響顯著（扣分項）：針對大量影音素材寫入、系統鏡像傾倒或長期高填充率（>70–80%）創作碟情境，4 通道 Phison E25 搭配大型動態 pSLC 在 folding 期的 ~460–500 MB/s 表現明顯落後 8 通道 990 PRO / SN850X / P41（1,600–1,800 MB/s），且跨平台韌體維護在純 Mac 環境較不便。",
+  "objective_conclusion": "部分證實但需精確限定邊界：(1) 緩外 ~460–500 MB/s 寫入懸崖是真實存在的物理/韌體架構限制（4CH 控制器 + 大型動態 SLC folding），但僅在超過數百 GB 的連續重度寫入或高填充狀態才會浮現，不代表日常寫入速度只有 500 MB/s；(2) 外接不相容並非全盤封殺，而是集中於特定舊款 USB 橋接晶片（如 JMS583）、供電不足與過熱問題，惟 Mac 用戶無法於 macOS 原生更新韌體確為明確短板。",
+  "status": "partially_confirmed"
+}

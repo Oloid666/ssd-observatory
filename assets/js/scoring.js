@@ -301,7 +301,7 @@ export function evaluateHardGate(product, scenario, options = {}) {
       addCheck("no_incompat", "無筆電不相容紀錄", "pass", "無已確認不相容紀錄");
     }
   } else {
-    // Scenario B: Mac mini M5 Pro + UGREEN NVMe Enclosure
+    // Scenario B: Apple Silicon Mac + UGREEN NVMe Enclosure
     if (product.capacity_tb === 2 || product.capacity_tb === 4) {
       addCheck("capacity_2tb_4tb", "2TB / 4TB 容量", "pass", `${product.capacity_tb}TB`);
     } else {
@@ -551,7 +551,7 @@ export function evaluateCriteria(product, scenario, context) {
       };
     }
   } else {
-    // Scenario B: Mac mini M5 Pro + UGREEN Enclosure
+    // Scenario B: Apple Silicon Mac + UGREEN Enclosure
     criteria.price_capacity = computePriceScore();
     criteria.compatibility = computeCompatibilityScore();
 

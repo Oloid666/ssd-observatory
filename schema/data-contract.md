@@ -45,7 +45,7 @@ data/
     products/<sku-id>.json        # 每款容量獨立一個 SKU 檔（例：crucial-t500-2tb.json）
     prices/<store>.json           # 每個台灣電商通路一個檔（例：pchome-24h.json）
     enclosures/<id>.json          # 每款外接盒一個檔（例：ugreen-cm400.json）
-    compatibility/<id>.json       # 外接盒 / 主機相容測試矩陣分片（例：mac-m5pro-ugreen.json）
+    compatibility/<id>.json       # 外接盒 / 主機相容測試矩陣分片（例：mac-apple-silicon-ugreen.json）
     controversies/<id>.json       # 重大爭議查核（例：01-crucial-t500.json）
     sources/<group>.json          # 來源註冊庫（例：official-specs.json、lab-reviews.json）
   products.json                   # [產出] 合併所有 SKU
@@ -216,14 +216,14 @@ data/
 
 ```json
 {
-  "group_id": "mac-m5pro-ugreen",
+  "group_id": "mac-apple-silicon-ugreen",
   "entries": [
     {
       "compat_id": "compat-t500-2tb-cm400",
       "sku_id": "crucial-t500-2tb",
       "capacity_tb": 2,
       "target_context": "mac_enclosure",
-      "host_device": "Mac mini M5 Pro",
+      "host_device": "Apple Silicon Mac",
       "enclosure_id": "ugreen-cm400",
       "bridge_chip": "RTL9210B",
       "firmware_version": "P8CR003",

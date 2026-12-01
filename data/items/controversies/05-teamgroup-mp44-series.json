@@ -1,0 +1,39 @@
+{
+  "controversy_id": "05-teamgroup-mp44-series",
+  "order": 5,
+  "title": "TEAMGROUP MP44 / MP44L / MP44Q 架構差異、單雙面實拍、換料與 TBW 規格書矛盾",
+  "related_sku_ids": [
+    "teamgroup-mp44-2tb",
+    "teamgroup-mp44-4tb",
+    "teamgroup-mp44l-2tb",
+    "teamgroup-mp44q-2tb",
+    "teamgroup-mp44q-4tb"
+  ],
+  "original_claim": "TEAMGROUP MP44 系列命名極為接近，網路評測與不同時期官方文件出現 MP44L 2TB 1200 vs 640 TBW、MP44 2TB 2500 vs 1000 TBW 等劇烈矛盾，且需釐清 2TB/4TB 是否全為單面與 4TB 性價比定位。",
+  "supporting_evidence": {
+    "summary": "1) 官方文件確有明確下修矛盾：對比 TEAMGROUP 現行官方規格 PDF (mp44-en.pdf、mp44l-en.pdf、mp44q-en.pdf) 與官方保固總表 (ssd-tbw-list.pdf) 及首發評測（Tom's Hardware / TechPowerUp）：\n- MP44 2TB：2023 首發評測載明 2,500 TBW、7,400/7,000 MB/s -> 保固表曾列 1,024 TBW -> 現行官方 PDF 與 TBW 總表下修為 1,000 TBW、7,000/6,000 MB/s。\n- MP44 4TB：首發載明 3,000 TBW、7,400/6,900 MB/s -> 曾列 2,048 TBW -> 現行下修為 2,000 TBW、7,000/6,000 MB/s。\n- MP44L 2TB：首發載明 1,200 TBW -> 現行官方 PDF 與 TBW 總表大幅下修為 640 TBW（有趣的是同廠牌雙胞胎產品線 T-FORCE Z44L 2TB 在同一份 ssd-tbw-list.pdf 第 2 頁仍標示 1,200 TBW，Z44A7 2TB 仍標示 2,500 TBW）。\n- MP44Q 2TB/4TB：TPU 2025-03 評測當時標 1,024 / 2,048 TBW（7,000/6,600 或 7,400/6,500），現行官方 PDF 與 TBW 總表為 1,000 / 2,000 TBW（7,000/5,900 MB/s）。\n2) 主控/NAND 換料紀錄：MP44 主流為 Maxio MAP1602 + YMTC 232L TLC，但社群與媒體拆解已記錄到個別批次混用其他方案（如 Phison E18 + BiCS5）；MP44L 主流為 Phison E21T + Micron 176L TLC，亦有跨批變動紀錄；MP44Q 則明確標示 3D QLC（TPU 實測為 MAP1602A + YMTC 232L QLC）。",
+    "source_ids": [
+      "src-b-teamgroup-mp44-official-pdf",
+      "src-b-teamgroup-mp44l-official-pdf",
+      "src-b-teamgroup-mp44q-official-pdf",
+      "src-b-teamgroup-tbw-list-pdf",
+      "src-b-teamgroup-mp44-th",
+      "src-b-teamgroup-mp44l-th",
+      "src-b-teamgroup-mp44-bom-reddit"
+    ]
+  },
+  "counter_evidence": {
+    "summary": "1) 單雙面與物理厚度高度一致：經官方尺寸表與 Tom's Hardware / TechPowerUp / PCMag 拆解確認，MP44 (2TB/4TB, 3.7mm)、MP44L (2TB, 2.25mm)、MP44Q (2TB/4TB, 3.7mm) 目前查證皆為單面 PCB 設計，無厚散熱片（僅 <1mm 石墨烯鋁箔標籤），對筆電與外接盒機構極為友善。2) MAP1602 世代能效極佳：Tom's Hardware 實測 MP44 2TB 複製功耗僅 3.01W (效率 627.2 MB/s/W)、Max 4.32W、溫度 <60°C；TechPowerUp 實測 MP44Q 2TB Mobile Idle 僅 0.038W、Read 2.4W、Write 2.8W、Max 4.5W。3) MP44Q 2TB/4TB 雖為 QLC 且出緩後掉至 160 MB/s，但其 500 TBW/TB（1000/2000 TBW）明顯高於一般 QLC 碟（NV3/Basic 僅 300–320 TBW/TB）。",
+    "source_ids": [
+      "src-b-teamgroup-mp44-th",
+      "src-b-teamgroup-mp44q-tpu-2tb",
+      "src-b-teamgroup-mp44q-th-pcmag",
+      "src-b-teamgroup-mp44-fps"
+    ]
+  },
+  "applicable_limits": "MP44L 2TB 缺乏同容量獨立媒體實測（Tom's Hardware 與 TPU 僅測 1TB，依本專案規則不跨容量套用）；MP44 4TB 與 MP44Q 4TB 亦無完整獨立媒體實測數據，僅有官方規格與 2TB 架構對照，Tier 1/2 實測欄位維持 unknown。所有官方現行規格以購買時之 TEAMGROUP 官網與 ssd-tbw-list.pdf 為準。",
+  "impact_scenario_a": "MP44 2TB、MP44L 2TB、MP44Q 2TB 皆為單面無厚散熱片，全數通過筆電硬性閘門。其中 MP44 2TB 在 TLC、低功耗與溫控（<60–64°C）上條件優異，但須標註靜默下修 TBW（2500->1000）與換料風險；MP44L 2TB 因缺乏 2TB 獨立實測及 TBW 降至 640，需視覆蓋率與價格決定；MP44Q 2TB 則受限於 QLC 出緩 160 MB/s，僅適合極輕度讀多寫少筆電用途。",
+  "impact_scenario_b": "情境 B（Mac 外接盒 AI 模型與素材讀取）下，MP44 4TB 與 MP44Q 4TB 的單面 4TB 特性與低功耗極有價值：若 MP44 4TB 每 TB 價差合理，屬兼具 TLC 與單面的高容量首選候選；MP44Q 4TB 若每 TB 明顯低價，因 AI 模型以循序讀取為主（Burst/讀取可吃滿介面）、出緩寫入影響低，具備高容量預算價值，但須明確警語「大量寫入超過動態 SLC 快取後將降至 ~160 MB/s」。",
+  "objective_conclusion": "TEAMGROUP MP44 系列確實存在嚴重的跨時期規格書下修與批次換料爭議（MP44 2TB 2500->1000 TBW、MP44L 2TB 1200->640 TBW），舊評測文章中的高 TBW 不可直接套用於現行市售貨號。不過就機構與能效而言，MP44/MP44L/MP44Q 在 2TB 與 4TB 皆維持單面薄型與極佳省電表現；選購時必須以現行官方規格（1000/2000 TBW 與 640 TBW）及台灣即時現貨價差為準，並依 TLC（MP44）與 QLC（MP44Q）區分寫入工作負載。",
+  "status": "verified_resolved"
+}
