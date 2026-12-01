@@ -329,18 +329,48 @@ export function computeLiveDashboard(data, state) {
   const b4TopId = rankedB4tb.ranked_purchase_value[0];
   const b4TopEval = rankedB4tb.evaluations.find((e) => e.sku_id === b4TopId);
 
-  // Bandwidth split comparison: 10Gbps vs 40Gbps
+  // Bandwidth split comparison: 10Gbps vs 40Gbps (plus 2TB+4TB combined winner)
+  const bOverallTopId = rankedBActive.ranked_purchase_value[0];
+  const bOverallTopEval = rankedBActive.evaluations.find((e) => e.sku_id === bOverallTopId);
   const b10TopId = rankedB10G.ranked_purchase_value[0];
   const b40TopId = rankedB40G.ranked_purchase_value[0];
   const b10TopEval = rankedB10G.evaluations.find((e) => e.sku_id === b10TopId);
   const b40TopEval = rankedB40G.evaluations.find((e) => e.sku_id === b40TopId);
-  const b10HwFlagship = rankedB10G.evaluations.find((e) => e.sku_id === "samsung-990-pro-2tb");
-  const savingsVsFlagship =
-    b10TopEval?.spot_price?.total_ntd && b10HwFlagship?.spot_price?.total_ntd
-      ? b10HwFlagship.spot_price.total_ntd - b10TopEval.spot_price.total_ntd
+  const bFlagship2tb = rankedBActive.evaluations.find((e) => e.sku_id === "samsung-990-pro-2tb");
+  const bFlagship4tb = rankedBActive.evaluations.find((e) => e.sku_id === "samsung-990-pro-4tb");
+  const active2tbTop = rankedB2tb.evaluations.find((e) => e.sku_id === b2TopId);
+  const savingsVsFlagship2tb =
+    active2tbTop?.spot_price?.total_ntd && bFlagship2tb?.spot_price?.total_ntd
+      ? bFlagship2tb.spot_price.total_ntd - active2tbTop.spot_price.total_ntd
+      : null;
+  const savingsVsFlagship4tb =
+    b4TopEval?.spot_price?.total_ntd && bFlagship4tb?.spot_price?.total_ntd
+      ? bFlagship4tb.spot_price.total_ntd - b4TopEval.spot_price.total_ntd
+      : null;
+  const perTbSaving4vs2 =
+    b2VerifiedTopEval?.spot_price?.price_per_tb && b4TopEval?.spot_price?.price_per_tb
+      ? Math.round(b2VerifiedTopEval.spot_price.price_per_tb - b4TopEval.spot_price.price_per_tb)
       : null;
 
   const cardsB = {
+    overallWinner: makeDecisionCard({
+      kicker: `情境 B 全容量總冠軍（${state.scenarioBProfile === "usb4_40gbps" ? "40Gbps USB4" : "10Gbps USB"} · 含 2TB/4TB）`,
+      title:
+        bOverallTopEval && bOverallTopEval.tier1_coverage.coverage_pct < AWARD_THRESHOLD_TIER1_COVERAGE
+          ? "高潛力候選（待補驗證，總榜第 1）"
+          : "不分容量客觀綜合勝出",
+      ev: bOverallTopEval,
+      products,
+      scoreKey: "purchase_value",
+      anchorEval: anchorEvalB,
+      anchorProduct,
+      flipConditions: rankedBActive.flip_conditions,
+      scenarioKey: "scenario_b",
+      customNote:
+        perTbSaving4vs2 && bOverallTopEval?.capacity_tb === 4
+          ? `考量 4TB 容量與每 TB 價值後，${bOverallTopEval.brand} ${bOverallTopEval.model} 4TB 每 TB 較 2TB 版省 ${formatNtd(perTbSaving4vs2)}，且為單面顆粒，最契合 40Gbps USB4 外接盒。`
+          : ""
+    }),
     primary2tb: makeDecisionCard({
       kicker: `情境 B 2TB 主榜 #1（${state.scenarioBProfile === "usb4_40gbps" ? "40Gbps USB4" : "10Gbps USB"}）`,
       title:
@@ -374,7 +404,7 @@ export function computeLiveDashboard(data, state) {
           })
         : null,
     value4tb: makeDecisionCard({
-      kicker: "情境 B · 4TB 大容量價值首選",
+      kicker: `情境 B · 4TB 大容量價值首選（${state.scenarioBProfile === "usb4_40gbps" ? "40Gbps USB4" : "10Gbps USB"}）`,
       title: "4TB 客觀綜合勝出",
       ev: b4TopEval,
       products,
@@ -388,11 +418,13 @@ export function computeLiveDashboard(data, state) {
       sameWinner: b10TopId === b40TopId,
       top10G: b10TopEval,
       top40G: b40TopEval,
-      savingsVsFlagship,
+      savingsVsFlagship2tb,
+      savingsVsFlagship4tb,
+      perTbSaving4vs2,
       summary:
         b10TopId === b40TopId
           ? `無論使用 10Gbps USB 盒（封頂 1,000 MB/s）或 40Gbps USB4 盒（封頂 3,800 MB/s），第 1 名皆為 ${b10TopEval?.brand || ""} ${b10TopEval?.model || ""} ${b10TopEval?.capacity_tb || ""}TB，不建議為吃不到的 7,400 MB/s 旗艦高價買單。`
-          : `10Gbps USB 盒第 1 名為 ${b10TopEval?.brand || ""} ${b10TopEval?.model || ""}；切換至 40Gbps USB4 盒後第 1 名改為 ${b40TopEval?.brand || ""} ${b40TopEval?.model || ""}（受惠於 3,800 MB/s 較高封頂上限）。`
+          : `預設 40Gbps USB4 盒（封頂 3,800 MB/s）全場總第 1 名為 ${b40TopEval?.brand || ""} ${b40TopEval?.model || ""} ${b40TopEval?.capacity_tb || ""}TB（單面 TLC、每 TB 更省）；若退回 10Gbps USB 盒（封頂 1,000 MB/s），則轉由 ${b10TopEval?.brand || ""} ${b10TopEval?.model || ""} ${b10TopEval?.capacity_tb || ""}TB 居首。`
     }
   };
 

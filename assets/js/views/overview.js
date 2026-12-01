@@ -62,6 +62,83 @@ function renderDecisionCard(card) {
   `;
 }
 
+function renderScenarioB4tbPanel(data, live, state) {
+  const capLabel = state.scenarioBProfile === "usb4_40gbps" ? "40Gbps USB4 (3,800 MB/s)" : "10Gbps USB (1,000 MB/s)";
+  const rows4tb = [...live.rankedB4tb.evaluations].sort((a, b) => {
+    const ap = a.purchase_value?.renormalized ?? -1;
+    const bp = b.purchase_value?.renormalized ?? -1;
+    if (bp !== ap) return bp - ap;
+    return (b.hardware_fit?.renormalized ?? 0) - (a.hardware_fit?.renormalized ?? 0);
+  });
+
+  const bodyHtml = rows4tb
+    .map((ev) => {
+      const p = data.products.find((x) => x.sku_id === ev.sku_id);
+      const ss = getMetric(p, "tier1", "single_sided");
+      const thick = getMetric(p, "tier1", "thickness_mm");
+      const nand = getMetric(p, "tier1", "nand_type");
+      const dram = getMetric(p, "tier1", "dram_mb");
+      const seqR = getMetric(p, "tier1", "measured_seq_read_mbps").known
+        ? getMetric(p, "tier1", "measured_seq_read_mbps")
+        : getMetric(p, "tier1", "official_seq_read_mbps");
+      const isOos = !ev.spot_price.has_valid_spot_price;
+      const isDouble = ss.known && ss.value === false;
+      const fitNote = isDouble
+        ? "雙面（裝 CM642 等薄型 40G 盒偏緊，需留意背面墊片）"
+        : ss.known && ss.value === true
+        ? "單面（薄型 40Gbps 盒最友善）"
+        : "單雙面待查";
+      return `
+        <tr class="${isOos ? "is-oos" : ""}">
+          <td>
+            <strong>${esc(ev.brand)} ${esc(ev.model)}</strong> <span class="badge">4TB</span>
+            ${ev.award_eligibility.objective_winner.eligible ? `<span class="badge badge-pass">客觀勝出</span>` : ""}
+            ${isOos ? `<span class="badge badge-fail">缺貨/無現貨價</span>` : ""}
+          </td>
+          <td class="num">${ev.purchase_value.renormalized !== null ? `<strong>${ev.purchase_value.renormalized}</strong>` : `<span class="muted">無報價</span>`}</td>
+          <td class="num"><strong>${ev.hardware_fit.renormalized ?? "—"}</strong></td>
+          <td class="num">${ev.tier1_coverage.coverage_pct}%</td>
+          <td class="num">${isOos ? `<span class="badge badge-fail">缺貨</span>` : `${formatNtd(ev.spot_price.total_ntd)}<div class="muted" style="font-size:11px">${formatNtd(ev.spot_price.price_per_tb)}/TB</div>`}</td>
+          <td>${ss.known ? `<span class="badge ${isDouble ? "badge-warn" : "badge-pass"}">${isDouble ? "雙面" : "單面"}</span>` : "未知"} <span class="muted" style="font-size:11px">${thick.known ? thick.value + "mm" : ""}</span></td>
+          <td>${esc(nand.value ?? "未知")} / ${dram.known ? (Number(dram.value) > 0 ? dram.value + "MB" : "HMB") : "未知"}</td>
+          <td class="num">${seqR.known ? `${Math.min(Number(seqR.value), state.scenarioBProfile === "usb4_40gbps" ? 3800 : 1000)} MB/s` : "未知"}</td>
+          <td style="white-space:normal;min-width:190px;font-size:12px">${esc(fitNote)}</td>
+        </tr>
+      `;
+    })
+    .join("");
+
+  return `
+    <div style="margin-top:14px">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+        <div>
+          <strong style="font-size:13.5px">情境 B · 4TB 大容量專區對照（${esc(capLabel)}）</strong>
+          <div class="muted" style="font-size:12px">同時納入試場現貨 4TB 與高硬體分缺貨觀察（如 Lexar NM790 4TB / TEAMGROUP MP44 4TB），並標註 40Gbps 盒（2.5mm 內部空間）單雙面裝配差異。</div>
+        </div>
+        <button type="button" class="btn btn-sm" data-action="goto-t500-4tb">在 T500 主角頁看 4TB 單挑 →</button>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>4TB 候選 SKU</th>
+              <th>購買價值分</th>
+              <th>硬體適配分</th>
+              <th>Tier1 覆蓋</th>
+              <th>現貨價 / 每 TB</th>
+              <th>單雙面 / 厚度</th>
+              <th>NAND / DRAM</th>
+              <th>封頂有效讀速</th>
+              <th>40Gbps 盒裝配提示</th>
+            </tr>
+          </thead>
+          <tbody>${bodyHtml}</tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
 export function renderOverviewView(data, live, state) {
   const manualCount = Object.keys(state.manualPriceOverrides || {}).length;
   const anchorP = live.anchorProduct;
@@ -98,9 +175,9 @@ export function renderOverviewView(data, live, state) {
         <div class="kpi-note"><span class="badge ${cardsA.primary.status_cls}">${esc(cardsA.primary.status_badge)}</span></div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-label">情境 B 4TB 客觀勝出</div>
-        <div class="kpi-value" style="font-size:15px">${esc(cardsB.value4tb.brand || "")} ${esc(cardsB.value4tb.model || "—")} 4TB</div>
-        <div class="kpi-note"><span class="badge ${cardsB.value4tb.status_cls}">${esc(cardsB.value4tb.status_badge)}</span></div>
+        <div class="kpi-label">情境 B（40Gbps USB4 · 2TB/4TB）勝出</div>
+        <div class="kpi-value" style="font-size:15px">${esc(cardsB.overallWinner.brand || cardsB.value4tb.brand || "")} ${esc(cardsB.overallWinner.model || cardsB.value4tb.model || "—")} ${cardsB.overallWinner.capacity_tb || 4}TB</div>
+        <div class="kpi-note"><span class="badge ${cardsB.overallWinner.status_cls}">${esc(cardsB.overallWinner.status_badge)}</span></div>
       </div>
     </div>
 
@@ -135,42 +212,46 @@ export function renderOverviewView(data, live, state) {
     <section class="panel">
       <div class="panel-header">
         <div>
-          <h2 class="panel-title">情境 B：Apple Silicon Mac ＋ UGREEN NVMe 外接盒</h2>
-          <p class="panel-subtitle">AI 模型（GGUF / MLX / Safetensors）與影音大檔讀取為主；不為外接盒吃不到的峰值速度付溢價。</p>
+          <h2 class="panel-title">情境 B：Apple Silicon Mac ＋ UGREEN NVMe 外接盒（預設 40Gbps USB4 · 兼顧 2TB/4TB）</h2>
+          <p class="panel-subtitle">預設以 <strong>40Gbps USB4（ASM2464PD，有效上限 3,800 MB/s）</strong> 評分，同時考量 2TB 與 4TB 每 TB 價值；可一鍵切換 10Gbps USB 盒對照。</p>
         </div>
         <div style="display:flex;gap:6px;flex-wrap:wrap">
-          <button type="button" class="btn btn-sm" aria-pressed="${state.scenarioBProfile === "usb_10gbps"}" data-action="set-b-profile" data-val="usb_10gbps">10Gbps USB 盒 (1000 MB/s)</button>
           <button type="button" class="btn btn-sm" aria-pressed="${state.scenarioBProfile === "usb4_40gbps"}" data-action="set-b-profile" data-val="usb4_40gbps">40Gbps USB4 盒 (3800 MB/s)</button>
+          <button type="button" class="btn btn-sm" aria-pressed="${state.scenarioBProfile === "usb_10gbps"}" data-action="set-b-profile" data-val="usb_10gbps">10Gbps USB 盒 (1000 MB/s)</button>
           <button type="button" class="btn btn-sm btn-primary" data-action="goto-mode" data-scen="b">開啟完整 Mac 模式 &amp; 2TB/4TB 對照 →</button>
         </div>
       </div>
 
       <div class="grid-auto">
+        ${renderDecisionCard(cardsB.overallWinner)}
+        ${renderDecisionCard(cardsB.value4tb)}
         ${renderDecisionCard(cardsB.primary2tb)}
         ${cardsB.verified2tb ? renderDecisionCard(cardsB.verified2tb) : ""}
-        ${renderDecisionCard(cardsB.value4tb)}
         <article class="rec-card">
           <div class="rec-card-top">
             <div>
-              <div class="rec-card-kicker">情境 B · 外接盒頻寬分流建議</div>
-              <h3 class="rec-sku-name">10Gbps USB vs 40Gbps USB4 策略</h3>
+              <div class="rec-card-kicker">情境 B · 外接盒頻寬與 4TB 分流建議</div>
+              <h3 class="rec-sku-name">40Gbps USB4 vs 10Gbps USB ＋ 2TB/4TB 策略</h3>
             </div>
             <span class="badge badge-accent">${cardsB.bandwidthSplit.sameWinner ? "10G / 40G 同冠軍" : "依外接盒分流"}</span>
           </div>
           <p style="margin:0;font-size:13px">${esc(cardsB.bandwidthSplit.summary)}</p>
           <div class="rec-pillar">
-            <div class="rec-pillar-title">為何不為旗艦峰值付溢價</div>
+            <div class="rec-pillar-title">為何 40Gbps 盒更值得考慮 4TB、且不買高價旗艦</div>
             <ul>
-              <li>10Gbps USB（RTL9210B / 20Gbps 盒在 Mac 降速後）有效上限僅 <strong>1,000 MB/s</strong>，所有 Gen4 碟讀取皆封頂為 1,000 MB/s。</li>
-              ${cardsB.bandwidthSplit.savingsVsFlagship !== null ? `<li>相較於購買 Samsung 990 PRO 2TB，選用 10Gbps 首選可現省約 <strong>${formatNtd(cardsB.bandwidthSplit.savingsVsFlagship)}</strong>。</li>` : ""}
-              <li>若使用 40Gbps USB4（ASM2464PD，有效上限 3,800 MB/s）且需大量寫入模型，請留意 4TB TLC 大容量每 TB 性價比與雙面散熱墊厚度。</li>
+              <li>40Gbps USB4（ASM2464PD，3,800 MB/s）支援 Mac 原生 APFS TRIM 與 SMART；此頻寬下 <strong>Samsung 990 EVO Plus 4TB</strong> 每 TB（NT$5,250）比 2TB 版（NT$5,600）還省${cardsB.bandwidthSplit.perTbSaving4vs2 ? `約 <strong>${formatNtd(cardsB.bandwidthSplit.perTbSaving4vs2)}/TB</strong>` : ""}，且為單面、裝盒不卡背面導熱墊。</li>
+              ${cardsB.bandwidthSplit.savingsVsFlagship4tb !== null ? `<li>4TB 選用 990 EVO Plus 4TB 較買 990 PRO 4TB 現省約 <strong>${formatNtd(cardsB.bandwidthSplit.savingsVsFlagship4tb)}</strong>；2TB 若選完整驗證領先者亦可較 990 PRO 2TB 省 <strong>${formatNtd(cardsB.bandwidthSplit.savingsVsFlagship2tb)}</strong>。</li>` : ""}
+              <li>若手中是 10Gbps 盒（或誤買 20Gbps ASM2364 在 Mac 降回 10Gbps），所有碟皆封頂 1,000 MB/s，沒必要為高速 Gen4 付溢價。</li>
             </ul>
           </div>
-          <div style="margin-top:auto">
-            <button type="button" class="btn btn-sm" data-action="goto-view" data-view="enclosures">前往 UGREEN 外接盒辨識器 →</button>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:auto">
+            <button type="button" class="btn btn-sm" data-action="goto-view" data-view="enclosures">UGREEN 外接盒辨識器 →</button>
+            <button type="button" class="btn btn-sm btn-primary" data-action="goto-view" data-view="t500">T500 主角對照 →</button>
           </div>
         </article>
       </div>
+
+      ${renderScenarioB4tbPanel(data, live, state)}
     </section>
 
     <section class="panel">
@@ -179,7 +260,10 @@ export function renderOverviewView(data, live, state) {
           <h2 class="panel-title">基準錨點摘要：${esc(anchorP?.brand || "Crucial")} ${esc(anchorP?.model || "T500")} ${anchorP?.capacity_tb || 2}TB（僅為預設對照錨點，非預設冠軍）</h2>
           <p class="panel-subtitle">所有候選的相對百分比僅在「完全相同測試平台」成立時換算；可在「多品對照」更換錨點。</p>
         </div>
-        <button type="button" class="btn btn-sm" data-action="goto-view" data-view="compare">前往同平台多品對照 →</button>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <button type="button" class="btn btn-sm btn-primary" data-action="goto-view" data-view="t500">開啟 T500 主角對照頁 →</button>
+          <button type="button" class="btn btn-sm" data-action="goto-view" data-view="compare">前往同平台多品對照 →</button>
+        </div>
       </div>
       <div class="kv-grid">
         <div class="kv-item">
@@ -349,8 +433,8 @@ export function renderModesView(data, live, state) {
           ` : `
             <div class="toolbar">
               <span class="muted">外接盒頻寬上限：</span>
-              <button type="button" class="btn btn-sm" aria-pressed="${state.scenarioBProfile === "usb_10gbps"}" data-action="set-b-profile" data-val="usb_10gbps">10Gbps USB (1,000 MB/s)</button>
               <button type="button" class="btn btn-sm" aria-pressed="${state.scenarioBProfile === "usb4_40gbps"}" data-action="set-b-profile" data-val="usb4_40gbps">40Gbps USB4 (3,800 MB/s)</button>
+              <button type="button" class="btn btn-sm" aria-pressed="${state.scenarioBProfile === "usb_10gbps"}" data-action="set-b-profile" data-val="usb_10gbps">10Gbps USB (1,000 MB/s)</button>
             </div>
             <div class="toolbar">
               <label class="field-inline">容量檢視

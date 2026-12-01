@@ -6,6 +6,7 @@ import { SCENARIO_A_WEIGHTS, SCENARIO_B_WEIGHTS, getMetric } from "./scoring.js"
 import { createInitialState, syncStateToUrl } from "./state.js";
 import { computeLiveDashboard } from "./engine-live.js";
 import { renderOverviewView, renderModesView } from "./views/overview.js";
+import { renderT500SpotlightView } from "./views/t500-spotlight.js";
 import { renderCompareView, renderDatabaseView } from "./views/database.js";
 import { renderEnclosuresView, renderPricesView } from "./views/prices-enclosures.js";
 import {
@@ -18,6 +19,7 @@ import {
 const NAV_ITEMS = [
   { id: "overview", label: "總覽與客觀勝出" },
   { id: "modes", label: "筆電 / Mac 模式" },
+  { id: "t500", label: "T500 主角對照" },
   { id: "database", label: "完整資料庫" },
   { id: "compare", label: "多品對照" },
   { id: "prices", label: "台灣價格與覆寫" },
@@ -114,6 +116,9 @@ function renderApp() {
       break;
     case "modes":
       root.innerHTML = renderModesView(appData, live, state);
+      break;
+    case "t500":
+      root.innerHTML = renderT500SpotlightView(appData, live, state);
       break;
     case "database":
       root.innerHTML = renderDatabaseView(appData, live, state);
@@ -269,6 +274,62 @@ function handleActionClick(e) {
       renderApp();
       window.scrollTo({ top: 0, behavior: "smooth" });
       break;
+
+    case "goto-t500-4tb":
+      state.t500Cap = "4";
+      state.t500Scope = state.scenarioBProfile === "usb_10gbps" ? "b10" : "b40";
+      state.view = "t500";
+      renderApp();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      break;
+
+    case "set-t500-cap":
+      state.t500Cap = target.dataset.val === "4" ? "4" : "2";
+      renderApp();
+      break;
+
+    case "set-t500-scope":
+      state.t500Scope = ["b40", "b10", "a4"].includes(target.dataset.val) ? target.dataset.val : "b40";
+      renderApp();
+      break;
+
+    case "set-t500-whatif": {
+      const sku = target.dataset.sku;
+      const price = Number(target.dataset.price);
+      if (sku && Number.isFinite(price) && price > 0) {
+        state.manualPriceOverrides[sku] = Math.round(price);
+        renderApp();
+        showToast(`已套用模擬價格 NT$${Math.round(price).toLocaleString("zh-TW")}`);
+      }
+      break;
+    }
+
+    case "remove-t500-peer": {
+      const sku = target.dataset.sku;
+      if (state.t500Cap === "4") {
+        state.t500Peers4tb = state.t500Peers4tb.filter((id) => id !== sku);
+      } else {
+        state.t500Peers2tb = state.t500Peers2tb.filter((id) => id !== sku);
+      }
+      renderApp();
+      break;
+    }
+
+    case "t500-to-calc": {
+      const speed = Number(target.dataset.speed) || 7400;
+      const scope = target.dataset.scope || "b40";
+      const preset = scope === "a4" ? "gen3_x4" : scope === "b10" ? "usb_10gbps" : "usb4_40gbps";
+      const cap = scope === "a4" ? 3500 : scope === "b10" ? 1000 : 3800;
+      state.calc.ifacePreset = preset;
+      state.calc.ifaceSsdSpeed = speed;
+      state.calc.ifaceIsMac = scope !== "a4";
+      state.calc.aiSsdRead = speed;
+      state.calc.aiIfaceCap = cap;
+      state.view = "calculators";
+      renderApp();
+      showToast("已將 Crucial T500 規格與目前視角介面帶入計算器");
+      break;
+    }
 
     case "set-scen-tab":
       state.scenarioTab = target.dataset.val === "b" ? "b" : "a";
@@ -451,6 +512,18 @@ function handleInputOrChange(e) {
         renderApp();
       }
       break;
+
+    case "add-t500-peer": {
+      const sku = target.value;
+      if (sku) {
+        const list = state.t500Cap === "4" ? state.t500Peers4tb : state.t500Peers2tb;
+        if (!list.includes(sku)) {
+          list.push(sku);
+          renderApp();
+        }
+      }
+      break;
+    }
 
     case "manual-price-input": {
       if (e.type !== "change" && e.type !== "input") break;

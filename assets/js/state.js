@@ -9,6 +9,7 @@ import { SCENARIO_A_WEIGHTS, SCENARIO_B_WEIGHTS } from "./scoring.js";
 export const VIEW_IDS = [
   "overview",
   "modes",
+  "t500",
   "database",
   "compare",
   "prices",
@@ -24,6 +25,25 @@ const DEFAULT_COMPARE = [
   "samsung-990-evo-plus-2tb",
   "kioxia-exceria-g2-2tb",
   "teamgroup-mp44-2tb"
+];
+
+export const DEFAULT_T500_PEERS_2TB = [
+  "samsung-990-evo-plus-2tb",
+  "samsung-990-evo-plus-4tb",
+  "kioxia-exceria-g2-2tb",
+  "kioxia-exceria-basic-2tb",
+  "teamgroup-mp44-2tb",
+  "kingston-kc3000-2tb",
+  "wd-black-sn850x-2tb"
+];
+
+export const DEFAULT_T500_PEERS_4TB = [
+  "samsung-990-evo-plus-4tb",
+  "kingston-kc3000-4tb",
+  "samsung-990-pro-4tb",
+  "wd-black-sn850x-4tb",
+  "lexar-nm790-4tb",
+  "teamgroup-mp44-4tb"
 ];
 
 function parseWeightParam(raw, defaults) {
@@ -81,9 +101,20 @@ export function createInitialState(search = window.location.search) {
   const scenarioAGateFilter = ["all", "pass", "pending_gate", "fail"].includes(p.get("gate"))
     ? p.get("gate")
     : "all";
-  const scenarioBProfile = p.get("bw") === "usb4_40gbps" ? "usb4_40gbps" : "usb_10gbps";
+  const scenarioBProfile = p.get("bw") === "usb_10gbps" ? "usb_10gbps" : "usb4_40gbps";
   const scenarioBCap = ["all", "2", "4"].includes(p.get("bcap")) ? p.get("bcap") : "all";
   const scenarioBEnclosure = p.get("enc") || "";
+
+  const t500Cap = p.get("tcap") === "4" ? "4" : "2";
+  const t500Scope = ["b40", "b10", "a4"].includes(p.get("tscope")) ? p.get("tscope") : "b40";
+  const t500Peers2Param = p.get("tp2");
+  const t500Peers4Param = p.get("tp4");
+  const t500Peers2tb = t500Peers2Param
+    ? t500Peers2Param.split(",").map((s) => s.trim()).filter(Boolean)
+    : [...DEFAULT_T500_PEERS_2TB];
+  const t500Peers4tb = t500Peers4Param
+    ? t500Peers4Param.split(",").map((s) => s.trim()).filter(Boolean)
+    : [...DEFAULT_T500_PEERS_4TB];
 
   const compareParam = p.get("compare");
   const compareSkus = compareParam
@@ -101,6 +132,10 @@ export function createInitialState(search = window.location.search) {
     scenarioBProfile,
     scenarioBCap,
     scenarioBEnclosure,
+    t500Cap,
+    t500Scope,
+    t500Peers2tb,
+    t500Peers4tb,
     weightsA: parseWeightParam(p.get("wa"), SCENARIO_A_WEIGHTS),
     weightsB: parseWeightParam(p.get("wb"), SCENARIO_B_WEIGHTS),
     manualPriceOverrides: parsePricesParam(p.get("prices")),
@@ -128,13 +163,13 @@ export function createInitialState(search = window.location.search) {
       compatEnclosure: p.get("cenc") || "all"
     },
     calc: {
-      ifacePreset: p.get("cp") || "usb_10gbps",
+      ifacePreset: p.get("cp") || "usb4_40gbps",
       ifaceCustomEff: Number(p.get("cce")) || 2400,
       ifaceSsdSpeed: Number(p.get("css")) || 7000,
       ifaceIsMac: p.get("cmac") !== "0",
       aiModelGB: Number(p.get("aigb")) || 55,
       aiSsdRead: Number(p.get("ais")) || 7000,
-      aiIfaceCap: Number(p.get("aic")) || 1000,
+      aiIfaceCap: Number(p.get("aic")) || 3800,
       aiFreeRamGB: Number(p.get("airam")) || 48,
       slcDriveGB: 2000,
       slcUsedPct: 50,
@@ -161,9 +196,17 @@ export function syncStateToUrl(state) {
   if (state.scenarioTab !== "a") p.set("scen", state.scenarioTab);
   if (state.scenarioALanes !== "gen3_x4") p.set("lanes", state.scenarioALanes);
   if (state.scenarioAGateFilter !== "all") p.set("gate", state.scenarioAGateFilter);
-  if (state.scenarioBProfile !== "usb_10gbps") p.set("bw", state.scenarioBProfile);
+  if (state.scenarioBProfile !== "usb4_40gbps") p.set("bw", state.scenarioBProfile);
   if (state.scenarioBCap !== "all") p.set("bcap", state.scenarioBCap);
   if (state.scenarioBEnclosure) p.set("enc", state.scenarioBEnclosure);
+  if (state.t500Cap !== "2") p.set("tcap", state.t500Cap);
+  if (state.t500Scope !== "b40") p.set("tscope", state.t500Scope);
+  if (state.t500Peers2tb.join(",") !== DEFAULT_T500_PEERS_2TB.join(",")) {
+    p.set("tp2", state.t500Peers2tb.join(","));
+  }
+  if (state.t500Peers4tb.join(",") !== DEFAULT_T500_PEERS_4TB.join(",")) {
+    p.set("tp4", state.t500Peers4tb.join(","));
+  }
 
   const wa = serializeWeightParam(state.weightsA, SCENARIO_A_WEIGHTS);
   if (wa) p.set("wa", wa);
@@ -189,9 +232,10 @@ export function syncStateToUrl(state) {
   if (f.sortBy !== "pv_a") p.set("sort", f.sortBy);
   if (f.sortDir !== "desc") p.set("dir", f.sortDir);
 
-  if (state.calc.ifacePreset !== "usb_10gbps") p.set("cp", state.calc.ifacePreset);
+  if (state.calc.ifacePreset !== "usb4_40gbps") p.set("cp", state.calc.ifacePreset);
   if (state.calc.ifaceSsdSpeed !== 7000) p.set("css", String(state.calc.ifaceSsdSpeed));
   if (!state.calc.ifaceIsMac) p.set("cmac", "0");
+  if (state.calc.aiIfaceCap !== 3800) p.set("aic", String(state.calc.aiIfaceCap));
 
   const qs = p.toString();
   const nextUrl = qs ? `${window.location.pathname}?${qs}` : window.location.pathname;
