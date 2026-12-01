@@ -1,0 +1,20 @@
+{
+  "controversy_id": "00-topic-slug",
+  "order": 1,
+  "title": "Controversy Title",
+  "related_sku_ids": [],
+  "original_claim": "",
+  "supporting_evidence": {
+    "summary": "",
+    "source_ids": []
+  },
+  "counter_evidence": {
+    "summary": "",
+    "source_ids": []
+  },
+  "applicable_limits": "",
+  "impact_scenario_a": "",
+  "impact_scenario_b": "",
+  "objective_conclusion": "",
+  "status": "under_investigation"
+}

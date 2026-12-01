@@ -1,0 +1,38 @@
+{
+  "group_id": "context-group",
+  "entries": [
+    {
+      "compat_id": "compat-sku-enclosure",
+      "sku_id": "brand-model-2tb",
+      "capacity_tb": 2,
+      "target_context": "mac_enclosure",
+      "host_device": "Mac mini M5 Pro",
+      "enclosure_id": "ugreen-model",
+      "bridge_chip": null,
+      "firmware_version": null,
+      "os_version": null,
+      "evidence_level": "unknown",
+      "overall_status": "unknown",
+      "details": {
+        "recognized": null,
+        "negotiated_rate_gbps": null,
+        "read_mbps": null,
+        "write_mbps": null,
+        "large_file_transfer": null,
+        "idle_behavior": null,
+        "sleep_wake": null,
+        "disconnect_reset": null,
+        "power_draw": null,
+        "thermal_throttling": null,
+        "trim_support": null,
+        "smart_passthru": null,
+        "uasp": null,
+        "hmb_active": null,
+        "filesystem": null,
+        "cable_port": null
+      },
+      "notes": "",
+      "source_ids": []
+    }
+  ]
+}

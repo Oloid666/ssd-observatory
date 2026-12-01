@@ -1,0 +1,18 @@
+{
+  "enclosure_id": "ugreen-model",
+  "brand": "UGREEN",
+  "model": "Model",
+  "product_name": "UGREEN NVMe Enclosure",
+  "advertised_rate_gbps": 10,
+  "interface_type": "usb_bridge",
+  "usb_spec": "USB 3.2 Gen 2 (10Gbps)",
+  "bridge_chip": "RTL9210B",
+  "bridge_chip_status": "unknown",
+  "effective_cap_mbps": 1000,
+  "macos_negotiation_note": "",
+  "max_ssd_thickness_mm": null,
+  "supports_double_sided": null,
+  "thermal_design": "",
+  "quick_id_hints": [],
+  "source_ids": []
+}

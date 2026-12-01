@@ -1,0 +1,165 @@
+{
+  "generated_at": "2026-12-01T03:22:50.864Z",
+  "anchor_sku_id": "crucial-t500-2tb",
+  "scenario_a": {
+    "weights": {
+      "power": 25,
+      "price": 20,
+      "thermal": 15,
+      "compatibility": 15,
+      "tlc": 8,
+      "gen3_perf": 7,
+      "dram": 5,
+      "warranty": 5
+    },
+    "interface_caps_mbps": {
+      "gen3_x4": 3500,
+      "gen3_x2": 1700
+    },
+    "x4_ranking": {
+      "scenario": "scenario_a",
+      "weights": {
+        "power": 25,
+        "price": 20,
+        "thermal": 15,
+        "compatibility": 15,
+        "tlc": 8,
+        "gen3_perf": 7.000000000000001,
+        "dram": 5,
+        "warranty": 5
+      },
+      "evaluations": [],
+      "ranked_purchase_value": [],
+      "ranked_hardware_fit": [],
+      "pending_gate_skus": [],
+      "failed_gate_skus": [],
+      "flip_conditions": []
+    },
+    "x2_ranking": {
+      "scenario": "scenario_a",
+      "weights": {
+        "power": 25,
+        "price": 20,
+        "thermal": 15,
+        "compatibility": 15,
+        "tlc": 8,
+        "gen3_perf": 7.000000000000001,
+        "dram": 5,
+        "warranty": 5
+      },
+      "evaluations": [],
+      "ranked_purchase_value": [],
+      "ranked_hardware_fit": [],
+      "pending_gate_skus": [],
+      "failed_gate_skus": [],
+      "flip_conditions": []
+    },
+    "cards": {
+      "objective_winner": {
+        "title": "情境 A 主建議（客觀綜合勝出）",
+        "status": "pending_verification",
+        "sku_id": null,
+        "awarded": false,
+        "summary": "目前尚無通過硬性閘門且具足夠資料的候選產品，待研究資料補齊後產生。",
+        "why_won": [],
+        "sensitivity_robustness": null,
+        "flip_conditions": [],
+        "pre_purchase_checks": []
+      },
+      "pure_hardware_best": {
+        "title": "情境 A 純硬體最優（豁免價格與缺貨）",
+        "status": "pending_verification",
+        "sku_id": null,
+        "awarded": false,
+        "summary": "目前尚無通過硬性閘門且具足夠資料的候選產品，待研究資料補齊後產生。",
+        "why_won": [],
+        "sensitivity_robustness": null,
+        "flip_conditions": [],
+        "pre_purchase_checks": []
+      }
+    }
+  },
+  "scenario_b": {
+    "weights": {
+      "price_capacity": 30,
+      "compatibility": 25,
+      "power_thermal": 15,
+      "read_perf": 10,
+      "tlc": 7,
+      "dram": 5,
+      "warranty": 5,
+      "sustained_write": 3
+    },
+    "bandwidth_profiles": {
+      "usb_10gbps": {
+        "cap_mbps": 1000,
+        "ranking": {
+          "scenario": "scenario_b",
+          "weights": {
+            "price_capacity": 30,
+            "compatibility": 25,
+            "power_thermal": 15,
+            "read_perf": 10,
+            "tlc": 7.000000000000001,
+            "dram": 5,
+            "warranty": 5,
+            "sustained_write": 3
+          },
+          "evaluations": [],
+          "ranked_purchase_value": [],
+          "ranked_hardware_fit": [],
+          "pending_gate_skus": [],
+          "failed_gate_skus": [],
+          "flip_conditions": []
+        }
+      },
+      "usb4_40gbps": {
+        "cap_mbps": 3800,
+        "ranking": {
+          "scenario": "scenario_b",
+          "weights": {
+            "price_capacity": 30,
+            "compatibility": 25,
+            "power_thermal": 15,
+            "read_perf": 10,
+            "tlc": 7.000000000000001,
+            "dram": 5,
+            "warranty": 5,
+            "sustained_write": 3
+          },
+          "evaluations": [],
+          "ranked_purchase_value": [],
+          "ranked_hardware_fit": [],
+          "pending_gate_skus": [],
+          "failed_gate_skus": [],
+          "flip_conditions": []
+        }
+      }
+    },
+    "cards": {
+      "objective_winner_2tb": {
+        "title": "情境 B 2TB 主建議（客觀綜合勝出）",
+        "status": "pending_verification",
+        "sku_id": null,
+        "awarded": false,
+        "summary": "目前尚無通過硬性閘門且具足夠資料的候選產品，待研究資料補齊後產生。",
+        "why_won": [],
+        "sensitivity_robustness": null,
+        "flip_conditions": [],
+        "pre_purchase_checks": []
+      },
+      "capacity_value_4tb": {
+        "title": "情境 B 4TB 大容量價值首選",
+        "status": "pending_verification",
+        "sku_id": null,
+        "awarded": false,
+        "summary": "目前尚無通過硬性閘門且具足夠資料的候選產品，待研究資料補齊後產生。",
+        "why_won": [],
+        "sensitivity_robustness": null,
+        "flip_conditions": [],
+        "pre_purchase_checks": []
+      }
+    }
+  },
+  "objective_winners": []
+}

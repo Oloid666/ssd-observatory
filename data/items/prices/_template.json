@@ -1,0 +1,27 @@
+{
+  "store_id": "store-slug",
+  "store_name": "Store Display Name",
+  "snapshot_date": "2026-12-01",
+  "access_status": "ok",
+  "access_notes": "",
+  "offers": [
+    {
+      "offer_id": "store-sku-id",
+      "sku_id": "brand-model-2tb",
+      "url": "https://example.com/product",
+      "checked_at": "2026-12-01T12:00:00Z",
+      "price_ntd": null,
+      "shipping_ntd": null,
+      "total_ntd": null,
+      "capacity_tb": 2,
+      "price_per_tb": null,
+      "promo_notes": "",
+      "stock_status": "unverified",
+      "condition": "new_retail",
+      "channel_type": "unknown",
+      "warranty_info": "",
+      "source_ids": [],
+      "is_valid_spot_price": false
+    }
+  ]
+}
