@@ -2,7 +2,7 @@
  * SSD Observatory — Main Application Entry (Zero-Build ES Modules)
  */
 
-import { SCENARIO_A_WEIGHTS, SCENARIO_B_WEIGHTS, getMetric } from "./scoring.js";
+import { SCENARIO_A_WEIGHTS, SCENARIO_B_WEIGHTS, SCENARIO_C_WEIGHTS, getMetric } from "./scoring.js";
 import { createInitialState, syncStateToUrl } from "./state.js";
 import { computeLiveDashboard } from "./engine-live.js";
 import { renderOverviewView, renderModesView } from "./views/overview.js";
@@ -18,7 +18,7 @@ import {
 
 const NAV_ITEMS = [
   { id: "overview", label: "總覽與客觀勝出" },
-  { id: "modes", label: "筆電 / Mac 模式" },
+  { id: "modes", label: "筆電 / Mac / 長期儲存" },
   { id: "t500", label: "T500 主角對照" },
   { id: "database", label: "完整資料庫" },
   { id: "compare", label: "多品對照" },
@@ -168,6 +168,7 @@ function exportCsv() {
   const live = computeLiveDashboard(appData, state);
   const evalAMap = new Map(live.rankedAActive.evaluations.map((e) => [e.sku_id, e]));
   const evalBMap = new Map(live.rankedBActive.evaluations.map((e) => [e.sku_id, e]));
+  const evalCMap = new Map(live.rankedCActive.evaluations.map((e) => [e.sku_id, e]));
 
   const headers = [
     "sku_id",
@@ -191,7 +192,10 @@ function exportCsv() {
     "scenario_a_purchase_val",
     "scenario_b_gate",
     "scenario_b_hw_fit",
-    "scenario_b_purchase_val"
+    "scenario_b_purchase_val",
+    "scenario_c_gate",
+    "scenario_c_hw_fit",
+    "scenario_c_purchase_val"
   ];
 
   const csvEsc = (v) => {
@@ -202,6 +206,7 @@ function exportCsv() {
   const rows = appData.products.map((p) => {
     const eA = evalAMap.get(p.sku_id);
     const eB = evalBMap.get(p.sku_id);
+    const eC = evalCMap.get(p.sku_id);
     return [
       p.sku_id,
       p.brand,
@@ -224,7 +229,10 @@ function exportCsv() {
       eA.purchase_value.renormalized,
       eB.hard_gate.status,
       eB.hardware_fit.renormalized,
-      eB.purchase_value.renormalized
+      eB.purchase_value.renormalized,
+      eC.hard_gate.status,
+      eC.hardware_fit.renormalized,
+      eC.purchase_value.renormalized
     ].map(csvEsc).join(",");
   });
 
@@ -241,15 +249,19 @@ function exportJson() {
     state: {
       scenarioALanes: state.scenarioALanes,
       scenarioBProfile: state.scenarioBProfile,
+      scenarioCProfile: state.scenarioCProfile,
       weightsA: state.weightsA,
       weightsB: state.weightsB,
+      weightsC: state.weightsC,
       manualPriceOverrides: state.manualPriceOverrides,
       anchorSkuId: state.anchorSkuId
     },
     cards_scenario_a: live.cardsA,
     cards_scenario_b: live.cardsB,
+    cards_scenario_c: live.cardsC,
     evaluations_scenario_a: live.rankedAActive.evaluations,
-    evaluations_scenario_b: live.rankedBActive.evaluations
+    evaluations_scenario_b: live.rankedBActive.evaluations,
+    evaluations_scenario_c: live.rankedCActive.evaluations
   };
   triggerDownload("ssd-observatory-live.json", JSON.stringify(payload, null, 2), "application/json;charset=utf-8");
   showToast("已匯出完整 JSON 評分快照");
@@ -269,7 +281,7 @@ function handleActionClick(e) {
       break;
 
     case "goto-mode":
-      state.scenarioTab = target.dataset.scen === "b" ? "b" : "a";
+      state.scenarioTab = ["a", "b", "c"].includes(target.dataset.scen) ? target.dataset.scen : "a";
       state.view = "modes";
       renderApp();
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -289,7 +301,7 @@ function handleActionClick(e) {
       break;
 
     case "set-t500-scope":
-      state.t500Scope = ["b40", "b10", "a4"].includes(target.dataset.val) ? target.dataset.val : "b40";
+      state.t500Scope = ["b40", "b10", "c40", "a4"].includes(target.dataset.val) ? target.dataset.val : "b40";
       renderApp();
       break;
 
@@ -332,7 +344,7 @@ function handleActionClick(e) {
     }
 
     case "set-scen-tab":
-      state.scenarioTab = target.dataset.val === "b" ? "b" : "a";
+      state.scenarioTab = ["a", "b", "c"].includes(target.dataset.val) ? target.dataset.val : "a";
       renderApp();
       break;
 
@@ -351,8 +363,15 @@ function handleActionClick(e) {
       renderApp();
       break;
 
+    case "set-c-profile":
+      state.scenarioCProfile = target.dataset.val === "usb_10gbps" ? "usb_10gbps" : "usb4_40gbps";
+      renderApp();
+      break;
+
     case "reset-weights":
-      if (target.dataset.scen === "b") {
+      if (target.dataset.scen === "c") {
+        state.weightsC = { ...SCENARIO_C_WEIGHTS };
+      } else if (target.dataset.scen === "b") {
         state.weightsB = { ...SCENARIO_B_WEIGHTS };
       } else {
         state.weightsA = { ...SCENARIO_A_WEIGHTS };
@@ -469,7 +488,8 @@ function handleInputOrChange(e) {
       const scen = target.dataset.scen;
       const key = target.dataset.key;
       const val = Number(target.value);
-      if (scen === "b") state.weightsB[key] = val;
+      if (scen === "c") state.weightsC[key] = val;
+      else if (scen === "b") state.weightsB[key] = val;
       else state.weightsA[key] = val;
       renderApp();
       break;
@@ -482,6 +502,16 @@ function handleInputOrChange(e) {
 
     case "set-b-enc":
       state.scenarioBEnclosure = target.value;
+      renderApp();
+      break;
+
+    case "set-c-cap":
+      state.scenarioCCap = target.value;
+      renderApp();
+      break;
+
+    case "set-c-enc":
+      state.scenarioCEnclosure = target.value;
       renderApp();
       break;
 

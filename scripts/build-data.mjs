@@ -5,6 +5,7 @@ import {
   INTERFACE_CAPS_MBPS,
   SCENARIO_A_WEIGHTS,
   SCENARIO_B_WEIGHTS,
+  SCENARIO_C_WEIGHTS,
   computeAnchorComparison,
   rankScenario
 } from "../assets/js/scoring.js";
@@ -221,6 +222,27 @@ export function buildAllData(rootDir = DEFAULT_ROOT) {
     interfaceCapMbps: INTERFACE_CAPS_MBPS.usb4_40gbps
   });
 
+  const scenarioC10G = rankScenario(products, "scenario_c", {
+    prices: offers,
+    compatibility,
+    interfaceCapMbps: INTERFACE_CAPS_MBPS.usb_10gbps
+  });
+  const scenarioC40G = rankScenario(products, "scenario_c", {
+    prices: offers,
+    compatibility,
+    interfaceCapMbps: INTERFACE_CAPS_MBPS.usb4_40gbps
+  });
+  const scenarioC2tb = rankScenario(scenarioB2tbProducts, "scenario_c", {
+    prices: offers,
+    compatibility,
+    interfaceCapMbps: INTERFACE_CAPS_MBPS.usb4_40gbps
+  });
+  const scenarioC4tb = rankScenario(scenarioB4tbProducts, "scenario_c", {
+    prices: offers,
+    compatibility,
+    interfaceCapMbps: INTERFACE_CAPS_MBPS.usb4_40gbps
+  });
+
   const objectiveWinners = [];
   const collectAward = (ranked, scenarioKey, awardType, scoreKey) => {
     const rankList = scoreKey === "hardware_fit" ? ranked.ranked_hardware_fit : ranked.ranked_purchase_value;
@@ -254,6 +276,8 @@ export function buildAllData(rootDir = DEFAULT_ROOT) {
   collectAward(scenarioAX4, "scenario_a", "pure_hardware_best", "hardware_fit");
   collectAward(scenarioB2tb, "scenario_b_2tb", "objective_winner", "purchase_value");
   collectAward(scenarioB4tb, "scenario_b_4tb", "objective_winner", "purchase_value");
+  collectAward(scenarioC2tb, "scenario_c_2tb", "objective_winner", "purchase_value");
+  collectAward(scenarioC4tb, "scenario_c_4tb", "objective_winner", "purchase_value");
 
   const recommendations = {
     generated_at: nowIso,
@@ -282,6 +306,19 @@ export function buildAllData(rootDir = DEFAULT_ROOT) {
         overall_winner: buildScenarioCardSummary(scenarioB40G, products, "purchase_value", "情境 B 40Gbps 不分容量總建議（2TB/4TB）"),
         objective_winner_2tb: buildScenarioCardSummary(scenarioB2tb, products, "purchase_value", "情境 B 2TB 主建議（40Gbps USB4）"),
         capacity_value_4tb: buildScenarioCardSummary(scenarioB4tb, products, "purchase_value", "情境 B 4TB 大容量價值首選（40Gbps USB4）")
+      }
+    },
+    scenario_c: {
+      default_profile: "usb4_40gbps",
+      weights: SCENARIO_C_WEIGHTS,
+      bandwidth_profiles: {
+        usb4_40gbps: { cap_mbps: INTERFACE_CAPS_MBPS.usb4_40gbps, ranking: scenarioC40G },
+        usb_10gbps: { cap_mbps: INTERFACE_CAPS_MBPS.usb_10gbps, ranking: scenarioC10G }
+      },
+      cards: {
+        overall_winner: buildScenarioCardSummary(scenarioC40G, products, "purchase_value", "情境 C 長期外接雜檔總建議（2TB/4TB）"),
+        objective_winner_2tb: buildScenarioCardSummary(scenarioC2tb, products, "purchase_value", "情境 C 2TB 長期外接儲存首選"),
+        capacity_value_4tb: buildScenarioCardSummary(scenarioC4tb, products, "purchase_value", "情境 C 4TB 長期外接儲存首選")
       }
     },
     objective_winners: objectiveWinners

@@ -4,7 +4,7 @@
  * manual NTD spot-price overrides, and theme across reloads & shared links.
  */
 
-import { SCENARIO_A_WEIGHTS, SCENARIO_B_WEIGHTS } from "./scoring.js";
+import { SCENARIO_A_WEIGHTS, SCENARIO_B_WEIGHTS, SCENARIO_C_WEIGHTS } from "./scoring.js";
 
 export const VIEW_IDS = [
   "overview",
@@ -96,7 +96,8 @@ export function createInitialState(search = window.location.search) {
   const theme = p.get("theme") === "light" ? "light" : "dark";
   const modeLegacy = p.get("mode"); // backward compatibility with v0.1 ?mode=lap|mac
 
-  const scenarioTab = p.get("scen") === "b" || modeLegacy === "mac" ? "b" : "a";
+  const scenParam = p.get("scen");
+  const scenarioTab = scenParam === "c" ? "c" : scenParam === "b" || modeLegacy === "mac" ? "b" : "a";
   const scenarioALanes = p.get("lanes") === "gen3_x2" ? "gen3_x2" : "gen3_x4";
   const scenarioAGateFilter = ["all", "pass", "pending_gate", "fail"].includes(p.get("gate"))
     ? p.get("gate")
@@ -104,9 +105,12 @@ export function createInitialState(search = window.location.search) {
   const scenarioBProfile = p.get("bw") === "usb_10gbps" ? "usb_10gbps" : "usb4_40gbps";
   const scenarioBCap = ["all", "2", "4"].includes(p.get("bcap")) ? p.get("bcap") : "all";
   const scenarioBEnclosure = p.get("enc") || "";
+  const scenarioCProfile = p.get("cbw") === "usb_10gbps" ? "usb_10gbps" : "usb4_40gbps";
+  const scenarioCCap = ["all", "2", "4"].includes(p.get("ccap")) ? p.get("ccap") : "all";
+  const scenarioCEnclosure = p.get("cenc") || "";
 
   const t500Cap = p.get("tcap") === "4" ? "4" : "2";
-  const t500Scope = ["b40", "b10", "a4"].includes(p.get("tscope")) ? p.get("tscope") : "b40";
+  const t500Scope = ["b40", "b10", "c40", "a4"].includes(p.get("tscope")) ? p.get("tscope") : "b40";
   const t500Peers2Param = p.get("tp2");
   const t500Peers4Param = p.get("tp4");
   const t500Peers2tb = t500Peers2Param
@@ -132,12 +136,16 @@ export function createInitialState(search = window.location.search) {
     scenarioBProfile,
     scenarioBCap,
     scenarioBEnclosure,
+    scenarioCProfile,
+    scenarioCCap,
+    scenarioCEnclosure,
     t500Cap,
     t500Scope,
     t500Peers2tb,
     t500Peers4tb,
     weightsA: parseWeightParam(p.get("wa"), SCENARIO_A_WEIGHTS),
     weightsB: parseWeightParam(p.get("wb"), SCENARIO_B_WEIGHTS),
+    weightsC: parseWeightParam(p.get("wc"), SCENARIO_C_WEIGHTS),
     manualPriceOverrides: parsePricesParam(p.get("prices")),
     anchorSkuId,
     compareSkus,
@@ -199,6 +207,9 @@ export function syncStateToUrl(state) {
   if (state.scenarioBProfile !== "usb4_40gbps") p.set("bw", state.scenarioBProfile);
   if (state.scenarioBCap !== "all") p.set("bcap", state.scenarioBCap);
   if (state.scenarioBEnclosure) p.set("enc", state.scenarioBEnclosure);
+  if (state.scenarioCProfile !== "usb4_40gbps") p.set("cbw", state.scenarioCProfile);
+  if (state.scenarioCCap !== "all") p.set("ccap", state.scenarioCCap);
+  if (state.scenarioCEnclosure) p.set("cenc", state.scenarioCEnclosure);
   if (state.t500Cap !== "2") p.set("tcap", state.t500Cap);
   if (state.t500Scope !== "b40") p.set("tscope", state.t500Scope);
   if (state.t500Peers2tb.join(",") !== DEFAULT_T500_PEERS_2TB.join(",")) {
@@ -212,6 +223,8 @@ export function syncStateToUrl(state) {
   if (wa) p.set("wa", wa);
   const wb = serializeWeightParam(state.weightsB, SCENARIO_B_WEIGHTS);
   if (wb) p.set("wb", wb);
+  const wc = serializeWeightParam(state.weightsC, SCENARIO_C_WEIGHTS);
+  if (wc) p.set("wc", wc);
   const pr = serializePricesParam(state.manualPriceOverrides);
   if (pr) p.set("prices", pr);
 

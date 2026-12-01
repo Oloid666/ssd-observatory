@@ -32,6 +32,17 @@ export const SCENARIO_B_WEIGHTS = Object.freeze({
   sustained_write: 3
 });
 
+export const SCENARIO_C_WEIGHTS = Object.freeze({
+  compatibility: 40,
+  price_capacity: 30,
+  warranty: 9,
+  power_thermal: 8,
+  tlc: 6,
+  read_perf: 3,
+  dram: 3,
+  sustained_write: 1
+});
+
 export const INTERFACE_CAPS_MBPS = Object.freeze({
   gen3_x2: 1700,
   gen3_x4: 3500,
@@ -301,7 +312,7 @@ export function evaluateHardGate(product, scenario, options = {}) {
       addCheck("no_incompat", "無筆電不相容紀錄", "pass", "無已確認不相容紀錄");
     }
   } else {
-    // Scenario B: Apple Silicon Mac + UGREEN NVMe Enclosure
+    // Scenario B / Scenario C: Apple Silicon Mac + UGREEN NVMe Enclosure (2TB / 4TB)
     if (product.capacity_tb === 2 || product.capacity_tb === 4) {
       addCheck("capacity_2tb_4tb", "2TB / 4TB 容量", "pass", `${product.capacity_tb}TB`);
     } else {
@@ -550,6 +561,163 @@ export function evaluateCriteria(product, scenario, context) {
         detail: `封頂上限 ${cap} MB/s（有效讀 ${cappedR ?? "?"} / 寫 ${cappedW ?? "?"} MB/s）`
       };
     }
+  } else if (scenario === "scenario_c") {
+    // Scenario C: Long-Term External Miscellaneous Storage Mode
+    // Strictly evidence-based stability (40%), never inferring failure rate from DRAM/TLC/TBW/peak temp.
+    criteria.price_capacity = computePriceScore();
+
+    // 1. Stability & Compatibility (40%): direct/empirical evidence only
+    const macRecords = compatibility.filter(
+      (c) =>
+        c.sku_id === product.sku_id &&
+        c.target_context === "mac_enclosure" &&
+        (!enclosureId || c.enclosure_id === enclosureId)
+    );
+    const directLevels = new Set(["direct_test", "multi_report", "isolated_issue", "confirmed_incompatible"]);
+    const empiricalRecords = macRecords.filter(
+      (c) => directLevels.has(c.evidence_level) || c.overall_status === "confirmed_incompatible"
+    );
+
+    let abnormalMacIdleReported = false;
+    if (empiricalRecords.length === 0) {
+      criteria.compatibility = {
+        known: false,
+        score: null,
+        evidence_status: "no_direct_evidence",
+        empirical_count: 0,
+        theoretical_count: macRecords.length,
+        detail: "無直接外接相容測試證據（僅理論推估），不得宣稱穩定或不穩定"
+      };
+    } else {
+      const recScores = empiricalRecords.map((r) => {
+        let base = 84;
+        if (r.overall_status === "confirmed_incompatible" || r.evidence_level === "confirmed_incompatible") {
+          return 0;
+        }
+        if (r.evidence_level === "direct_test" && r.overall_status === "compatible") base = 96;
+        else if (r.evidence_level === "multi_report" && r.overall_status === "compatible") base = 88;
+        else if (r.overall_status === "caution" || r.evidence_level === "isolated_issue") base = 58;
+        else if (r.overall_status === "unknown") base = 74;
+
+        const sw = String(r.details?.sleep_wake || "");
+        const dr = String(r.details?.disconnect_reset || "");
+        const idleTxt = String(r.details?.idle_behavior || "");
+        if (/4[–-]5\.5W|高待機/.test(idleTxt)) {
+          abnormalMacIdleReported = true;
+        }
+        if (/不穩定風險高|斷線案例|易於喚醒.*掉盤|USB reset/i.test(sw + " " + dr) && r.overall_status === "compatible") {
+          base -= 6;
+        }
+        return base;
+      });
+      const avgBase = recScores.reduce((a, b) => a + b, 0) / recScores.length;
+      const bomPenalty = { none: 0, low: 3, medium: 12, high: 25 };
+      const fwPenalty = { none: 0, resolved: 6, active: 30 };
+      const bPen = bomRisk.known ? bomPenalty[bomRisk.value] ?? 8 : 4;
+      const fPen = fwIssues.known ? fwPenalty[fwIssues.value] ?? 8 : 4;
+      const finalCompat = clamp(avgBase - bPen - fPen, 5, 100);
+      const hasDirectTest = empiricalRecords.some((r) => r.evidence_level === "direct_test");
+
+      criteria.compatibility = {
+        known: true,
+        score: round1(finalCompat),
+        evidence_status: hasDirectTest ? "direct_test" : "multi_report",
+        empirical_count: empiricalRecords.length,
+        theoretical_count: macRecords.length - empiricalRecords.length,
+        detail: `實測/多案例證據 ${empiricalRecords.length} 筆（睡眠喚醒/斷線/韌體 ${fwIssues.known ? fwIssues.value : "未知"} / 換料 ${bomRisk.known ? bomRisk.value : "未知"}）；不以 DRAM/TLC/TBW/峰值溫度推導故障率`
+      };
+    }
+
+    // 2. Long-term Power & Thermal (8%):
+    // Prioritize idle/daily temperature proxy & throttling resilience; peak stress temp is secondary (15% of thermal).
+    // Peak power checks USB bus power limit separately without equating to long-term average draw.
+    const powerParts = [];
+    if (idleW.known) {
+      let idleScore = clamp(100 - ((Number(idleW.value) - 0.05) / 0.95) * 80, 10, 100);
+      if (abnormalMacIdleReported) idleScore = clamp(idleScore - 8, 10, 100);
+      powerParts.push({ w: 0.65, s: idleScore });
+    }
+    if (readW.known) {
+      powerParts.push({ w: 0.2, s: clamp(100 - ((Number(readW.value) - 2.0) / 4.5) * 80, 10, 100) });
+    }
+    let busLimitNote = "";
+    if (maxW.known) {
+      const mw = Number(maxW.value);
+      const busScore =
+        mw <= 5.5
+          ? 100
+          : mw <= 7.5
+          ? clamp(100 - ((mw - 5.5) / 2.0) * 25, 75, 100)
+          : clamp(75 - ((mw - 7.5) / 3.0) * 50, 20, 75);
+      powerParts.push({ w: 0.15, s: busScore });
+      if (mw > 7.5) busLimitNote = `；峰值 ${mw}W 偏高，留意 USB 供電上限`;
+    }
+    const longPowerScore =
+      powerParts.length > 0
+        ? powerParts.reduce((a, b) => a + b.s * b.w, 0) / powerParts.reduce((a, b) => a + b.w, 0)
+        : null;
+
+    const throttlingMap = { none: 100, mild: 75, moderate: 45, severe: 15 };
+    const thermalParts = [];
+    if (throttling.known) thermalParts.push({ w: 0.55, s: throttlingMap[throttling.value] ?? 50 });
+    if (idleW.known) {
+      thermalParts.push({ w: 0.3, s: clamp(100 - ((Number(idleW.value) - 0.05) / 0.95) * 80, 10, 100) });
+    }
+    if (maxTemp.known) {
+      // Peak stress temperature is strictly a minor secondary check (15% of thermal)
+      thermalParts.push({ w: 0.15, s: clamp(100 - ((Number(maxTemp.value) - 50) / 45) * 75, 20, 100) });
+    }
+    const longThermalScore =
+      thermalParts.length > 0
+        ? thermalParts.reduce((a, b) => a + b.s * b.w, 0) / thermalParts.reduce((a, b) => a + b.w, 0)
+        : null;
+
+    if (longPowerScore === null && longThermalScore === null) {
+      criteria.power_thermal = { known: false, score: null, detail: "長期待機功耗與溫控數據未知" };
+    } else {
+      const combinedPT =
+        longPowerScore !== null && longThermalScore !== null
+          ? longPowerScore * 0.55 + longThermalScore * 0.45
+          : longPowerScore !== null
+          ? longPowerScore
+          : longThermalScore;
+      criteria.power_thermal = {
+        known: true,
+        score: round1(combinedPT),
+        detail: `長期待機 ${idleW.known ? idleW.value + "W" : "未知"}（含日用溫控代理；壓測峰值 ${maxTemp.known ? maxTemp.value + "°C" : "未知"} 僅作次要參考，待機/日常實測溫度缺乏統一數據${busLimitNote}${abnormalMacIdleReported ? "；macOS 外接紀錄含高待機提醒" : ""}）`
+      };
+    }
+
+    // 3. Read Performance (3%) & Sustained Write (1%), capped at target enclosure bandwidth
+    const cap = interfaceCapMbps || INTERFACE_CAPS_MBPS.usb4_40gbps;
+    if (!seqRead.known && !rand4kRead.known) {
+      criteria.read_perf = { known: false, score: null, detail: "讀取實測未知" };
+    } else {
+      const cappedR = seqRead.known ? Math.min(Number(seqRead.value), cap) : null;
+      const parts = [];
+      if (cappedR !== null) parts.push({ w: 0.75, s: clamp((cappedR / cap) * 100, 10, 100) });
+      if (rand4kRead.known) parts.push({ w: 0.25, s: clamp(40 + ((Number(rand4kRead.value) - 30) / 65) * 60, 15, 100) });
+      const wSum = parts.reduce((a, b) => a + b.w, 0);
+      criteria.read_perf = {
+        known: true,
+        score: round1(parts.reduce((a, b) => a + b.s * b.w, 0) / wSum),
+        capped_read_mbps: cappedR,
+        detail: `外接上限 ${cap} MB/s（有效讀 ${cappedR ?? "?"} MB/s）`
+      };
+    }
+
+    if (!sustainedWrite.known) {
+      criteria.sustained_write = { known: false, score: null, detail: "快取耗盡後持續寫入未知" };
+    } else {
+      const cappedSustained = Math.min(Number(sustainedWrite.value), cap);
+      const refMax = Math.min(1800, cap);
+      const s = refMax <= 200 ? 100 : clamp(20 + ((cappedSustained - 200) / (refMax - 200)) * 80, 15, 100);
+      criteria.sustained_write = {
+        known: true,
+        score: round1(s),
+        detail: `持續寫入 ${sustainedWrite.value} MB/s（介面封頂 ${cappedSustained} MB/s）`
+      };
+    }
   } else {
     // Scenario B: Apple Silicon Mac + UGREEN Enclosure
     criteria.price_capacity = computePriceScore();
@@ -664,14 +832,23 @@ export function evaluateSku(product, scenario, options = {}) {
   } = options;
 
   const baseWeights =
-    customWeights || (scenario === "scenario_a" ? SCENARIO_A_WEIGHTS : SCENARIO_B_WEIGHTS);
+    customWeights ||
+    (scenario === "scenario_a"
+      ? SCENARIO_A_WEIGHTS
+      : scenario === "scenario_c"
+      ? SCENARIO_C_WEIGHTS
+      : SCENARIO_B_WEIGHTS);
   const priceKey = scenario === "scenario_a" ? "price" : "price_capacity";
   const hardwareWeights = normalizeWeights(baseWeights, [priceKey]);
   const fullWeights = normalizeWeights(baseWeights, []);
 
   const cap =
     interfaceCapMbps ||
-    (scenario === "scenario_a" ? INTERFACE_CAPS_MBPS.gen3_x4 : INTERFACE_CAPS_MBPS.usb_10gbps);
+    (scenario === "scenario_a"
+      ? INTERFACE_CAPS_MBPS.gen3_x4
+      : scenario === "scenario_c"
+      ? INTERFACE_CAPS_MBPS.usb4_40gbps
+      : INTERFACE_CAPS_MBPS.usb_10gbps);
 
   const spotPrice = resolveSpotPrice(product.sku_id, product.capacity_tb, prices, manualPriceOverrides);
   const hardGate = evaluateHardGate(product, scenario, { compatibility, enclosureId });
@@ -832,7 +1009,12 @@ export function computePriceFlipThreshold(runnerUpEval, winnerScore, fullWeights
  */
 export function rankScenario(products, scenario, options = {}) {
   const baseWeights =
-    options.customWeights || (scenario === "scenario_a" ? SCENARIO_A_WEIGHTS : SCENARIO_B_WEIGHTS);
+    options.customWeights ||
+    (scenario === "scenario_a"
+      ? SCENARIO_A_WEIGHTS
+      : scenario === "scenario_c"
+      ? SCENARIO_C_WEIGHTS
+      : SCENARIO_B_WEIGHTS);
   const priceKey = scenario === "scenario_a" ? "price" : "price_capacity";
   const fullWeights = normalizeWeights(baseWeights, []);
   const hardwareWeights = normalizeWeights(baseWeights, [priceKey]);
@@ -890,6 +1072,7 @@ export function rankScenario(products, scenario, options = {}) {
 
     const objCond1 = ev.hard_gate.status === "pass";
     const objCond2 = ev.tier1_coverage.coverage_pct >= AWARD_THRESHOLD_TIER1_COVERAGE;
+    const objCondCompat = scenario !== "scenario_c" || ev.criteria.compatibility?.known === true;
     const objCond3 = ev.spot_price.has_valid_spot_price === true;
     const objCond4 = pvIdx === 0 && Boolean(pvSens?.maintains_top2);
 
@@ -904,39 +1087,45 @@ export function rankScenario(products, scenario, options = {}) {
 
     ev.award_eligibility = {
       objective_winner: {
-        eligible: objCond1 && objCond2 && objCond3 && objCond4,
+        eligible: objCond1 && objCond2 && objCondCompat && objCond3 && objCond4,
         conditions: {
           hard_gate_pass: objCond1,
           tier1_coverage_ge_80: objCond2,
+          direct_compat_evidence: objCondCompat,
           valid_spot_price: objCond3,
           rank1_and_sensitivity_top2: objCond4
         },
         statistical_tie: pvIdx === 0 ? pvStatisticalTie : false,
         status_label:
-          objCond1 && objCond2 && objCond3 && objCond4
+          objCond1 && objCond2 && objCondCompat && objCond3 && objCond4
             ? pvStatisticalTie
               ? "客觀綜合勝出（統計並列／微小領先）"
               : "客觀綜合勝出"
-            : pvIdx === 0 && objCond1 && !objCond2
-            ? "高潛力候選（待補驗證）"
+            : pvIdx === 0 && objCond1 && (!objCond2 || !objCondCompat)
+            ? !objCondCompat
+              ? "缺直接相容實證（待補測試）"
+              : "高潛力候選（待補驗證）"
             : "未授獎"
       },
       pure_hardware_best: {
-        eligible: objCond1 && objCond2 && hwCond4,
+        eligible: objCond1 && objCond2 && objCondCompat && hwCond4,
         conditions: {
           hard_gate_pass: objCond1,
           tier1_coverage_ge_80: objCond2,
+          direct_compat_evidence: objCondCompat,
           valid_spot_price_exempt: true,
           rank1_and_sensitivity_top2: hwCond4
         },
         statistical_tie: hwIdx === 0 ? hwStatisticalTie : false,
         status_label:
-          objCond1 && objCond2 && hwCond4
+          objCond1 && objCond2 && objCondCompat && hwCond4
             ? hwStatisticalTie
               ? "純硬體最優（統計並列／微小領先）"
               : "純硬體最優"
-            : hwIdx === 0 && objCond1 && !objCond2
-            ? "高潛力硬體候選（待補驗證）"
+            : hwIdx === 0 && objCond1 && (!objCond2 || !objCondCompat)
+            ? !objCondCompat
+              ? "缺直接相容實證（待補測試）"
+              : "高潛力硬體候選（待補驗證）"
             : "未授獎"
       }
     };

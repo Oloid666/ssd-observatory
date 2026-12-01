@@ -14,6 +14,7 @@ import {
   AWARD_THRESHOLD_TIER1_COVERAGE,
   SCENARIO_A_WEIGHTS,
   SCENARIO_B_WEIGHTS,
+  SCENARIO_C_WEIGHTS,
   TIER1_COVERAGE_WEIGHTS
 } from "../scoring.js";
 import {
@@ -35,7 +36,12 @@ import {
 } from "../charts.js";
 
 export function renderChartsView(data, live, state) {
-  const activeRanked = state.scenarioTab === "b" ? live.rankedBActive : live.rankedAActive;
+  const activeRanked =
+    state.scenarioTab === "c"
+      ? live.rankedCActive
+      : state.scenarioTab === "b"
+      ? live.rankedBActive
+      : live.rankedAActive;
   return `
     <section class="panel">
       <div class="panel-header">
@@ -410,9 +416,14 @@ export function renderMethodologyView(data, state) {
           <ul style="margin:4px 0 0;padding-left:16px">${Object.entries(SCENARIO_B_WEIGHTS).map(([k, v]) => `<li>${esc(CRITERIA_LABELS[k] || k)}：<strong>${v}</strong></li>`).join("")}</ul>
         </div>
         <div class="kv-item">
-          <div class="kv-label">Tier 1 覆蓋率權重（總和 100）</div>
-          <div class="muted" style="font-size:11.5px;margin-top:4px">${Object.entries(TIER1_COVERAGE_WEIGHTS).map(([k, v]) => `${esc(TIER1_FIELD_LABELS[k] || k)}(${v})`).join(" · ")}</div>
+          <div class="kv-label">情境 C：長期外接雜檔儲存（總和 100）</div>
+          <ul style="margin:4px 0 0;padding-left:16px">${Object.entries(SCENARIO_C_WEIGHTS).map(([k, v]) => `<li>${esc(CRITERIA_LABELS[k] || k)}：<strong>${v}</strong></li>`).join("")}</ul>
+          <p class="muted" style="font-size:11.5px;margin:6px 0 0">散熱看降速與待機代理（壓測峰值僅 15%）；峰值功耗只檢核 USB 供電上限；無直接相容測試不宣稱穩定，不以 DRAM/TLC/TBW/峰值溫度推導故障率。</p>
         </div>
+      </div>
+      <div class="kv-item" style="margin-top:10px">
+        <div class="kv-label">Tier 1 覆蓋率權重（總和 100）</div>
+        <div class="muted" style="font-size:11.5px;margin-top:4px">${Object.entries(TIER1_COVERAGE_WEIGHTS).map(([k, v]) => `${esc(TIER1_FIELD_LABELS[k] || k)}(${v})`).join(" · ")}</div>
       </div>
     </section>
 

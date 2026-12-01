@@ -109,9 +109,13 @@ function makeDecisionCard({
       : ev.ranking.purchase_value_sensitivity;
 
   const isVerifiedEnough = ev.tier1_coverage.coverage_pct >= AWARD_THRESHOLD_TIER1_COVERAGE;
+  const hasDirectCompat = scenarioKey !== "scenario_c" || ev.criteria?.compatibility?.known === true;
   let statusBadge = awardInfo.status_label;
   let statusCls = awardInfo.eligible ? "badge-pass" : "badge-warn";
-  if (!awardInfo.eligible && !isVerifiedEnough && ev.hard_gate.status === "pass") {
+  if (scenarioKey === "scenario_c" && !hasDirectCompat && ev.hard_gate.status === "pass") {
+    statusBadge = "缺直接相容實證";
+    statusCls = "badge-warn";
+  } else if (!awardInfo.eligible && !isVerifiedEnough && ev.hard_gate.status === "pass") {
     statusBadge = "高潛力候選（待補驗證）";
     statusCls = "badge-warn";
   } else if (awardInfo.eligible) {
@@ -216,8 +220,53 @@ export function computeLiveDashboard(data, state) {
     enclosureId: state.scenarioBEnclosure || null
   });
 
+  // Scenario C: Long-Term External Miscellaneous Storage Mode
+  const activeCProfileCap =
+    state.scenarioCProfile === "usb_10gbps"
+      ? INTERFACE_CAPS_MBPS.usb_10gbps
+      : INTERFACE_CAPS_MBPS.usb4_40gbps;
+
+  const rankedC10G = rankScenario(products, "scenario_c", {
+    prices: offers,
+    compatibility,
+    manualPriceOverrides: manual,
+    customWeights: state.weightsC,
+    interfaceCapMbps: INTERFACE_CAPS_MBPS.usb_10gbps,
+    enclosureId: state.scenarioCEnclosure || null
+  });
+
+  const rankedC40G = rankScenario(products, "scenario_c", {
+    prices: offers,
+    compatibility,
+    manualPriceOverrides: manual,
+    customWeights: state.weightsC,
+    interfaceCapMbps: INTERFACE_CAPS_MBPS.usb4_40gbps,
+    enclosureId: state.scenarioCEnclosure || null
+  });
+
+  const rankedCActive = state.scenarioCProfile === "usb_10gbps" ? rankedC10G : rankedC40G;
+
+  const rankedC2tb = rankScenario(products2tb, "scenario_c", {
+    prices: offers,
+    compatibility,
+    manualPriceOverrides: manual,
+    customWeights: state.weightsC,
+    interfaceCapMbps: activeCProfileCap,
+    enclosureId: state.scenarioCEnclosure || null
+  });
+
+  const rankedC4tb = rankScenario(products4tb, "scenario_c", {
+    prices: offers,
+    compatibility,
+    manualPriceOverrides: manual,
+    customWeights: state.weightsC,
+    interfaceCapMbps: activeCProfileCap,
+    enclosureId: state.scenarioCEnclosure || null
+  });
+
   const anchorEvalA = rankedAActive.evaluations.find((e) => e.sku_id === anchorProduct?.sku_id);
   const anchorEvalB = rankedBActive.evaluations.find((e) => e.sku_id === anchorProduct?.sku_id);
+  const anchorEvalC = rankedCActive.evaluations.find((e) => e.sku_id === anchorProduct?.sku_id);
 
   // Scenario A 4 Cards
   const aPvTopId = rankedAActive.ranked_purchase_value[0];
@@ -428,6 +477,76 @@ export function computeLiveDashboard(data, state) {
     }
   };
 
+  const cOverallTopId = rankedCActive.ranked_purchase_value[0];
+  const cOverallTopEval = rankedCActive.evaluations.find((e) => e.sku_id === cOverallTopId);
+  const c2TopId = rankedC2tb.ranked_purchase_value[0];
+  const c2TopEval = rankedC2tb.evaluations.find((e) => e.sku_id === c2TopId);
+  const c4TopId = rankedC4tb.ranked_purchase_value[0];
+  const c4TopEval = rankedC4tb.evaluations.find((e) => e.sku_id === c4TopId);
+  const c4EmpVerifiedEval = rankedC4tb.ranked_purchase_value
+    .map((id) => rankedC4tb.evaluations.find((e) => e.sku_id === id))
+    .find((e) => e && e.criteria?.compatibility?.known && e.tier1_coverage.coverage_pct >= AWARD_THRESHOLD_TIER1_COVERAGE);
+  const cHwTopId = rankedCActive.ranked_hardware_fit[0];
+  const cHwTopEval = rankedCActive.evaluations.find((e) => e.sku_id === cHwTopId);
+
+  const cardsC = {
+    overallWinner: makeDecisionCard({
+      kicker: `情境 C · 長期外接儲存總榜 #1（${state.scenarioCProfile === "usb_10gbps" ? "10Gbps USB" : "40Gbps USB4"}）`,
+      title: cOverallTopEval?.award_eligibility?.objective_winner?.eligible
+        ? "客觀綜合勝出（具直接外接實證）"
+        : "高潛力候選（待補直接相容實測）",
+      ev: cOverallTopEval,
+      products,
+      scoreKey: "purchase_value",
+      anchorEval: anchorEvalC,
+      anchorProduct,
+      flipConditions: rankedCActive.flip_conditions,
+      scenarioKey: "scenario_c",
+      customNote: "穩定相容占 40%，無直接相容實證絕不宣稱穩定或不穩定；不以 DRAM / TLC / TBW / 峰值溫度推導故障率。"
+    }),
+    value4tb: makeDecisionCard({
+      kicker: "情境 C · 4TB 長期雜檔價值觀察",
+      title: c4TopEval?.criteria?.compatibility?.known
+        ? "4TB 客觀綜合勝出"
+        : "4TB 帳面最高（缺直接外接實測，不授獎）",
+      ev: c4TopEval,
+      products,
+      scoreKey: "purchase_value",
+      anchorEval: anchorEvalC,
+      anchorProduct,
+      flipConditions: rankedC4tb.flip_conditions,
+      scenarioKey: "scenario_c",
+      customNote:
+        c4TopEval && !c4TopEval.criteria?.compatibility?.known
+          ? `誠實警語：${c4TopEval.brand} ${c4TopEval.model} 4TB 目前外接相容僅為理論推估（無直接實測），依規則標註 unknown 不授獎；具備實測紀錄之 4TB 選項為 ${c4EmpVerifiedEval ? `${c4EmpVerifiedEval.brand} ${c4EmpVerifiedEval.model} 4TB（相容分 ${c4EmpVerifiedEval.criteria.compatibility.score}）` : "待補測"}。`
+          : ""
+    }),
+    primary2tb: makeDecisionCard({
+      kicker: "情境 C · 2TB 長期外接首選",
+      title: c2TopEval?.award_eligibility?.objective_winner?.eligible
+        ? "2TB 客觀綜合勝出"
+        : "2TB 高潛力候選",
+      ev: c2TopEval,
+      products,
+      scoreKey: "purchase_value",
+      anchorEval: anchorEvalC,
+      anchorProduct,
+      flipConditions: rankedC2tb.flip_conditions,
+      scenarioKey: "scenario_c"
+    }),
+    pureHardware: makeDecisionCard({
+      kicker: "情境 C · 純硬體穩定適配（不含價格）",
+      title: "純硬體＋實證相容最高分",
+      ev: cHwTopEval,
+      products,
+      scoreKey: "hardware_fit",
+      anchorEval: anchorEvalC,
+      anchorProduct,
+      flipConditions: rankedCActive.flip_conditions,
+      scenarioKey: "scenario_c"
+    })
+  };
+
   const anchorComparison = computeAnchorComparison(products, state.anchorSkuId);
 
   return {
@@ -439,11 +558,18 @@ export function computeLiveDashboard(data, state) {
     rankedBActive,
     rankedB2tb,
     rankedB4tb,
+    rankedC10G,
+    rankedC40G,
+    rankedCActive,
+    rankedC2tb,
+    rankedC4tb,
     cardsA,
     cardsB,
+    cardsC,
     anchorProduct,
     anchorEvalA,
     anchorEvalB,
+    anchorEvalC,
     anchorComparison,
     enclosures
   };

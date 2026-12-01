@@ -6,6 +6,7 @@ import path from "node:path";
 import {
   INTERFACE_CAPS_MBPS,
   SCENARIO_A_WEIGHTS,
+  SCENARIO_C_WEIGHTS,
   computeAnchorComparison,
   computeTier1Coverage,
   evaluateHardGate,
@@ -457,5 +458,104 @@ describe("Build & Validation Pipeline Integrity", () => {
     assert.ok(validation.errors.some((e) => e.includes('Orphan source_id "src-missing"')));
 
     fs.rmSync(tmpDir, { recursive: true, force: true });
+  });
+});
+
+describe("Scenario C: Long-Term External Miscellaneous Storage Mode", () => {
+  it("defines exact Scenario C default weights summing to 100", () => {
+    const sum = Object.values(SCENARIO_C_WEIGHTS).reduce((a, b) => a + b, 0);
+    assert.equal(sum, 100);
+    assert.deepEqual(SCENARIO_C_WEIGHTS, {
+      compatibility: 40,
+      price_capacity: 30,
+      warranty: 9,
+      power_thermal: 8,
+      tlc: 6,
+      read_perf: 3,
+      dram: 3,
+      sustained_write: 1
+    });
+  });
+
+  it("withholds compatibility score and Objective Winner when only theoretical evidence exists", () => {
+    const theoSku = makeSku("theo-only-2tb");
+    const theoCompat = [
+      {
+        compat_id: "c-theo",
+        sku_id: "theo-only-2tb",
+        target_context: "mac_enclosure",
+        enclosure_id: "ugreen-cm850",
+        evidence_level: "theoretical",
+        overall_status: "compatible",
+        details: { sleep_wake: "理論相容", disconnect_reset: "未實測" }
+      }
+    ];
+    const ranked = rankScenario([theoSku], "scenario_c", {
+      prices: [makePrice("theo-only-2tb", 7000)],
+      compatibility: theoCompat
+    });
+    const ev = ranked.evaluations[0];
+    assert.equal(ev.criteria.compatibility.known, false);
+    assert.equal(ev.criteria.compatibility.evidence_status, "no_direct_evidence");
+    assert.equal(ev.award_eligibility.objective_winner.eligible, false);
+    assert.equal(ev.award_eligibility.objective_winner.conditions.direct_compat_evidence, false);
+  });
+
+  it("never infers compatibility or failure rate from DRAM, TLC, TBW, or peak stress temp", () => {
+    const skuA = makeSku("no-bias-a-2tb", {
+      tier1: {
+        dram_mb: metric(0, "MB"),
+        nand_type: metric("QLC", "enum"),
+        tbw_per_tb: metric(200, "TBW/TB"),
+        max_temp_c: metric(95, "C")
+      }
+    });
+    const skuB = makeSku("no-bias-b-2tb", {
+      tier1: {
+        dram_mb: metric(2048, "MB"),
+        nand_type: metric("TLC", "enum"),
+        tbw_per_tb: metric(600, "TBW/TB"),
+        max_temp_c: metric(50, "C")
+      }
+    });
+    const compat = [
+      {
+        compat_id: "c-emp-a",
+        sku_id: "no-bias-a-2tb",
+        target_context: "mac_enclosure",
+        enclosure_id: "ugreen-cm850",
+        evidence_level: "direct_test",
+        overall_status: "compatible",
+        details: { sleep_wake: "正常", disconnect_reset: "穩定", idle_behavior: "正常" }
+      },
+      {
+        compat_id: "c-emp-b",
+        sku_id: "no-bias-b-2tb",
+        target_context: "mac_enclosure",
+        enclosure_id: "ugreen-cm850",
+        evidence_level: "direct_test",
+        overall_status: "compatible",
+        details: { sleep_wake: "正常", disconnect_reset: "穩定", idle_behavior: "正常" }
+      }
+    ];
+    const evA = evaluateSku(skuA, "scenario_c", { prices: [makePrice("no-bias-a-2tb", 8000)], compatibility: compat });
+    const evB = evaluateSku(skuB, "scenario_c", { prices: [makePrice("no-bias-b-2tb", 8000)], compatibility: compat });
+    assert.equal(evA.criteria.compatibility.score, evB.criteria.compatibility.score);
+  });
+
+  it("prioritizes idle/throttling in power_thermal and flags high peak bus power > 7.5W", () => {
+    const highPeak = makeSku("high-peak-2tb", {
+      tier1: {
+        idle_power_w: metric(0.06, "W"),
+        active_read_power_w: metric(2.5, "W"),
+        max_power_w: metric(9.8, "W"),
+        max_temp_c: metric(62, "C"),
+        thermal_throttling: metric("none", "enum")
+      }
+    });
+    const ev = evaluateSku(highPeak, "scenario_c", { prices: [makePrice("high-peak-2tb", 9000)] });
+    assert.equal(ev.criteria.power_thermal.known, true);
+    assert.ok(ev.criteria.power_thermal.detail.includes("留意 USB 供電上限"));
+    assert.ok(ev.criteria.power_thermal.detail.includes("壓測峰值 62°C 僅作次要參考"));
   });
 });

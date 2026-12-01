@@ -10,6 +10,7 @@ import {
   INTERFACE_CAPS_MBPS,
   SCENARIO_A_WEIGHTS,
   SCENARIO_B_WEIGHTS,
+  SCENARIO_C_WEIGHTS,
   computeAnchorComparison,
   evaluateSku,
   getMetric
@@ -92,6 +93,14 @@ export function renderT500SpotlightView(data, live, state) {
       cap: INTERFACE_CAPS_MBPS.usb_10gbps,
       ranked: live.rankedB10G,
       weights: state.weightsB || SCENARIO_B_WEIGHTS
+    },
+    c40: {
+      id: "c40",
+      label: "情境 C · 長期外接雜檔儲存模式 (40Gbps USB4 · 穩定40%/價容30%)",
+      scenario: "scenario_c",
+      cap: INTERFACE_CAPS_MBPS.usb4_40gbps,
+      ranked: live.rankedC40G,
+      weights: state.weightsC || SCENARIO_C_WEIGHTS
     },
     a4: {
       id: "a4",
@@ -376,6 +385,7 @@ export function renderT500SpotlightView(data, live, state) {
         <span class="muted">對決情境視角：</span>
         <button type="button" class="btn btn-sm" aria-pressed="${scopeMeta.id === "b40"}" data-action="set-t500-scope" data-val="b40">情境 B · 40Gbps USB4 盒 (3,800 MB/s)</button>
         <button type="button" class="btn btn-sm" aria-pressed="${scopeMeta.id === "b10"}" data-action="set-t500-scope" data-val="b10">情境 B · 10Gbps USB 盒 (1,000 MB/s)</button>
+        <button type="button" class="btn btn-sm" aria-pressed="${scopeMeta.id === "c40"}" data-action="set-t500-scope" data-val="c40">情境 C · 長期外接雜檔儲存 (40G)</button>
         <button type="button" class="btn btn-sm" aria-pressed="${scopeMeta.id === "a4"}" data-action="set-t500-scope" data-val="a4">情境 A · Gen3 x4 筆電 (3,500 MB/s)</button>
       </div>
 
